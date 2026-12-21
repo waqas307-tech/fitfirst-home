@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://waqas307-tech.github.io/fitfirst-home/sitemap.xml
