@@ -1,7 +1,8 @@
 {
   "name": "FitFirst Home",
   "short_name": "FitFirst",
-  "start_url": "/",
+  "start_url": "/fitfirst-home/",
+  "scope": "/fitfirst-home/",
   "display": "standalone",
   "background_color": "#fff8ec",
   "theme_color": "#c65f3d",
