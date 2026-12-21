@@ -244,3 +244,5 @@ body{font-size:17px}.btn{min-height:48px;justify-content:center}nav.main a{paddi
 .product .btn-amazon{min-height:52px}.specs span{padding:7px 12px}
 @media(max-width:860px){.lead-grid,.search-row{grid-template-columns:1fr}.hook-strip{grid-template-columns:1fr}.fit-form,.mini-check{grid-template-columns:1fr}.hero h1{max-width:none}.product .btn-amazon{width:100%}.back-top{bottom:104px}}
 @media(prefers-reduced-motion:reduce){.progress span{transition:none}}
+
+[hidden]{display:none!important}
