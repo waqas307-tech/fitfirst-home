@@ -63,3 +63,31 @@
     track("guide_view",{guide_path:window.location.pathname});
   }
 })();
+
+/* UX hook audit: progress, search, fit checker, share */
+(function(){
+  var bar=document.createElement('div');bar.className='reading-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
+  var top=document.createElement('button');top.className='back-top';top.type='button';top.textContent='↑';top.setAttribute('aria-label','Back to top');top.hidden=true;document.body.appendChild(top);
+  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';top.hidden=h.scrollTop<700;}
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  document.querySelectorAll('.table-wrap').forEach(function(w){var p=document.createElement('p');p.className='table-hint';p.textContent='Swipe sideways to compare. First column stays put.';w.parentNode.insertBefore(p,w);w.setAttribute('tabindex','0');w.setAttribute('aria-label','Scrollable comparison table');});
+  var save=document.querySelector('.save-row');
+  if(save&&navigator.clipboard){var b=document.createElement('button');b.type='button';b.className='btn btn-ghost';b.textContent='Copy guide link';b.addEventListener('click',function(){navigator.clipboard.writeText(location.href).then(function(){b.textContent='Link copied';});});save.appendChild(b);}
+  var search=document.getElementById('guide-search'),filter=document.getElementById('guide-filter');
+  if(search&&filter){var cards=[].slice.call(document.querySelectorAll('#guide-grid .guide-card'));var count=document.getElementById('guide-count'),empty=document.getElementById('guide-empty');
+    function run(){var q=search.value.toLowerCase(),f=filter.value,shown=0;cards.forEach(function(c){var ok=(!q||c.textContent.toLowerCase().indexOf(q)>-1)&&(!f||c.textContent.indexOf(f)>-1);c.hidden=!ok;if(ok)shown++;});count.textContent=shown+' guide'+(shown===1?'':'s')+' for your space';empty.hidden=shown!==0;}
+    search.addEventListener('input',run);filter.addEventListener('change',run);run();}
+  document.querySelectorAll('.fit-checker').forEach(function(box){
+    var form=box.querySelector('.fit-form'),result=box.querySelector('.fit-result'),kind=box.getAttribute('data-kind');
+    form.addEventListener('submit',function(e){e.preventDefault();var w=+form.width.value,d=+form.depth.value,h=+form.height.value,b=form.blocker.value,rec='',why='';
+      if(kind==='under-sink'){if(d<14||b.indexOf('slim')>-1){rec='Start narrow or stackable.';why='Depth is the limiter. A full frame will fight the door; slim lanes and removable bins are safer.';}else if(h>=15&&b.indexOf('Tall')>-1){rec='Start adjustable two-tier.';why='You have vertical room. Adjustable height lets tall bottles stay upright without wasting the top.';}else if(b.indexOf('Shallow')>-1){rec='Start stackable bins.';why='Uneven floors punish sliding frames. Removable bins clean around leaks faster.';}else{rec='Start L-shaped.';why='Pipes steal one side. A narrow top tier plus wide base uses the clear side without blocking valves.';}}
+      else if(kind==='drawer'){if(h<4){rec='Start shallow dividers.';why='Tall dividers will stop the drawer closing. Shallow lanes suit utensils and wraps.';}else if(w<13){rec='Measure again before buying.';why='Most expandable dividers start near 13 inches. A too-long divider is the classic return.';}else if(w>22){rec='Use side-to-side lanes or a rail system.';why='Standard expandable dividers may not reach. Turn the layout or choose a longer system.';}else{rec='Start tall expandable dividers.';why='Your length is in the common range and height can hold lids upright. Confirm minimum length on the listing.';}}
+      else{if(d<12){rec='Start over-door plus shallow bins.';why='Depth is tight. Light flat items go on the door, heavy staples stay low and shallow.';}else if(w<18||b.indexOf('narrow')>-1){rec='Test a slim cart footprint first.';why='Tape the floor outline and swing the door. If it blocks, switch to stackable bins.';}else if(b.indexOf('Deep')>-1){rec='Start pull-out bins and risers.';why='Deep space hides food. Pull-out zones and risers bring the back row into sight.';}else{rec='Start zones: bins, square containers, door storage.';why='No shelves means categories first. Square containers pack tighter than round jars.';}}
+      result.innerHTML='<strong>'+rec+'</strong><span>'+why+'</span><span>Your numbers: '+w+' × '+d+' × '+h+' in. Leave about 0.5 in clearance and re-check the listing.</span>';
+      if(typeof window.gtag==='function')window.gtag('event','fit_checker',{guide_kind:kind,recommendation:rec});
+    });
+    var checks=box.querySelectorAll('.mini-check input[type=checkbox]'),prog=box.querySelector('.progress span'),label=box.querySelector('[data-progress]');
+    checks.forEach(function(c){c.addEventListener('change',function(){var done=[].filter.call(checks,function(x){return x.checked;}).length;prog.style.width=(done/checks.length*100)+'%';label.textContent=done+' of '+checks.length+' done';});});
+  });
+})();
