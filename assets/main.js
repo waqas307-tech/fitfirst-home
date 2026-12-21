@@ -8,3 +8,22 @@
   if(btn&&nav){btn.addEventListener("click",function(){var open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",open);});}
   var y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();
 })();
+
+/* TOC scrollspy: highlight the section being read in the sidebar */
+(function(){
+  var links=document.querySelectorAll(".toc-sidebar a[href^='#']");
+  if(!links.length||!("IntersectionObserver" in window))return;
+  var map={};
+  links.forEach(function(a){var id=a.getAttribute("href").slice(1);var el=document.getElementById(id);if(el)map[id]=a;});
+  var current=null;
+  function setActive(a){
+    if(current===a)return;
+    if(current){current.classList.remove("active");current.removeAttribute("aria-current");}
+    current=a;
+    if(current){current.classList.add("active");current.setAttribute("aria-current","true");}
+  }
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting&&map[e.target.id])setActive(map[e.target.id]);});
+  },{rootMargin:"-96px 0px -65% 0px",threshold:0});
+  Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id));});
+})();
