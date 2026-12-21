@@ -42,4 +42,18 @@ Tagline: Measure first. Buy once.
 
 ## Photography rule
 
-Blog heroes, cards, and Pinterest Pins use professional real lifestyle photography from Pexels, with the same photo theme in the Pin and linked blog. Do not replace them with AI-made images, Amazon listing photos, or random Google or Pinterest images. Lifestyle photos illustrate the space and problem, not the exact linked Amazon product unless a caption clearly says otherwise. Keep `credits.html` linked in the footer and add every future photo source there.
+Blog heroes, cards, and Pinterest Pins use the same visual in Pin and linked blog. Use relevant licensed real photography first; if no relevant real photo exists, create a professional commercial product-style visual and caption it as created. Never use generic stock, Amazon listing photos, or random Google/Pinterest images. Images illustrate the space, problem and product type, not the exact linked Amazon product unless a caption clearly says otherwise. Keep `credits.html` linked in the footer and add every future image source there.
+
+## Editorial design standard (2026-12-21 redesign)
+
+Waqas rejected text-heavy articles with one hero image. Every article, including daily posts, must follow this template, inspired by The Spruce, Apartment Therapy and Wirecutter-style roundups:
+
+- Hero image is the exact same real source photo used as the base photo in that article's Pinterest Pins, so a Pin click lands on the same image. Homepage and guide cards for the article use that same hero photo. If a hero ever changes, regenerate that article's Pin graphics from the new hero.
+- Images spread through the whole article, tied to sections: problem, measuring, product types, setup, mistakes, result. No long text-only stretch. Target 8-11 photos per article including product cards and related guides.
+- Byline with date and read time, affiliate disclosure near the top, "Jump to the picks" box linking to product cards.
+- Product cards are shoppable at a glance: large real lifestyle photo, badge (Best for...), specs chips, pros/cons, skip-if line, Amazon CTA. Lifestyle photos are never presented as the exact product.
+- Photo break with a helpful caption before major sections, pull-quote band, sticky table of contents on desktop, FAQ accordions, Pinterest follow band, related guides with photo cards.
+- Relevant real photography first (Pexels/Unsplash/CC licensed, credited on credits.html). If not found, create a professional commercial image with commercial value that tells the story; caption it as a created visual. No generic stock, no Amazon listing photos. Lazy-load all images except the hero, alt text on every image, compress to roughly 1200-1600px wide.
+
+## Image standard (hard rule, 2026-12-21)
+Image must tell the story: a reader seeing only the image plus headline must understand the problem, product type or result. Relevance test for every placement. Generic stock banned, however professional. Relevant licensed real photo first (Pexels/Unsplash or CC-licensed with credit). If no relevant real photo can be found, create a professional commercial product-style visual for FitFirst Home that shows the exact problem/product in use, no text, logos or people, visually checked for product nonsense, and caption it honestly as a created visual, never as an exact brand product or tested item. Hero image = exact same visual as the article Pinterest Pin base image. Never copy Amazon/brand listing photos. Measuring/mistake sections may use annotated real photos or original diagrams where they teach better.
