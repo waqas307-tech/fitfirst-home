@@ -178,3 +178,27 @@ footer.site h2{margin-top:0}
   .feature-story .overlay,.tile .overlay{padding-left:22px;padding-right:22px}
 }
 .guide-card .card-photo{margin-top:0}
+
+/* Audit conversion template 2026-12-21 */
+.save-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 6px}
+.btn-pinterest{background:#b60023;color:#fff}.btn-pinterest:hover{background:#8f001c;color:#fff}
+.save-note{color:var(--muted,#6b5d4f);font-size:.95rem}
+.verdict-cta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 4px}
+.verdict-cta span{flex:1 1 260px}
+.basket-list li{margin:10px 0}
+.author-box{background:var(--cream,#fff8ec);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:30px 0}
+.author-box-title{font-weight:850;margin:0 0 8px}
+.author-box p:last-child{margin-bottom:0}
+.sticky-cta{display:none}
+@media(max-width:860px){
+  body.has-sticky-cta{padding-bottom:84px}
+  .sticky-cta{display:flex;align-items:center;gap:10px;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:30;background:#fffdf7;border:1px solid var(--line);border-radius:16px;padding:10px 12px;box-shadow:0 12px 32px rgba(74,52,32,.22)}
+  .sticky-cta-text{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+  .sticky-cta-text small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted,#6b5d4f)}
+  .sticky-cta-btn{white-space:nowrap;padding:11px 16px}
+  .sticky-cta-close{border:0;background:transparent;font-size:1.35rem;line-height:1;padding:6px;cursor:pointer;color:inherit}
+}
+
+/* Diagram containment: labels must never crop */
+.diagram svg{width:100%;height:auto;display:block}
+.article-main .photo-break.diagram-figure img,.photo-break.diagram-figure img{width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;background:#fffdf7}

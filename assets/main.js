@@ -27,3 +27,9 @@
   },{rootMargin:"-96px 0px -65% 0px",threshold:0});
   Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id));});
 })();
+
+/* Dismissible mobile sticky top-pick bar */
+(function(){
+  var bar=document.querySelector(".sticky-cta"),close=document.querySelector(".sticky-cta-close");
+  if(bar&&close){close.addEventListener("click",function(){bar.remove();document.body.classList.remove("has-sticky-cta");});}
+})();
