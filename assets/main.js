@@ -33,3 +33,33 @@
   var bar=document.querySelector(".sticky-cta"),close=document.querySelector(".sticky-cta-close");
   if(bar&&close){close.addEventListener("click",function(){bar.remove();document.body.classList.remove("has-sticky-cta");});}
 })();
+
+/* GA4 event tracking, guarded if gtag is blocked or absent */
+(function(){
+  function track(name,params){
+    try{
+      if(typeof window.gtag==="function"){
+        var p=params||{};p.page_path=window.location.pathname;p.page_title=document.title;
+        window.gtag("event",name,p);
+      }
+    }catch(e){}
+  }
+  document.querySelectorAll("a[data-amazon]").forEach(function(a){
+    a.addEventListener("click",function(){
+      track("amazon_click",{link_url:a.href,link_text:(a.textContent||"").trim().slice(0,100)});
+    });
+  });
+  document.querySelectorAll('a[href*="pinterest.com"]').forEach(function(a){
+    a.addEventListener("click",function(){
+      track("pinterest_click",{link_url:a.href,link_text:(a.textContent||"").trim().slice(0,100)});
+    });
+  });
+  document.querySelectorAll('a[href*="checklist"],a[download]').forEach(function(a){
+    a.addEventListener("click",function(){
+      track("checklist_download",{link_url:a.href,link_text:(a.textContent||"").trim().slice(0,100)});
+    });
+  });
+  if(/\/guides\/[^/]+\.html$/.test(window.location.pathname)&&!/\/guides\/index\.html$/.test(window.location.pathname)){
+    track("guide_view",{guide_path:window.location.pathname});
+  }
+})();

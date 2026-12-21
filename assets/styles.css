@@ -202,3 +202,13 @@ footer.site h2{margin-top:0}
 /* Diagram containment: labels must never crop */
 .diagram svg{width:100%;height:auto;display:block}
 .article-main .photo-break.diagram-figure img,.photo-break.diagram-figure img{width:100%;height:auto;aspect-ratio:auto;max-height:none;object-fit:contain;background:#fffdf7}
+
+/* Hubs, pin landing match, method box 2026-12-21 */
+.pin-match{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin:16px 0}
+.pin-match ul{margin:8px 0 0;padding-left:18px}.pin-match li{margin:4px 0}
+.spec-note{font-size:.92rem;color:var(--muted,#6b5d4f);border-left:3px solid var(--terra,#b4552d);padding-left:10px}
+.author-box ul{margin:8px 0;padding-left:18px}.author-box li{margin:4px 0}
+.hub-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:860px){.hub-grid{grid-template-columns:1fr}}
+.hub-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.hub-card ul{padding-left:18px}.guide-meta{color:var(--muted,#6b5d4f);font-size:.92rem}
