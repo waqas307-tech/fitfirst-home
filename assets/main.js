@@ -28,10 +28,23 @@
   Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id));});
 })();
 
-/* Dismissible mobile sticky top-pick bar */
+/* Dismissible mobile sticky top-pick bar: only after 45% scroll */
 (function(){
   var bar=document.querySelector(".sticky-cta"),close=document.querySelector(".sticky-cta-close");
-  if(bar&&close){close.addEventListener("click",function(){bar.remove();document.body.classList.remove("has-sticky-cta");});}
+  if(!bar)return;
+  try{if(sessionStorage.getItem("fitfirst-sticky-closed")==="1"){bar.remove();return;}}catch(e){}
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    var show=max>0&&(h.scrollTop/max)>=0.45;
+    bar.classList.toggle("is-visible",show);
+    document.body.classList.toggle("has-sticky-cta",show);
+  }
+  document.addEventListener("scroll",onScroll,{passive:true});onScroll();
+  if(close){close.addEventListener("click",function(){
+    try{sessionStorage.setItem("fitfirst-sticky-closed","1");}catch(e){}
+    bar.remove();document.body.classList.remove("has-sticky-cta");
+    document.removeEventListener("scroll",onScroll);
+  });}
 })();
 
 /* GA4 event tracking, guarded if gtag is blocked or absent */
