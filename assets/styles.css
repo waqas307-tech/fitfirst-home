@@ -266,3 +266,171 @@ body{font-size:17px}.btn{min-height:48px;justify-content:center}nav.main a{paddi
 }
 .diagram-figure figcaption{font-size:.95rem}
 .diagram-figure a{display:block}
+
+/* FitFirst Home Concept 1 logo (2026-12-22) */
+.logo-mark{object-fit:contain;background:transparent;box-shadow:none}
+.logo-word{color:#14213D}
+.logo-home{color:#FF8A00}
+
+/* Amazon-style professional UI, Concept 1 identity (2026-12-22)
+   Layout formula only: navy header, search, sub-navigation, grey page,
+   white cards, orange/yellow actions. FitFirst Home branding throughout. */
+:root{--cream:#eaeded;--paper:#ffffff;--ink:#0f1111;--muted:#565959;--terra:#ff8a00;--terra-d:#c7511f;--sage:#067d62;--sage-l:#e6f4f1;--sand:#fef8f2;--line:#d5d9d9;--gold:#febd69;--radius:8px;--shadow:0 2px 8px rgba(15,17,17,.12);--navy:#131921;--navy-2:#232f3e;--link:#007185}
+body{background:#eaeded;color:#0f1111;font-family:Arial,Inter,ui-sans-system,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55}
+a{color:var(--link)}a:hover{color:#c7511f;text-decoration:underline}
+.wrap{width:min(1240px,94%)}
+.topbar{background:var(--navy-2);color:#fff;font-size:.84rem;padding:7px 0}
+header.site{background:var(--navy);border-bottom:0;backdrop-filter:none;box-shadow:0 2px 8px rgba(15,17,17,.25)}
+.nav{gap:18px;padding:10px 0}
+.logo{color:#fff;font-size:1.42rem;flex:none;border:1px solid transparent;border-radius:4px;padding:4px 6px;margin-left:-6px}
+.logo:hover{border-color:#fff;text-decoration:none}
+.logo-mark{width:46px;height:46px;border-radius:10px}
+.logo-word{color:#fff}.logo-home{color:#ff8a00}
+.logo small{color:#c7d0db;font-size:.6rem;letter-spacing:.18em}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.site-search{flex:1;display:flex;min-width:180px;height:44px;background:#fff;border-radius:6px;overflow:hidden;border:3px solid transparent}
+.site-search:focus-within{border-color:#ff9900}
+.site-search input{flex:1;min-width:0;border:0;padding:0 14px;font:inherit;font-size:.98rem;color:#0f1111;outline:none}
+.site-search button{width:52px;flex:none;border:0;background:#febd69;font-size:1.12rem;cursor:pointer}
+.site-search button:hover{background:#f3a847}
+nav.main{gap:4px;flex:none}
+nav.main a{color:#fff;font-size:.92rem;font-weight:700;padding:8px 9px;border:1px solid transparent;border-radius:4px;white-space:nowrap}
+nav.main a:hover{color:#fff;border-color:#fff;text-decoration:none}
+.menu-btn{background:transparent;color:#fff;border-color:#565959;border-radius:6px}
+.subnav{background:var(--navy-2);color:#fff}
+.subnav-inner{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;padding:4px 0}
+.subnav-inner::-webkit-scrollbar{display:none}
+.subnav a{color:#fff;text-decoration:none;font-size:.9rem;font-weight:600;padding:6px 10px;border:1px solid transparent;border-radius:4px;white-space:nowrap}
+.subnav a:hover{border-color:#fff;color:#fff;text-decoration:none}
+html{scroll-padding-top:132px}h2[id],h3[id],.product[id],section[id]{scroll-margin-top:132px}
+.toc-sidebar{top:132px}
+h1,h2,h3,.guide-card a.title,.search-label{font-family:Arial,Inter,ui-sans-system,system-ui,sans-serif;letter-spacing:-.02em;color:#0f1111}
+h1{font-weight:800}h2{font-weight:800}h3{font-weight:750}
+.hero{padding:26px 0 18px}
+.hero-grid{background:#fff;border-radius:8px;padding:34px;box-shadow:var(--shadow);gap:38px}
+.hero h1{font-size:clamp(2.3rem,4.6vw,3.9rem);max-width:12ch}
+.lede{color:#333;font-size:1.12rem}
+.eyebrow{background:#fef3e2;color:#b12704;border-color:#f5d7a1;border-radius:6px}
+.btn{border-radius:999px;padding:11px 20px;font-weight:700;box-shadow:0 2px 5px rgba(15,17,17,.14)}
+.btn-primary{background:#ffd814;color:#0f1111;border-color:#fcd200}
+.btn-primary:hover{background:#f7ca00;color:#0f1111;text-decoration:none}
+.btn-ghost{background:#fff;color:#0f1111;border-color:#d5d9d9}
+.btn-ghost:hover{background:#f7fafa;color:#0f1111;text-decoration:none}
+.btn-amazon{background:#ffa41c;color:#0f1111;border-color:#ff8f00}
+.btn-amazon:hover{background:#fa8900;color:#0f1111;text-decoration:none}
+.trust-row span:before{color:#067d62}
+.hero-card{border:0;border-radius:8px;padding:12px;box-shadow:none;transform:none;background:#f7fafa}
+section{padding:34px 0}
+.section-head{margin-bottom:18px}
+.card,.guide-card,.hub-card,.product,.toc,.faq details,.author-box,.empty-state{background:#fff;border:1px solid #e3e6e6;border-radius:8px;box-shadow:0 1px 4px rgba(15,17,17,.08)}
+.card{padding:22px}
+.card-photo,.guide-card .card-photo{border-radius:8px 8px 0 0}
+.tag{background:#cc0c39;color:#fff;border-radius:4px;letter-spacing:.03em}
+.guide-card a.title{font-size:1.32rem;font-weight:750;color:#0f1111}
+.guide-card a.title:hover{color:#c7511f}
+.meta,.guide-meta{color:#565959}
+.problem-picker a{border-radius:999px;border-color:#d5d9d9;box-shadow:none}
+.problem-picker a:hover{border-color:#ff8a00;background:#fef8f2}
+.lead-band{background:var(--navy-2);color:#fff;padding:34px 0}
+.lead-band h2{color:#fff}.lead-band p{color:#d5d9d9}.lead-actions small{color:#c7d0db}
+.band{background:var(--navy);color:#fff;border-radius:8px}
+.band p{color:#d5d9d9}
+.feature-story,.tile{border-radius:8px;box-shadow:var(--shadow)}
+.photo-hero img,.photo-break img,.split img,.photo-strip img{border-radius:8px}
+.article-hero{padding-top:30px}
+.byline{border-color:#d5d9d9}
+.quick{background:#f0f7f4;border:1px solid #bfe3d8;border-left:5px solid #067d62;border-radius:8px}
+.disclosure{background:#fef8e7;border-color:#f5d7a1;border-radius:8px;color:#5c4714}
+.jump-picks{background:var(--navy);border-radius:8px;color:#fff}
+.jump-picks h2{color:#fff}.jump-picks a{color:#febd69}.jump-picks .pick-badge{color:#ff8a00}
+.table-wrap{border-color:#d5d9d9;border-radius:8px;box-shadow:none}
+th{background:var(--navy-2);color:#fff}th:first-child{background:var(--navy-2)!important}
+td{border-bottom-color:#eaeded}
+.product{border-radius:8px}
+.product .tag{background:#cc0c39}
+.product-photo figcaption{background:rgba(19,25,33,.88);color:#fff;border-radius:4px}
+.specs span{background:#f0f2f2;border-color:#d5d9d9;border-radius:999px}
+.pros{background:#edf7f3}.cons{background:#fdf0ec}
+.callout{border-left-color:#ff8a00;background:#fef8f2;border-radius:0 8px 8px 0}
+.steps li:before{background:#ff8a00;color:#131921}
+.checklist li{border-radius:8px;border-color:#d5d9d9}
+.checklist li:before{border-color:#067d62;background:#e6f4f1}
+.fit-checker{border:1px solid #d5d9d9;border-top:5px solid #ff8a00;border-radius:8px;box-shadow:var(--shadow)}
+.fit-form input,.fit-form select,.search-row input,.search-row select,.form input,.form textarea{border-color:#888c8c;border-radius:6px;background:#fff;box-shadow:inset 0 1px 2px rgba(15,17,17,.08)}
+.fit-result{background:#f0f7f4}
+.mini-check label{background:#f7fafa;border-color:#d5d9d9;border-radius:8px}
+.mini-check input{accent-color:#ff8a00}
+.progress{background:#eaeded}.progress span{background:#ff8a00}
+.toc-sidebar{border-left-color:#d5d9d9}
+.toc-sidebar a{color:#333}.toc-sidebar a:before{color:#ff8a00}
+.toc-sidebar a:hover{background:#fff;color:#c7511f}
+.toc-sidebar a.active{background:#fef3e2;border-left-color:#ff8a00;color:#0f1111}
+.pin-band{border-radius:8px;border-color:#d5d9d9}
+.pull-band{background:#fff;border:1px solid #d5d9d9;border-left:5px solid #ff8a00;border-radius:8px;font-family:Arial,sans-serif;font-weight:650}
+.hook-strip a{border-radius:8px;border-color:#d5d9d9}
+.reading-progress{background:#ff8a00}
+.back-top{border-radius:999px;border-color:#d5d9d9}
+.sticky-cta{background:#fff;border-color:#d5d9d9;border-radius:12px}
+footer.site{background:#131a22;color:#d5d9d9;padding:44px 0 28px}
+footer.site a{color:#fff}footer.site a:hover{color:#febd69}
+footer.site h2,footer.site h3{color:#fff!important}
+.small{color:#aab7b8}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline-color:#ff9900}
+@media(max-width:1100px){nav.main a{padding:8px 6px;font-size:.88rem}.logo small{display:none}}
+@media(max-width:860px){
+  .nav{flex-wrap:wrap;padding:10px 0}
+  .site-search{order:3;flex-basis:100%}
+  .menu-btn{display:block;margin-left:auto}
+  nav.main{display:none;position:absolute;left:3%;right:3%;top:118px;background:var(--navy-2);border:0;border-radius:8px;padding:14px;flex-direction:column;align-items:stretch;box-shadow:var(--shadow);z-index:40}
+  nav.main.open{display:flex}
+  nav.main a{padding:11px 12px}
+  html{scroll-padding-top:158px}h2[id],h3[id],.product[id],section[id]{scroll-margin-top:158px}
+  .hero{padding:16px 0 10px}.hero-grid{padding:22px 18px;gap:20px}
+  section{padding:26px 0}
+  .toc-sidebar{top:auto}
+}
+
+/* Maximal Amazon-style layout pass (2026-12-22), FitFirst identity kept */
+.site-search select{flex:none;width:74px;border:0;border-right:1px solid #d5d9d9;background:#f3f3f3;color:#333;font:inherit;font-size:.88rem;padding:0 6px;outline:none;cursor:pointer}
+.site-search select:hover{background:#e6e6e6}
+.header-tools{display:flex;gap:2px;flex:none}
+.header-tools a{color:#fff;text-decoration:none;border:1px solid transparent;border-radius:4px;padding:6px 10px;line-height:1.15}
+.header-tools a:hover{border-color:#fff;color:#fff;text-decoration:none}
+.header-tools small{display:block;font-size:.74rem;color:#d5d9d9}
+.header-tools strong{font-size:.92rem;white-space:nowrap}
+@media(min-width:1101px){nav.main{display:none}}
+@media(max-width:1100px){.header-tools{display:none}}
+/* Homepage hero banner with fade into grey, cards overlap like a storefront */
+.hero{background:linear-gradient(90deg,rgba(234,237,237,.97) 0%,rgba(234,237,237,.88) 42%,rgba(234,237,237,.15) 72%,rgba(234,237,237,0) 100%),linear-gradient(180deg,rgba(234,237,237,0) 55%,#eaeded 100%),url("images/home-organized-kitchen-cabinet.jpg") center right/cover no-repeat;padding:44px 0 150px}
+.hero-grid{background:transparent;box-shadow:none;padding:10px 0;grid-template-columns:minmax(0,620px)}
+.hero-card{display:none}
+.hero h1{font-size:clamp(2.4rem,4.8vw,4rem)}
+.deal-strip{margin-top:-128px;position:relative;z-index:3;background:#fff;border-radius:8px;box-shadow:var(--shadow);padding:20px 22px 8px}
+.deal-head{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.deal-head h2{font-size:1.45rem;margin:0}
+.deal-head a{font-size:.92rem}
+.deal-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(210px,1fr);gap:16px;overflow-x:auto;padding:16px 2px 14px;scrollbar-width:thin}
+.deal-card{display:grid;gap:7px;text-decoration:none;color:#0f1111;min-width:0}
+.deal-card img{width:100%;height:150px;object-fit:cover;border-radius:6px;background:#f7fafa}
+.deal-card strong{font-size:.98rem;line-height:1.35}
+.deal-card small{color:#565959;line-height:1.4}
+.deal-card:hover strong{color:#c7511f}
+.deal-badge{justify-self:start;background:#cc0c39;color:#fff;font-size:.76rem;font-weight:800;padding:4px 8px;border-radius:4px}
+/* Storefront cards and product buy-box feel */
+.guide-card,.card,.hub-card{transition:box-shadow .15s}
+.guide-card:hover,.card:hover,.hub-card:hover{box-shadow:0 6px 18px rgba(15,17,17,.16)}
+.product{box-shadow:0 2px 10px rgba(15,17,17,.1)}
+.product .btn-amazon{display:flex;width:min(420px,100%);justify-content:center}
+.product h3{font-size:1.55rem}
+.breadcrumb{font-size:.86rem}
+.breadcrumb a{color:#007185}
+.back-to-top-bar{display:block;background:#37475a;color:#fff;text-align:center;text-decoration:none;font-size:.9rem;font-weight:600;padding:15px 0;margin-top:36px}
+.back-to-top-bar:hover{background:#485769;color:#fff;text-decoration:none}
+footer.site{margin-top:0}
+.footer-grid h2,.footer-grid h3{font-size:1.05rem}
+@media(max-width:860px){
+  .site-search select{width:62px}
+  .hero{background:linear-gradient(180deg,rgba(234,237,237,.94) 0%,rgba(234,237,237,.82) 55%,#eaeded 100%),url("images/home-organized-kitchen-cabinet.jpg") center/cover no-repeat;padding:28px 0 118px}
+  .deal-strip{margin-top:-96px;padding:16px 16px 4px}
+  .deal-row{grid-auto-columns:72%}
+}

@@ -90,7 +90,7 @@
   var search=document.getElementById('guide-search'),filter=document.getElementById('guide-filter');
   if(search&&filter){var cards=[].slice.call(document.querySelectorAll('#guide-grid .guide-card'));var count=document.getElementById('guide-count'),empty=document.getElementById('guide-empty');
     function run(){var q=search.value.toLowerCase(),f=filter.value,shown=0;cards.forEach(function(c){var ok=(!q||c.textContent.toLowerCase().indexOf(q)>-1)&&(!f||c.textContent.indexOf(f)>-1);c.hidden=!ok;if(ok)shown++;});count.textContent=shown+' guide'+(shown===1?'':'s')+' for your space';empty.hidden=shown!==0;}
-    search.addEventListener('input',run);filter.addEventListener('change',run);run();}
+    try{var sp=new URLSearchParams(location.search);var q0=sp.get('q');if(q0)search.value=q0;var c0=sp.get('cat');if(c0)filter.value=c0;}catch(e){} search.addEventListener('input',run);filter.addEventListener('change',run);run();}
   document.querySelectorAll('.fit-checker').forEach(function(box){
     var form=box.querySelector('.fit-form'),result=box.querySelector('.fit-result'),kind=box.getAttribute('data-kind');
     form.addEventListener('submit',function(e){e.preventDefault();var w=+form.width.value,d=+form.depth.value,h=+form.height.value,b=form.blocker.value,rec='',why='';
