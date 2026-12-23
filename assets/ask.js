@@ -67,7 +67,7 @@ function safeProduct(p){
  if(!term)return null;
  return{name:String(p.name||term).replace(/\b(best|top-rated|top rated|cheapest)\b/gi,"").trim().slice(0,90),note:String(p.note||"Compare dimensions, ingredients and listing details before buying.").slice(0,160),searchTerm:term,url:amzSearch(term)};
 }
-function productHtml(p){var x=safeProduct(p);if(!x)return "";return '<div class="ask-product"><strong>'+esc(x.name)+'</strong><span>'+esc(x.note)+'</span><a class="ask-buy" href="'+esc(x.url)+'" target="_blank" rel="sponsored nofollow noopener" data-ask-product="'+esc(x.searchTerm||x.name)+'">Check current price on Amazon</a><small>As an Amazon Associate I earn from qualifying purchases. Price can change.</small></div>';}
+function productHtml(p){var x=safeProduct(p);if(!x)return "";return '<div class="ask-product"><strong>'+esc(x.name)+'</strong><span>'+esc(x.note)+'</span><a class="ask-buy" href="'+esc(x.url)+'" target="_blank" rel="sponsored nofollow noopener" data-ask-product="'+esc(x.searchTerm||x.name)+'">Optional: check price on Amazon</a><small>As an Amazon Associate I earn from qualifying purchases. Price can change.</small></div>';}
 function renderAnswer(el,data,source){
  var html='<div class="ask-msg ask-bot"><strong>'+esc(data.title||"FitFirst answer")+'</strong>';
  (data.body||[]).forEach(function(p){html+='<p>'+esc(p)+'</p>';});
