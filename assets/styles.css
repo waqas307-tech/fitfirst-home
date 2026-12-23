@@ -454,3 +454,36 @@ footer.site{margin-top:0}
 .ask-float-close{border:2px solid #ff8a00;border-left:0;background:#232f3e;color:#fff;border-radius:0 999px 999px 0;padding:0 10px;cursor:pointer;font-size:1rem;line-height:1}
 .ask-loading{display:flex;align-items:center;gap:9px;color:#565959}.ask-spinner{width:16px;height:16px;border:2px solid #d5d9d9;border-top-color:#ff8a00;border-radius:50%;animation:askspin .8s linear infinite;flex:0 0 auto}@keyframes askspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ask-spinner{animation:none}}
 @media(max-width:700px){.home-ask{padding:14px;margin:18px 0 14px}.home-ask-row{flex-direction:column}.home-ask-row button{padding:12px}.ask-float{right:12px;bottom:86px}.ask-float-link{padding:10px 13px;font-size:.94rem}.ask-log{height:360px}.ask-form{padding:12px}.ask-form button{padding:0 16px}}
+
+/* Homepage first-screen AI polish 2026-12-23 */
+.hero{padding:26px 0 132px}
+.hero-grid{padding-top:2px}
+.hero .eyebrow{padding:5px 9px;font-size:.78rem}
+.hero h1{font-size:clamp(2.25rem,4.2vw,3.45rem);line-height:1.04;margin:10px 0 10px;max-width:13ch}
+.hero .lede{font-size:1.04rem;line-height:1.5;margin:0;max-width:38rem}
+.home-ask{padding:13px 14px;margin:16px 0 12px;border-radius:12px}
+.home-ask-row{margin-top:9px}
+.home-ask-row input{padding:10px 12px}
+.home-ask-examples{flex-wrap:nowrap;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none}
+.home-ask-examples::-webkit-scrollbar{display:none}
+.home-ask-examples a{white-space:nowrap;padding:5px 9px;font-size:.82rem}
+.hero-actions{gap:9px;margin:12px 0 14px}
+.hero-actions .btn{padding:9px 16px}
+@media(max-width:860px){
+  .hero{padding:18px 0 104px}
+  .hero-grid{gap:14px}
+  .hero h1{font-size:clamp(2rem,9vw,2.65rem);max-width:12ch;margin:8px 0}
+  .hero .lede{font-size:1rem;line-height:1.45}
+  .home-ask{margin:14px 0 10px;padding:12px}
+  .home-ask-head small{display:none}
+  .home-ask-row{flex-direction:row}
+  .home-ask-row input{padding:10px}
+  .home-ask-row button{padding:0 14px}
+  .hero-actions .btn{padding:8px 13px;font-size:.94rem}
+}
+@media(max-width:420px){
+  .hero{padding-top:14px}
+  .hero h1{font-size:2rem}
+  .hero .lede{font-size:.97rem}
+  .home-ask-row button{padding:0 11px}
+}
