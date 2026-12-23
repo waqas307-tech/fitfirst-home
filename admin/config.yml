@@ -1,0 +1,206 @@
+# FitFirst Home admin portal (Sveltia CMS)
+# Login: /admin/ kholo, "Sign in with Token" chuno, GitHub fine-grained
+# personal access token paste karo (sirf is repo ke liye, Contents: Read and write).
+# Publish dabane par content/guides/<slug>.json commit hota hai aur
+# GitHub Actions build chala kar page/cards/sitemap khud update karta hai.
+
+backend:
+  name: github
+  repo: waqas307-tech/fitfirst-home
+  branch: main
+
+# Tasveerein repo ke assets/images mein jati hain, aur JSON mein
+# "assets/images/<file>" path likha jata hai jo build.py samajhta hai.
+media_folder: "assets/images"
+public_folder: "assets/images"
+
+site_url: https://waqas307-tech.github.io/fitfirst-home
+display_url: https://waqas307-tech.github.io/fitfirst-home
+
+collections:
+  - name: guides
+    label: "Blog Guides"
+    label_singular: "Blog Guide"
+    folder: "content/guides"
+    create: true
+    delete: true
+    format: json
+    extension: json
+    identifier_field: title
+    slug: "{{fields.slug}}"
+    summary: "{{title}} ({{category}})"
+    sortable_fields: [order, title, published]
+    fields:
+      - label: "Title (H1, keyword natural)"
+        name: title
+        widget: string
+      - label: "Slug (choti abc, hyphen; file ka naam bhi yehi hoga)"
+        name: slug
+        widget: string
+        pattern: ['^[a-z0-9]+(-[a-z0-9]+)*$', "Sirf choti abc, number aur hyphen"]
+      - label: "Card title (optional, card par chota title)"
+        name: card_title
+        widget: string
+        required: false
+      - label: "SEO description (140-160 characters)"
+        name: description
+        widget: text
+      - label: "Card summary (1-2 lines)"
+        name: summary
+        widget: text
+      - label: "Category (Kitchen, Bathroom, Closet, Pantry, Laundry, Entryway...)"
+        name: category
+        widget: string
+      - label: "Order (0 = cards mein sab se pehle; har guide ka alag number)"
+        name: order
+        widget: number
+        value_type: int
+        default: 0
+      - label: "Read minutes"
+        name: read_minutes
+        widget: number
+        value_type: int
+        default: 7
+      - label: "Published date"
+        name: published
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: "Updated date"
+        name: updated
+        widget: datetime
+        format: "YYYY-MM-DD"
+        date_format: "YYYY-MM-DD"
+        time_format: false
+      - label: "Generate page from this content (purani guides par OFF rakho)"
+        name: generate
+        widget: boolean
+        default: true
+      - label: "Existing hand-written guide"
+        name: existing
+        widget: boolean
+        default: false
+        required: false
+      - label: "Card image"
+        name: card_image
+        widget: image
+      - label: "Card image alt text"
+        name: card_alt
+        widget: string
+      - label: "Hero image (primary Pin wali hi)"
+        name: hero_image
+        widget: image
+        required: false
+      - label: "Hero image alt text"
+        name: hero_alt
+        widget: string
+        required: false
+      - label: "Hero caption (created visual disclosure lazmi)"
+        name: hero_caption
+        widget: text
+        required: false
+        default: "Created FitFirst Home commercial visual for this guide and its primary Pin. It shows the storage idea, not an exact brand product and not a tested item."
+      - label: "Lede (pehli lines, masla aur wada)"
+        name: lede
+        widget: text
+        required: false
+      - label: "Short answer (seedha jawab pehle, **bold** chalega)"
+        name: short_answer
+        widget: text
+        required: false
+      - label: "Products heading"
+        name: products_heading
+        widget: string
+        required: false
+        default: "Best options, compared"
+      - label: "Ask AI question (optional)"
+        name: ask_question
+        widget: string
+        required: false
+      - label: "Sections"
+        name: sections
+        widget: list
+        required: false
+        summary: "{{fields.heading}}"
+        fields:
+          - { label: "Heading", name: heading, widget: string }
+          - { label: "Section id (choti abc, hyphen)", name: id, widget: string }
+          - { label: "TOC label (optional)", name: toc_label, widget: string, required: false }
+          - label: "Paragraphs"
+            name: paragraphs
+            widget: list
+            required: false
+            field: { label: "Paragraph", name: paragraph, widget: text }
+          - label: "Steps (numbered)"
+            name: steps
+            widget: list
+            required: false
+            field: { label: "Step", name: step, widget: string }
+          - label: "Bullets"
+            name: bullets
+            widget: list
+            required: false
+            field: { label: "Bullet", name: bullet, widget: string }
+          - label: "Measurement checklist (tick boxes)"
+            name: checklist
+            widget: list
+            required: false
+            field: { label: "Item", name: item, widget: string }
+          - { label: "Section image (optional)", name: image, widget: image, required: false }
+          - { label: "Image alt text", name: image_alt, widget: string, required: false }
+          - { label: "Image caption (created visual disclosure)", name: image_caption, widget: text, required: false }
+      - label: "Products (3-5 types; price haath se kabhi nahi)"
+        name: products
+        widget: list
+        required: false
+        summary: "{{fields.name}}"
+        fields:
+          - { label: "Product type name", name: name, widget: string }
+          - { label: "Best for", name: best_for, widget: string }
+          - { label: "First check (measurement)", name: first_check, widget: string }
+          - { label: "Skip it if", name: skip_if, widget: string }
+          - { label: "Description", name: description, widget: text }
+          - label: "Pros"
+            name: pros
+            widget: list
+            field: { label: "Pro", name: pro, widget: string }
+          - label: "Cons"
+            name: cons
+            widget: list
+            field: { label: "Con", name: con, widget: string }
+          - label: "Amazon search words (tag khud lag jayega; YA ye, YA exact URL)"
+            name: amazon_search
+            widget: string
+            required: false
+          - label: "Exact Amazon URL (sirf verified ASIN, tag=waqasali087c-20 lazmi)"
+            name: amazon_url
+            widget: string
+            required: false
+      - label: "Setup steps"
+        name: setup_steps
+        widget: list
+        required: false
+        field: { label: "Step", name: step, widget: string }
+      - label: "Mistakes that waste money"
+        name: mistakes
+        widget: list
+        required: false
+        field: { label: "Mistake", name: mistake, widget: string }
+      - label: "FAQs"
+        name: faqs
+        widget: list
+        required: false
+        summary: "{{fields.q}}"
+        fields:
+          - { label: "Question", name: q, widget: string }
+          - { label: "Answer", name: a, widget: text }
+      - label: "Related guides"
+        name: related
+        widget: relation
+        collection: guides
+        search_fields: [title]
+        value_field: slug
+        display_fields: [title]
+        multiple: true
+        required: false
