@@ -1,0 +1,440 @@
+#!/usr/bin/env python3
+"""FitFirst Home blog builder. Python standard library only.
+
+Ek content JSON file = ek guide page + homepage card + guides card + sitemap entry.
+Existing guides (generate=false) kabhi overwrite nahi hotay, sirf un ke cards
+aur sitemap metadata use hotay hain.
+"""
+import argparse
+import html
+import json
+import re
+import sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import quote_plus, urlparse, parse_qs
+
+ROOT = Path(__file__).resolve().parent          # tools/blog-system/
+SITE = ROOT.parent.parent                        # repo root = site root
+CONTENT_DIR = SITE / "content" / "guides"
+TEMPLATE = ROOT / "templates" / "guide.html"
+BASE_URL = "https://waqas307-tech.github.io/fitfirst-home"
+AMAZON_TAG = "waqasali087c-20"
+GA4_ID = "G-8RWMFXE7TK"
+BEGIN = "<!-- BEGIN GENERATED GUIDE CARDS -->"
+END = "<!-- END GENERATED GUIDE CARDS -->"
+
+# Static pages jo guides nahi hain. Sitemap in se + guide metadata se banta hai,
+# taake sample/delete ke baad purani entry na reh jaye.
+STATIC_PAGES = [
+    ("", "2026-12-21"),
+    ("guides/index.html", "2026-12-21"),
+    ("about.html", "2026-12-21"),
+    ("affiliate-disclosure.html", "2026-12-21"),
+    ("privacy.html", "2026-12-21"),
+    ("contact.html", "2026-12-21"),
+    ("credits.html", "2026-12-21"),
+    ("terms.html", "2026-12-21"),
+    ("checklist.html", "2026-12-21"),
+    ("ask.html", "2026-12-22"),
+    ("method.html", "2026-12-23"),
+]
+
+REQUIRED = ["slug", "title", "description", "summary", "category",
+            "read_minutes", "published", "updated", "card_image", "card_alt"]
+REQUIRED_NEW = ["lede", "short_answer", "hero_image", "hero_alt",
+                "hero_caption", "sections", "products", "faqs"]
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def inline(value):
+    """Escape, phir **bold** ko <strong> mein badlo."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(value))
+
+
+def long_date(iso):
+    return date.fromisoformat(iso).strftime("%B %-d, %Y")
+
+
+def amazon_url(product, slug):
+    has_search = bool(product.get("amazon_search"))
+    has_url = bool(product.get("amazon_url"))
+    if has_search == has_url:
+        raise ValueError(f"{slug}: product '{product.get('name')}' mein "
+                         "amazon_search ya amazon_url mein se sirf ek do")
+    if has_search:
+        return ("https://www.amazon.com/s?k="
+                + quote_plus(product["amazon_search"])
+                + f"&tag={AMAZON_TAG}")
+    url = product["amazon_url"]
+    parsed = urlparse(url)
+    if parsed.netloc not in ("www.amazon.com", "amazon.com"):
+        raise ValueError(f"{slug}: amazon_url amazon.com par nahi hai: {url}")
+    tags = parse_qs(parsed.query).get("tag", [])
+    if tags != [AMAZON_TAG]:
+        raise ValueError(f"{slug}: amazon_url par tag={AMAZON_TAG} lazmi hai: {url}")
+    return url
+
+
+def load_guides():
+    guides = []
+    for path in sorted(CONTENT_DIR.glob("*.json")):
+        if path.name.startswith("_"):
+            continue
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as e:
+            raise ValueError(f"{path.name}: JSON ghalat hai: {e}")
+        data["_file"] = path.name
+        guides.append(data)
+    return guides
+
+
+def validate(guides):
+    errors = []
+    slugs, orders = set(), set()
+    for g in guides:
+        name = g.get("_file", "?")
+        for field in REQUIRED:
+            if not g.get(field):
+                errors.append(f"{name}: '{field}' missing hai")
+        if errors and not g.get("slug"):
+            continue
+        slug = g.get("slug", "")
+        if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", slug or ""):
+            errors.append(f"{name}: slug sirf choti abc, number aur hyphen ho")
+        if name != f"{slug}.json":
+            errors.append(f"{name}: file ka naam slug se match kare: {slug}.json")
+        if slug in slugs:
+            errors.append(f"{name}: duplicate slug '{slug}'")
+        slugs.add(slug)
+        order = g.get("order", 999)
+        if order in orders:
+            errors.append(f"{name}: duplicate order {order}")
+        orders.add(order)
+        try:
+            pub, upd = date.fromisoformat(g["published"]), date.fromisoformat(g["updated"])
+            if upd < pub:
+                errors.append(f"{name}: updated, published se pehle nahi ho sakta")
+        except (ValueError, KeyError, TypeError):
+            errors.append(f"{name}: published/updated YYYY-MM-DD format mein hon")
+        if not isinstance(g.get("read_minutes"), int) or g["read_minutes"] < 1:
+            errors.append(f"{name}: read_minutes positive number ho")
+        for img_field in ("card_image", "hero_image"):
+            img = g.get(img_field)
+            if img and not (SITE / img).exists():
+                errors.append(f"{name}: {img_field} file nahi mili: {img}")
+        if g.get("generate", True):
+            for field in REQUIRED_NEW:
+                if not g.get(field):
+                    errors.append(f"{name}: naye guide ke liye '{field}' lazmi hai")
+            for p in g.get("products", []):
+                for field in ("name", "best_for", "first_check", "skip_if",
+                              "description", "pros", "cons"):
+                    if not p.get(field):
+                        errors.append(f"{name}: product mein '{field}' missing hai")
+                try:
+                    amazon_url(p, slug)
+                except ValueError as e:
+                    errors.append(str(e))
+            for s in g.get("sections", []):
+                if not s.get("heading") or not s.get("id"):
+                    errors.append(f"{name}: har section mein heading aur id lazmi hai")
+                img = s.get("image")
+                if img and not (SITE / img).exists():
+                    errors.append(f"{name}: section image nahi mili: {img}")
+            for faq in g.get("faqs", []):
+                if not faq.get("q") or not faq.get("a"):
+                    errors.append(f"{name}: har FAQ mein q aur a lazmi hai")
+        else:
+            if not (SITE / "guides" / f"{slug}.html").exists():
+                errors.append(f"{name}: generate=false hai lekin guides/{slug}.html maujood nahi")
+    for g in guides:
+        for rel in g.get("related", []):
+            if rel == g.get("slug"):
+                errors.append(f"{g['_file']}: related mein apna slug nahi ho sakta")
+            elif rel not in slugs:
+                errors.append(f"{g['_file']}: related slug '{rel}' maujood nahi")
+    if errors:
+        raise ValueError("Validation fail:\n- " + "\n- ".join(errors))
+    return sorted(guides, key=lambda g: (g.get("order", 999), g["slug"]))
+
+
+def card_html(g, prefix):
+    href = f"{prefix}guides/{g['slug']}.html"
+    title = g.get("card_title") or g["title"]
+    return (f'<article class="card guide-card"><img class="card-photo" src="{prefix}{esc(g["card_image"])}" '
+            f'alt="{esc(g["card_alt"])}" loading="lazy" decoding="async"><span class="tag">{esc(g["category"])}</span>'
+            f'<a class="title" href="{href}">{esc(title)}</a><p class="card-summary">{esc(g["summary"])}</p>'
+            f'<div class="badges"><span class="badge">{g["read_minutes"]} min read</span>'
+            f'<span class="badge">Checklist</span></div><a href="{href}">Read the guide &#8594;</a></article>')
+
+
+def replace_between(path, new_inner, label):
+    text = path.read_text(encoding="utf-8")
+    if BEGIN not in text or END not in text:
+        raise ValueError(f"{path.name}: GENERATED GUIDE CARDS markers nahi mile ({label})")
+    pattern = re.compile(re.escape(BEGIN) + r".*?" + re.escape(END), re.S)
+    new_text = pattern.sub(BEGIN + new_inner + END, text, count=1)
+    if new_text != text:
+        path.write_text(new_text, encoding="utf-8")
+        return True
+    return False
+
+
+def update_cards(guides):
+    changed = []
+    home_cards = "".join(card_html(g, "") for g in guides)
+    if replace_between(SITE / "index.html", home_cards, "homepage"):
+        changed.append("index.html (homepage cards)")
+    guide_cards = "".join(card_html(g, "../") for g in guides)
+    guides_index = SITE / "guides" / "index.html"
+    if replace_between(guides_index, guide_cards, "guides index"):
+        changed.append("guides/index.html (cards)")
+    # Guide count aur filter categories bhi content se sync rakho.
+    text = guides_index.read_text(encoding="utf-8")
+    new_text = re.sub(r'(<p id="guide-count"[^>]*>).*?(</p>)',
+                      rf"\g<1>{len(guides)} guides for your space\g<2>", text, count=1)
+    categories = []
+    for g in guides:
+        if g["category"] not in categories:
+            categories.append(g["category"])
+    options = '<option value="">All spaces</option>' + "".join(
+        f'<option value="{esc(c)}">{esc(c)}</option>' for c in categories)
+    new_text = re.sub(r'(<select id="guide-filter"[^>]*>).*?(</select>)',
+                      rf"\g<1>{options}\g<2>", new_text, count=1)
+    if new_text != text:
+        guides_index.write_text(new_text, encoding="utf-8")
+        changed.append("guides/index.html (count/filter)")
+    return changed
+
+
+def update_sitemap(guides):
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for path, lastmod in STATIC_PAGES:
+        lines.append(f"<url><loc>{BASE_URL}/{path}</loc><lastmod>{lastmod}</lastmod></url>")
+    for g in guides:
+        lines.append(f"<url><loc>{BASE_URL}/guides/{g['slug']}.html</loc>"
+                     f"<lastmod>{g['updated']}</lastmod></url>")
+    lines.append("</urlset>")
+    content = "\n".join(lines) + "\n"
+    target = SITE / "sitemap.xml"
+    if not target.exists() or target.read_text(encoding="utf-8") != content:
+        target.write_text(content, encoding="utf-8")
+        return True
+    return False
+
+
+def section_html(s):
+    out = [f'<h2 id="{esc(s["id"])}">{esc(s["heading"])}</h2>']
+    if s.get("image"):
+        out.append(f'<figure class="photo-break"><img loading="lazy" src="../{esc(s["image"])}" '
+                   f'alt="{esc(s.get("image_alt", ""))}" decoding="async" width="1600" height="1000">'
+                   f'<figcaption>{inline(s.get("image_caption", ""))} '
+                   f'<a href="../credits.html">Image credits</a></figcaption></figure>')
+    for p in s.get("paragraphs", []):
+        out.append(f"<p>{inline(p)}</p>")
+    if s.get("checklist"):
+        items = "".join(f"<label><input type=\"checkbox\"> {esc(i)}</label>" for i in s["checklist"])
+        out.append(f'<div class="mini-check"><p class="mini-head">Tick as you measure</p>{items}'
+                   f'<div class="progress"><span></span></div>'
+                   f'<p data-progress>0 of {len(s["checklist"])} done</p></div>'
+                   '<p>Use the <a href="../checklist.html">free 2-minute measurement checklist</a> '
+                   'and write the numbers down before shopping.</p>')
+    if s.get("steps"):
+        out.append('<ol class="steps">' + "".join(f"<li>{inline(i)}</li>" for i in s["steps"]) + "</ol>")
+    if s.get("bullets"):
+        out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in s["bullets"]) + "</ul>")
+    return "".join(out)
+
+
+def products_html(g):
+    rows, cards = [], []
+    for i, p in enumerate(g["products"], 1):
+        url = esc(amazon_url(p, g["slug"]))
+        rows.append(f'<tr><td><a data-amazon href="{url}" target="_blank" rel="sponsored nofollow noopener">'
+                    f'{esc(p["name"])}</a></td><td>{esc(p["best_for"])}</td>'
+                    f'<td>{esc(p["first_check"])}</td><td>{esc(p["skip_if"])}</td></tr>')
+        pros = "".join(f"<li>{esc(x)}</li>" for x in p["pros"])
+        cons = "".join(f"<li>{esc(x)}</li>" for x in p["cons"])
+        cards.append(
+            f'<article class="product" id="pick-{i}"><span class="tag">{esc(p["best_for"])}</span>'
+            f'<h3>{esc(p["name"])}</h3><p class="spec-note">Illustrative created visual in this guide. '
+            f'Not the linked product. Example type to compare on Amazon, checked as a category on '
+            f'{long_date(g["updated"])}. Confirm exact variant and dimensions on the listing.</p>'
+            f'<p>{inline(p["description"])}</p><div class="proscons">'
+            f'<div class="pros"><h4>Why it can work</h4><ul>{pros}</ul></div>'
+            f'<div class="cons"><h4>Watch out</h4><ul>{cons}</ul></div></div>'
+            f'<p><strong>Skip it if:</strong> {esc(p["skip_if"])}</p>'
+            f'<p><a class="btn btn-amazon" data-amazon href="{url}" target="_blank" '
+            f'rel="sponsored nofollow noopener">Check price on Amazon</a></p></article>')
+    heading = g.get("products_heading", "Best options, compared")
+    return (f'<h2 id="picks">{esc(heading)}</h2><p>Product types, not tested brands. '
+            'Each earns its place only if your measurements support it.</p>'
+            '<div class="table-wrap" tabindex="0"><table><thead><tr><th>Example pick</th>'
+            '<th>Best for</th><th>First check</th><th>Skip if</th></tr></thead><tbody>'
+            + "".join(rows) + "</tbody></table></div>" + "".join(cards))
+
+
+def body_html(g, by_slug):
+    parts = [section_html(s) for s in g["sections"]]
+    parts.append(products_html(g))
+    if g.get("setup_steps"):
+        parts.append('<h2 id="setup">Setup in one session</h2><ol class="steps">'
+                     + "".join(f"<li>{inline(i)}</li>" for i in g["setup_steps"]) + "</ol>")
+    if g.get("mistakes"):
+        parts.append('<h2 id="mistakes">Mistakes that waste money</h2><ul>'
+                     + "".join(f"<li>{inline(i)}</li>" for i in g["mistakes"]) + "</ul>")
+    faqs = "".join(f"<details><summary>{esc(f['q'])}</summary><p>{inline(f['a'])}</p></details>"
+                   for f in g["faqs"])
+    parts.append(f'<h2>Frequently asked questions</h2><div class="faq">{faqs}</div>')
+    parts.append('<aside class="author-box"><p class="author-box-title">Researched by FitFirst Home, '
+                 'an independent research project</p><p>No invented hands-on testing. Method: constraint '
+                 'first, measure usable space, compare product types, name who should skip each. '
+                 f'Published {long_date(g["published"])}.</p></aside>')
+    related = [by_slug[s] for s in g.get("related", [])]
+    if related:
+        links = "".join(f'<li><a href="{r["slug"]}.html">{esc(r.get("card_title") or r["title"])}</a></li>'
+                        for r in related)
+        parts.append('<nav class="cluster-links" aria-label="Related measured guides">'
+                     f'<h2>Related measured guides</h2><ul>{links}'
+                     '<li><a href="../checklist.html">Free measurement checklist</a></li></ul></nav>')
+        cards = "".join(
+            f'<article class="card guide-card"><img class="card-photo" src="../{esc(r["card_image"])}" '
+            f'alt="{esc(r["card_alt"])}" loading="lazy"><span class="tag">{esc(r["category"])}</span>'
+            f'<a class="title" href="{r["slug"]}.html">{esc(r.get("card_title") or r["title"])}</a>'
+            f'<p>{esc(r["summary"])}</p></article>' for r in related[:3])
+        parts.append(f'<h2>Keep solving the small-space puzzle</h2><div class="grid3">{cards}</div>')
+    return "".join(parts)
+
+
+def toc_html(g):
+    items = [(s["id"], s.get("toc_label") or s["heading"]) for s in g["sections"]]
+    items.append(("picks", g.get("products_heading", "Best options, compared")))
+    if g.get("setup_steps"):
+        items.append(("setup", "Setup"))
+    if g.get("mistakes"):
+        items.append(("mistakes", "Mistakes"))
+    return "".join(f'<li><a href="#{esc(i)}">{esc(label)}</a></li>' for i, label in items)
+
+
+def json_ld(g):
+    canonical = f"{BASE_URL}/guides/{g['slug']}.html"
+    data = [
+        {"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
+         "description": g["description"],
+         "author": {"@type": "Organization", "name": "FitFirst Home"},
+         "publisher": {"@type": "Organization", "name": "FitFirst Home"},
+         "mainEntityOfPage": canonical, "datePublished": g["published"],
+         "dateModified": g["updated"], "image": f"{BASE_URL}/{g['hero_image']}"},
+        {"@context": "https://schema.org", "@type": "FAQPage",
+         "mainEntity": [{"@type": "Question", "name": f["q"],
+                         "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
+                        for f in g["faqs"]]},
+    ]
+    return json.dumps(data, ensure_ascii=False)
+
+
+def render_guide(g, by_slug):
+    top = g["products"][0]
+    top_cta = (f'<p class="verdict-cta"><a class="btn btn-amazon" data-amazon '
+               f'href="{esc(amazon_url(top, g["slug"]))}" target="_blank" '
+               f'rel="sponsored nofollow noopener">Check the top pick on Amazon</a>'
+               f'<span>{esc(top["best_for"])}: {esc(top["name"])}. '
+               'Confirm dimensions on the listing first.</span></p>')
+    ask_q = g.get("ask_question") or f"Help me organize my {g['category'].lower()} in a small space"
+    values = {
+        "TITLE": esc(g["title"]), "DESCRIPTION": esc(g["description"]),
+        "CANONICAL": f"{BASE_URL}/guides/{g['slug']}.html",
+        "OG_IMAGE": f"{BASE_URL}/{g['hero_image']}",
+        "PUBLISHED": g["published"], "UPDATED": g["updated"],
+        "PUBLISHED_LONG": long_date(g["published"]), "UPDATED_LONG": long_date(g["updated"]),
+        "CATEGORY": esc(g["category"]), "LEDE": inline(g["lede"]),
+        "READ_MINUTES": g["read_minutes"], "HERO_IMAGE": esc(g["hero_image"]),
+        "HERO_ALT": esc(g["hero_alt"]), "HERO_CAPTION": inline(g["hero_caption"]),
+        "SHORT_ANSWER": inline(g["short_answer"]), "TOP_PICK_CTA": top_cta,
+        "TOC": toc_html(g), "BODY": body_html(g, by_slug), "JSON_LD": json_ld(g),
+        "ASK_Q": quote_plus(ask_q), "ASK_CONTEXT": quote_plus(f"FitFirst {g['category']} guide"),
+    }
+    text = TEMPLATE.read_text(encoding="utf-8")
+    for key, value in values.items():
+        text = text.replace("{{" + key + "}}", str(value))
+    leftover = re.findall(r"{{[A-Z_]+}}", text)
+    if leftover:
+        raise ValueError(f"{g['slug']}: template placeholders reh gaye: {leftover}")
+    if GA4_ID not in text or AMAZON_TAG not in text:
+        raise ValueError(f"{g['slug']}: GA4 ya Amazon tag generated page mein nahi")
+    return text
+
+
+def check_links():
+    """Site ke tamam HTML mein local href/src check karo."""
+    broken = []
+    for page in sorted(SITE.rglob("*.html")):
+        if page.relative_to(SITE).parts[0] in ("tools", "admin"):
+            continue  # template aur CMS portal, public pages nahi
+        text = page.read_text(encoding="utf-8", errors="ignore")
+        for attr in re.findall(r'(?:href|src)="([^"]+)"', text):
+            if attr.startswith(("http://", "https://", "mailto:", "tel:", "#", "data:")):
+                continue
+            target = attr.split("#")[0].split("?")[0]
+            if not target:
+                continue
+            resolved = (page.parent / target).resolve()
+            if not resolved.exists():
+                broken.append(f"{page.relative_to(SITE)} -> {attr}")
+        for url in re.findall(r'href="(https://(?:www\.)?amazon\.com[^"]*)"', text):
+            tags = parse_qs(urlparse(html.unescape(url)).query).get("tag", [])
+            if tags != [AMAZON_TAG]:
+                broken.append(f"{page.relative_to(SITE)} -> Amazon link par sahi tag nahi: {url}")
+    return broken
+
+
+def main():
+    parser = argparse.ArgumentParser(description="FitFirst blog builder")
+    parser.add_argument("--check", action="store_true",
+                        help="sirf validation aur broken-link check, kuch likho mat")
+    args = parser.parse_args()
+    try:
+        guides = validate(load_guides())
+    except ValueError as e:
+        print(e, file=sys.stderr)
+        return 1
+    by_slug = {g["slug"]: g for g in guides}
+    print(f"Guides: {len(guides)} "
+          f"({sum(1 for g in guides if not g.get('generate', True))} existing, "
+          f"{sum(1 for g in guides if g.get('generate', True))} generated)")
+    if args.check:
+        broken = check_links()
+        if broken:
+            print("Broken links:\n- " + "\n- ".join(broken), file=sys.stderr)
+            return 1
+        print("Check pass: validation theek, broken links 0, Amazon tags theek.")
+        return 0
+    changed = []
+    for g in guides:
+        if not g.get("generate", True):
+            continue  # existing guide HTML kabhi overwrite nahi
+        out = SITE / "guides" / f"{g['slug']}.html"
+        content = render_guide(g, by_slug)
+        if not out.exists() or out.read_text(encoding="utf-8") != content:
+            out.write_text(content, encoding="utf-8")
+            changed.append(f"guides/{g['slug']}.html (generated)")
+    changed += update_cards(guides)
+    if update_sitemap(guides):
+        changed.append("sitemap.xml")
+    broken = check_links()
+    if broken:
+        print("Broken links:\n- " + "\n- ".join(broken), file=sys.stderr)
+        return 1
+    print("Changed: " + (", ".join(changed) if changed else "kuch nahi, sab up to date"))
+    print("QA pass: broken links 0, Amazon tags theek.")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
