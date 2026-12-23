@@ -1,0 +1,48 @@
+name: Build FitFirst site from content
+
+# Admin portal (Sveltia CMS) content/guides/*.json commit karta hai.
+# Ye workflow build chala kar generated HTML wapas main par commit karta hai,
+# phir GitHub Pages khud deploy kar deta hai.
+# Loop nahi banta: trigger sirf content/admin/tools paths par hai, aur
+# build ka commit sirf generated HTML/sitemap badalta hai. Upar se actor
+# guard aur [skip ci] bhi hai.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "admin/**"
+      - "tools/**"
+      - "assets/images/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build guides, cards and sitemap
+        run: python3 tools/blog-system/build.py
+      - name: Commit generated files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add guides/*.html index.html guides/index.html sitemap.xml
+          if git diff --cached --quiet; then
+            echo "Kuch nahi badla, commit skip."
+          else
+            git commit -m "Build site from content [skip ci]"
+            git push
+          fi
