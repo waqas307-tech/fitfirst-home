@@ -50,6 +50,15 @@ function fallback(q){
  if(isHome(q))return{title:"Practical home and kitchen help",body:["Tell me your space size, budget range, servings, or what you already own, and I can tailor the next step.","For now, start by measuring the space or listing the tools you have, then compare options that fit those limits."],products:[product("Small kitchen and home organization options","Measure first and compare dimensions on the listing.","small kitchen home organization tools")]};
  return{title:"I can help with home, kitchen and food",body:["Ask me any recipe, cooking tool, small-space organization, measurement or shopping-help question.","Try: Best recipe to make apple jam, or what fits under my sink around pipes?"],products:[]};
 }
+function normalizeAnswer(data){
+ if(!data||typeof data!=="object")return null;
+ var body=Array.isArray(data.body)?data.body.map(String).filter(Boolean):(data.body?[String(data.body)]:[]);
+ if(!body.length)return null;
+ return{title:String(data.title||"FitFirst answer"),body:body,products:Array.isArray(data.products)?data.products:[],followUp:String(data.followUp||"")};
+}
+function compactHistory(history,limit,chars){
+ return (history||[]).slice(-(limit||6)).map(function(x){return{role:x.role==="assistant"?"assistant":"user",text:String(x.text||"").slice(0,chars||500)};}).filter(function(x){return x.text;});
+}
 function track(name,params){if(typeof window!=="undefined"&&typeof window.gtag==="function")window.gtag("event",name,params||{});}
 function safeProduct(p){
  if(typeof p==="string")return CATALOG[p]||null;
@@ -78,13 +87,18 @@ function init(){
   track("ask_question",{topic:isRecipe(q)?"recipe":isHome(q)?"home":"other"});
   var backend=(window.FITFIRST_CONFIG&&window.FITFIRST_CONFIG.askBackendUrl)||"";
   if(!backend){var f=fallback(q);renderAnswer(log,f,"fallback");history.push({role:"user",text:q},{role:"assistant",text:f.title+": "+f.body.join(" ")});history=history.slice(-6);return;}
-  var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},20000);
-  fetch(backend,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,history:history.slice(-6)}),signal:ctrl.signal})
-   .then(function(r){if(!r.ok)throw new Error("backend "+r.status);return r.json();})
-   .then(function(data){clearTimeout(timer);if(!data||!data.title||!data.body)throw new Error("bad response");renderAnswer(log,data,"ai");history.push({role:"user",text:q},{role:"assistant",text:data.title+": "+(data.body||[]).join(" ")});history=history.slice(-6);})
-   .catch(function(){clearTimeout(timer);var f=fallback(q);renderAnswer(log,f,"fallback");history.push({role:"user",text:q},{role:"assistant",text:f.title+": "+f.body.join(" ")});history=history.slice(-6);});
+  function askBackend(hist,timeoutMs){
+   var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},timeoutMs);
+   return fetch(backend,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,history:hist}),signal:ctrl.signal})
+    .then(function(r){return r.json().catch(function(){return null;}).then(function(data){if(!r.ok)throw new Error("backend "+r.status);var normalized=normalizeAnswer(data);if(!normalized)throw new Error("bad response");return normalized;});})
+    .then(function(data){clearTimeout(timer);return data;},function(err){clearTimeout(timer);throw err;});
+  }
+  askBackend(compactHistory(history,6,500),35000)
+   .catch(function(){return askBackend(compactHistory(history,2,300),35000);})
+   .then(function(data){renderAnswer(log,data,"ai");history.push({role:"user",text:q},{role:"assistant",text:(data.title+": "+data.body.join(" ")).slice(0,500)});history=history.slice(-6);})
+   .catch(function(){var f=fallback(q);renderAnswer(log,f,"fallback");history.push({role:"user",text:q});history=history.slice(-6);});
  });
 }
 if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();}
-if(typeof module!=="undefined"&&module.exports)module.exports={CATALOG:CATALOG,fallback:fallback,cleanTerm:cleanTerm,amzSearch:amzSearch,safeProduct:safeProduct,isRecipe:isRecipe,isHome:isHome};
+if(typeof module!=="undefined"&&module.exports)module.exports={CATALOG:CATALOG,fallback:fallback,cleanTerm:cleanTerm,amzSearch:amzSearch,safeProduct:safeProduct,isRecipe:isRecipe,isHome:isHome,normalizeAnswer:normalizeAnswer,compactHistory:compactHistory};
 })();
