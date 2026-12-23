@@ -80,13 +80,15 @@ function init(){
  var form=document.getElementById("ask-form"),input=document.getElementById("ask-input"),log=document.getElementById("ask-log"),history=[];
  if(!form||!input||!log)return;
  log.addEventListener("click",function(e){var a=e.target.closest("[data-ask-product]");if(a)track("ask_amazon_click",{product:a.getAttribute("data-ask-product")});});
+ try{var params=new URLSearchParams(location.search);var prefill=(params.get("q")||"").slice(0,300);var context=(params.get("context")||"").slice(0,160);if(prefill)input.value=prefill;else if(context)input.value='Help me apply the guide "'+context+'" to my space.';if(context)history.push({role:"user",text:"Context: I am reading the FitFirst guide: "+context});}catch(e){}
  document.querySelectorAll("[data-ask-prompt]").forEach(function(b){b.addEventListener("click",function(){input.value=b.getAttribute("data-ask-prompt");form.requestSubmit();});});
  form.addEventListener("submit",function(e){
-  e.preventDefault();var q=input.value.trim();if(!q)return;input.value="";
+  e.preventDefault();var q=input.value.trim();if(!q)return;input.value="";var submit=form.querySelector('button[type="submit"]');if(submit){submit.disabled=true;submit.textContent="Thinking...";}
   log.insertAdjacentHTML("beforeend",'<div class="ask-msg ask-user"></div>');log.lastElementChild.textContent=q;log.scrollTop=log.scrollHeight;
   track("ask_question",{topic:isRecipe(q)?"recipe":isHome(q)?"home":"other"});
+  log.insertAdjacentHTML("beforeend",'<div class="ask-msg ask-bot ask-loading" role="status" aria-live="polite"><span class="ask-spinner" aria-hidden="true"></span><span>Thinking through your space...</span></div>');var loading=log.lastElementChild;log.scrollTop=log.scrollHeight;
   var backend=(window.FITFIRST_CONFIG&&window.FITFIRST_CONFIG.askBackendUrl)||"";
-  if(!backend){var f=fallback(q);renderAnswer(log,f,"fallback");history.push({role:"user",text:q},{role:"assistant",text:f.title+": "+f.body.join(" ")});history=history.slice(-6);return;}
+  if(!backend){var f=fallback(q);renderAnswer(log,f,"fallback");if(submit){submit.disabled=false;submit.textContent="Ask";}history.push({role:"user",text:q},{role:"assistant",text:f.title+": "+f.body.join(" ")});history=history.slice(-6);return;}
   function askBackend(hist,timeoutMs){
    var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},timeoutMs);
    return fetch(backend,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,history:hist}),signal:ctrl.signal})
@@ -95,8 +97,8 @@ function init(){
   }
   askBackend(compactHistory(history,6,500),35000)
    .catch(function(){return askBackend(compactHistory(history,2,300),35000);})
-   .then(function(data){renderAnswer(log,data,"ai");history.push({role:"user",text:q},{role:"assistant",text:(data.title+": "+data.body.join(" ")).slice(0,500)});history=history.slice(-6);})
-   .catch(function(){var f=fallback(q);renderAnswer(log,f,"fallback");history.push({role:"user",text:q});history=history.slice(-6);});
+   .then(function(data){if(loading)loading.remove();renderAnswer(log,data,"ai");if(submit){submit.disabled=false;submit.textContent="Ask";input.focus();}history.push({role:"user",text:q},{role:"assistant",text:(data.title+": "+data.body.join(" ")).slice(0,500)});history=history.slice(-6);})
+   .catch(function(){if(loading)loading.remove();var f=fallback(q);renderAnswer(log,f,"fallback");if(submit){submit.disabled=false;submit.textContent="Ask";input.focus();}history.push({role:"user",text:q});history=history.slice(-6);});
  });
 }
 if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();}

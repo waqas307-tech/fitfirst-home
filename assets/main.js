@@ -7,6 +7,10 @@
   var btn=document.querySelector(".menu-btn"),nav=document.querySelector("nav.main");
   if(btn&&nav){btn.addEventListener("click",function(){var open=nav.classList.toggle("open");btn.setAttribute("aria-expanded",open);});}
   var y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();
+  var askFloat=document.querySelector('[data-ask-float]');
+  if(askFloat){try{if(sessionStorage.getItem('fitfirst-hide-ask')==='1')askFloat.hidden=true;}catch(e){}
+    var askClose=askFloat.querySelector('[data-ask-float-close]');
+    if(askClose)askClose.addEventListener('click',function(){askFloat.hidden=true;try{sessionStorage.setItem('fitfirst-hide-ask','1');}catch(e){}});}
 })();
 
 /* TOC scrollspy: highlight the section being read in the sidebar */

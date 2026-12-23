@@ -442,3 +442,15 @@ footer.site{margin-top:0}
 .ask-hero .disclosure,.ask-disclosure{font-size:.82rem;font-weight:400;line-height:1.45;color:#565959}
 .ask-hero .disclosure{background:transparent;border:0;border-left:2px solid #d5d9d9;border-radius:0;padding:2px 0 2px 10px;margin:18px 0}
 .ask-product small{font-size:.78rem;font-weight:400;line-height:1.4;color:#565959}
+
+/* Ask FitFirst discovery polish 2026-12-23 */
+.home-ask{background:#fff;border:1px solid #d5d9d9;border-top:4px solid #ff8a00;border-radius:14px;padding:16px;margin:22px 0 16px;box-shadow:0 8px 24px rgba(19,25,33,.10);max-width:680px}
+.home-ask-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;color:#131921}.home-ask-head span{color:#ff8a00;font-size:1.15rem}.home-ask-head strong{font-size:1.08rem}.home-ask-head small{color:#565959}
+.home-ask-row{display:flex;gap:8px;margin-top:12px}.home-ask-row input{flex:1;min-width:0;border:2px solid #131921;border-radius:9px;padding:12px 13px;font:inherit;background:#fff;color:#131921}.home-ask-row button{background:#ff8a00;color:#131921;border:0;border-radius:9px;padding:0 20px;font:inherit;font-weight:800;cursor:pointer;white-space:nowrap}.home-ask-row button:hover{background:#f59e0b}
+.home-ask-examples{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}.home-ask-examples a{color:#007185;background:#f0f7f8;border:1px solid #c7e3e8;border-radius:999px;padding:6px 10px;font-size:.86rem;text-decoration:none}.home-ask-examples a:hover{text-decoration:underline}
+.home-ask :focus-visible,.ask-float :focus-visible,.ask-form :focus-visible,.ask-prompts button:focus-visible{outline:3px solid #007185;outline-offset:2px}
+.ask-float{position:fixed;right:18px;bottom:22px;z-index:60;display:flex;align-items:stretch;filter:drop-shadow(0 8px 18px rgba(19,25,33,.28))}
+.ask-float-link{display:inline-flex;align-items:center;gap:7px;background:#131921;color:#fff;border:2px solid #ff8a00;border-radius:999px 0 0 999px;padding:11px 15px;font-weight:800;text-decoration:none;line-height:1}.ask-float-link span{color:#ff8a00}.ask-float-link:hover{background:#232f3e;color:#fff}
+.ask-float-close{border:2px solid #ff8a00;border-left:0;background:#232f3e;color:#fff;border-radius:0 999px 999px 0;padding:0 10px;cursor:pointer;font-size:1rem;line-height:1}
+.ask-loading{display:flex;align-items:center;gap:9px;color:#565959}.ask-spinner{width:16px;height:16px;border:2px solid #d5d9d9;border-top-color:#ff8a00;border-radius:50%;animation:askspin .8s linear infinite;flex:0 0 auto}@keyframes askspin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.ask-spinner{animation:none}}
+@media(max-width:700px){.home-ask{padding:14px;margin:18px 0 14px}.home-ask-row{flex-direction:column}.home-ask-row button{padding:12px}.ask-float{right:12px;bottom:86px}.ask-float-link{padding:10px 13px;font-size:.94rem}.ask-log{height:360px}.ask-form{padding:12px}.ask-form button{padding:0 16px}}
