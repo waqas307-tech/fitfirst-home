@@ -32,25 +32,6 @@
   Object.keys(map).forEach(function(id){obs.observe(document.getElementById(id));});
 })();
 
-/* Dismissible mobile sticky top-pick bar: only after 45% scroll */
-(function(){
-  var bar=document.querySelector(".sticky-cta"),close=document.querySelector(".sticky-cta-close");
-  if(!bar)return;
-  try{if(sessionStorage.getItem("fitfirst-sticky-closed")==="1"){bar.remove();return;}}catch(e){}
-  function onScroll(){
-    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
-    var show=max>0&&(h.scrollTop/max)>=0.45;
-    bar.classList.toggle("is-visible",show);
-    document.body.classList.toggle("has-sticky-cta",show);
-  }
-  document.addEventListener("scroll",onScroll,{passive:true});onScroll();
-  if(close){close.addEventListener("click",function(){
-    try{sessionStorage.setItem("fitfirst-sticky-closed","1");}catch(e){}
-    bar.remove();document.body.classList.remove("has-sticky-cta");
-    document.removeEventListener("scroll",onScroll);
-  });}
-})();
-
 /* GA4 event tracking, guarded if gtag is blocked or absent */
 (function(){
   function track(name,params){
@@ -84,9 +65,7 @@
 /* UX hook audit: progress, search, fit checker, share */
 (function(){
   var bar=document.createElement('div');bar.className='reading-progress';bar.setAttribute('aria-hidden','true');document.body.appendChild(bar);
-  var top=document.createElement('button');top.className='back-top';top.type='button';top.textContent='↑';top.setAttribute('aria-label','Back to top');top.hidden=true;document.body.appendChild(top);
-  top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
-  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';top.hidden=h.scrollTop<700;}
+  function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';}
   document.addEventListener('scroll',onScroll,{passive:true});onScroll();
   document.querySelectorAll('.table-wrap').forEach(function(w){var p=document.createElement('p');p.className='table-hint';p.textContent='Swipe sideways to compare. First column stays put.';w.parentNode.insertBefore(p,w);w.setAttribute('tabindex','0');w.setAttribute('aria-label','Scrollable comparison table');});
   var save=document.querySelector('.save-row');
