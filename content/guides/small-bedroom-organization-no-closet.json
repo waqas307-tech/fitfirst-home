@@ -1,0 +1,229 @@
+{
+ "ask_question": "Help me organize a small bedroom with no closet space, what should I measure first?",
+ "card_alt": "Organized small bedroom with navy bedding, under-bed storage bins and a slim garment rack",
+ "card_image": "assets/images/small-bedroom-organization-no-closet.jpg",
+ "card_title": "Small Bedroom, No Closet: 6 No-Drilling Fixes",
+ "category": "Bedroom",
+ "description": "Small bedroom organization when there is no closet space: one slim garment rack, under-bed bins, tall drawers and an over-door organizer, all with zero drilling.",
+ "existing": false,
+ "faqs": [
+  {
+   "a": "Build three zones: one hanging zone on a slim garment rack, closed drawers for folded clothes, and flat under-bed bins for seasonal pieces. Add an over-door organizer for shoes and small things. Measure the wall, the under-bed clearance and the door swing before buying anything.",
+   "q": "How do I organize a small bedroom with no closet at all?"
+  },
+  {
+   "a": "For most people, 24 to 36 inches of rail holds the clothes worn every week once seasonal and rarely worn pieces move under the bed. A rack 36 to 48 inches wide and about 60 inches tall fits most small rooms without swallowing the wall.",
+   "q": "How wide should a garment rack be for one person?"
+  },
+  {
+   "a": "Yes. A freestanding garment rack, under-bed bins, a tall drawer unit and an over-door organizer all install with zero holes and leave with you when you move. Nothing in this guide needs a drill.",
+   "q": "Can renters organize a bedroom without drilling?"
+  },
+  {
+   "a": "Measure the clearance from the floor to the underside of the bed frame, including any center rail that blocks a long bin. Most beds leave 6 to 12 inches. Buy bins at least half an inch shorter than that number so they slide without scraping.",
+   "q": "What size under-bed bins fit under most beds?"
+  },
+  {
+   "a": "Give laundry a slim lidded hamper beside the dresser, give tomorrow's outfit one hook on the door, and run a ten-minute weekly reset: clothes back to the rack, chair emptied, shoes back inside their boundary. The chair only wins when nothing else has a home.",
+   "q": "How do I stop clothes piling on the chair?"
+  }
+ ],
+ "generate": true,
+ "hero_alt": "Small organized bedroom with navy bedding and orange pillow, two under-bed storage bins, slim garment rack with hanging clothes and a tall drawer unit",
+ "hero_caption": "Created FitFirst Home commercial visual for this guide and its primary Pin. It shows the storage idea, not an exact brand product and not a tested item.",
+ "hero_image": "assets/images/small-bedroom-organization-no-closet.jpg",
+ "lede": "A bedroom with no closet does not fail because it is small. It fails because the clothes have no system: half on a chair, half in a laundry basket, the good shirt somewhere under both. The fix is not a wardrobe that eats the room. It is three zones you already have space for: one hanging rail, the flat land under the bed, and the back of the door.",
+ "mistakes": [
+  "Buying a wide garment rack before measuring the wall. A rack you cannot walk past becomes a wall of clothes.",
+  "Hanging everything you own. The rail is for weekly clothes only, seasonal pieces belong under the bed.",
+  "Under-bed bins bought by photo, not by clearance. Half an inch too tall and they never slide.",
+  "Deep open baskets for folded clothes. You will excavate them every morning. Drawers you can open fully win.",
+  "Letting the top of the drawer unit become a dumping shelf. One tray, one lamp, nothing else.",
+  "No home for laundry, so the chair becomes the hamper. A slim lidded hamper ends the chair pile."
+ ],
+ "order": 15,
+ "products": [
+  {
+   "amazon_search": "slim garment rack with shoe shelf small bedroom freestanding",
+   "best_for": "The one hanging zone",
+   "cons": [
+    "Open rails show everything, so they punish mess",
+    "Cheap frames lean under a full row of coats"
+   ],
+   "description": "One rail for the clothes you wear every week, a top shelf for folded knits and a shoe shelf at the base. This is the buy that replaces the closet, so choose sturdy over pretty.",
+   "first_check": "Wall width and walkway, keep at least 24 inches clear past the bed",
+   "name": "Slim garment rack with top and shoe shelves",
+   "pros": [
+    "No drilling, moves when you move",
+    "Hanging, folded and shoes in one footprint",
+    "See every outfit at a glance"
+   ],
+   "skip_if": "You own mostly folded clothes and rarely hang anything, drawers serve you better"
+  },
+  {
+   "amazon_search": "under bed storage bins with wheels lidded flat",
+   "best_for": "Seasonal clothes and spare bedding",
+   "cons": [
+    "Daily clothes buried here get forgotten",
+    "Overfilled lids pop and jam the slide"
+   ],
+   "description": "Flat, lidded, rolling bins turn the space under the bed into a second dresser. Sweaters, spare bedding and off-season shoes live here, out of sight but one pull away.",
+   "first_check": "Floor to frame clearance, buy bins half an inch shorter",
+   "name": "Flat under-bed storage bins with wheels and lids",
+   "pros": [
+    "Uses the biggest dead space in the room",
+    "Wheels mean one-handed pull-out",
+    "Lids keep dust off stored clothes"
+   ],
+   "skip_if": "Your bed sits on a solid platform base with no clearance"
+  },
+  {
+   "amazon_search": "tall narrow drawer unit bedroom small space dresser",
+   "best_for": "Folded clothes in a tight footprint",
+   "cons": [
+    "Tall units need anti-tip care in homes with kids",
+    "Shallow drawers will not take bulky hoodies"
+   ],
+   "description": "Folded clothes belong in drawers you can open fully, not deep bins. A tall, narrow unit beside the bed doubles as a nightstand and uses height instead of floor.",
+   "first_check": "Drawer depth against your folded clothes, and door swing clearance",
+   "name": "Tall narrow drawer unit that doubles as a nightstand",
+   "pros": [
+    "Vertical storage, tiny footprint",
+    "Top surface holds lamp and tray",
+    "Closed drawers hide visual clutter"
+   ],
+   "skip_if": "You need hanging space more than folded space, buy the rack first"
+  },
+  {
+   "amazon_search": "over door organizer shoes pockets bedroom no drill",
+   "best_for": "Shoes and small things on free wall",
+   "cons": [
+    "Overloaded doors sag over time",
+    "Deep pockets swallow small items"
+   ],
+   "description": "The back of the bedroom door is the most wasted surface in the room. Clear pockets hold shoes, scarves, belts and hair tools, visible at a glance, zero floor used.",
+   "first_check": "Door closes fully with pockets loaded, hinge side clearance",
+   "name": "Over-door organizer with clear pockets",
+   "pros": [
+    "Free wall you already own",
+    "Everything small in one visible place",
+    "No tools, hangs in a minute"
+   ],
+   "skip_if": "Your door is a tight bifold with no clearance above it"
+  },
+  {
+   "amazon_search": "vacuum storage bags clothes seasonal space saver",
+   "best_for": "Bulky seasonal pieces in flat bins",
+   "cons": [
+    "Not kind to down and feather fillings",
+    "Seals fail if overfilled or dusty"
+   ],
+   "description": "Puffer coats, spare duvets and winter knits shrink flat enough to share an under-bed bin with everything else. The seasonal swap takes ten minutes twice a year.",
+   "first_check": "Bin size first, then bag size that fits inside it flat",
+   "name": "Vacuum storage bags for seasonal clothes",
+   "pros": [
+    "Bulky items take a third of the space",
+    "Sealed against dust and moths",
+    "Makes the under-bed system actually fit"
+   ],
+   "skip_if": "Most of your stored items are down or feather, use plain lidded bins"
+  }
+ ],
+ "products_heading": "The 5 buys that earn their space, compared",
+ "published": "2026-12-25",
+ "read_minutes": 8,
+ "related": [
+  "small-closet-organization-renters-no-drilling",
+  "declutter-checklist-by-room-small-spaces",
+  "small-entryway-organization-no-closet"
+ ],
+ "sections": [
+  {
+   "checklist": [
+    "The wall or corner for the hanging zone, width and ceiling height",
+    "Walkway past the bed, keep at least 24 inches clear",
+    "Under-bed clearance from floor to frame, including any center rail",
+    "Door swing arc, taped on the floor, nothing may sit inside it",
+    "Your clothes split honestly: weekly, monthly and seasonal piles"
+   ],
+   "heading": "Measure first, then sort by how often you wear it",
+   "id": "measure-first",
+   "paragraphs": [
+    "Most no-closet bedrooms get worse before they get better, because the first purchase is made against a photo instead of a measurement. A garment rack six inches too wide does not become storage, it becomes a wall you shuffle past sideways every night.",
+    "Empty everything onto the bed and make three honest piles: weekly, monthly and seasonal. Only the weekly pile earns rail and drawer space. Monthly pieces go in the easier under-bed bin, seasonal pieces in the far one. That one sort is what makes a small room possible, because most people are storing a winter wardrobe in prime space all summer."
+   ],
+   "toc_label": "Measure first"
+  },
+  {
+   "bullets": [
+    "Rack 36 to 48 inches wide, about 60 inches tall, fits most small rooms",
+    "Weekly clothes only on the rail, 24 to 36 inches of rail is enough for most people",
+    "Top shelf for folded knits, base shelf for the shoes you wear most",
+    "Same hangers throughout, it sounds small and changes how the room feels"
+   ],
+   "heading": "Fix 1 and 2: one hanging zone, kept honest",
+   "id": "garment-rack",
+   "paragraphs": [
+    "Choose one wall or corner for hanging and keep everything else out of it. A sturdy freestanding garment rack handles most weekly clothes without overwhelming a small room, and a corner placement keeps it out of the walkway. If the open rail bothers you, a simple curtain on a tension rod in front of it reads as a wardrobe and costs almost nothing.",
+    "The rail fails when it becomes storage for everything you own. Coats you wear twice a year, the dress for weddings, last winter's jumpers: those belong under the bed. A rail holding only this week's clothes looks calm, and calm is the whole point of the organized look."
+   ],
+   "toc_label": "The hanging zone"
+  },
+  {
+   "bullets": [
+    "Bins roughly 28 by 16 by 6 inches slide under most frames",
+    "Wheels matter more than capacity, a bin you can pull one-handed gets used",
+    "One bin seasonal clothes, one bin spare bedding and off-season shoes",
+    "Label the end of each bin, future you will not remember which is which"
+   ],
+   "heading": "Fix 3: the space under the bed is your second dresser",
+   "image": "assets/images/under-bed-storage-bins.jpg",
+   "image_alt": "Two flat under-bed storage bins with wheels pulled out from under a bed, one open with folded sweaters and bedding in navy, white and orange",
+   "image_caption": "Created FitFirst Home commercial visual. It shows the under-bed bin idea, not an exact brand product and not a tested item.",
+   "paragraphs": [
+    "A bed sits on roughly 30 square feet of floor. In a room with no closet, that rectangle is the biggest storage you own, and most of it is currently holding dust. Flat, lidded bins on wheels turn it into drawers: pull one out, take the sweater, slide it back.",
+    "Measure the clearance before buying, including any center support rail that blocks a long bin. If the gap is under six inches, bed risers add height cheaply. Vacuum bags shrink puffer coats and spare duvets so the seasonal bin holds a whole season, but keep down and feather items in plain lidded bins instead."
+   ],
+   "toc_label": "Under the bed",
+   "id": "fix-3-the-space-under-the-bed-is-your-second-dresser"
+  },
+  {
+   "bullets": [
+    "Tall and narrow beats low and wide when floor space is tight",
+    "Fold clothes into small rectangles and stand them upright, see every shirt at once",
+    "Drawer dividers or cut-down shoe boxes for socks and underwear",
+    "Top of the unit: lamp, one tray, nothing else. It is a nightstand, not a shelf"
+   ],
+   "heading": "Fix 4 and 5: drawers for folded, door for small",
+   "paragraphs": [
+    "Folded clothes belong in drawers you can open fully, not in deep baskets you excavate every morning. A tall, narrow drawer unit beside the bed doubles as a nightstand, which is exactly the trade a small room wants: one footprint, two jobs.",
+    "The back of the door takes everything small that currently lives in three different dishes: shoes in clear pockets, belts, scarves, hair tools, the bag you use daily on a hook. Check the door still closes with the organizer loaded, and keep the heaviest pocket low so the hinges do not sag."
+   ],
+   "toc_label": "Drawers and door",
+   "id": "fix-4-and-5-drawers-for-folded-door-for-small"
+  },
+  {
+   "heading": "Fix 6: the ten-minute reset that keeps it working",
+   "id": "reset",
+   "paragraphs": [
+    "No-closet systems survive on small, regular resets rather than occasional heroic clear-outs. Once a week, set a timer for ten minutes and work in a fixed order: stray clothes back to the rail or drawers, chair emptied, shoes back inside their boundary, laundry into the hamper.",
+    "Give laundry a slim, lidded hamper beside the drawer unit, around 12 to 15 inches wide, so worn clothes have a home that is not the chair. And give tomorrow's outfit one hook on the door. A room where putting things back takes one motion stays organized on its own."
+   ],
+   "toc_label": "The reset"
+  }
+ ],
+ "setup_steps": [
+  "Empty every clothes pile onto the bed and sort into weekly, monthly and seasonal. The seasonal pile leaves prime space today.",
+  "Tape the door swing and the 24 inch walkway on the floor, write your measurements on your phone.",
+  "Place the garment rack in its corner empty, check you can walk past it, then hang weekly clothes only.",
+  "Slide the under-bed bins in empty, pull them out and back three times, then load seasonal and bedding.",
+  "Set the drawer unit, folded clothes upright, dividers in the small-things drawer.",
+  "Hang the door organizer, load it, close the door slowly and check for scraping.",
+  "Put the slim hamper beside the drawers. Live in the room for a week, then adjust one thing, not everything."
+ ],
+ "short_answer": "Measure three numbers first: **the wall width for a hanging zone, the clearance under your bed, and how far the door swings**. Then build in this order: a slim garment rack for weekly clothes, flat rolling bins under the bed for seasonal pieces, a tall narrow drawer unit for folded clothes, and an over-door organizer for shoes and small things. Sort by how often you wear it, weekly pieces get prime space, seasonal pieces go under the bed. Nothing here needs drilling.",
+ "slug": "small-bedroom-organization-no-closet",
+ "summary": "One rail, the land under the bed and the back of the door do the work. Measure first, buy second.",
+ "title": "Small Bedroom Organization: 6 No-Drilling Fixes When There Is No Closet Space",
+ "updated": "2026-12-25"
+}

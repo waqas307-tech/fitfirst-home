@@ -1,0 +1,229 @@
+{
+  "ask_question": "Help me organize a small kitchen with no counter space, what should I measure first?",
+  "card_alt": "Organized small kitchen with navy cabinets, wall rail, magnetic knife strip and clear counter",
+  "card_image": "assets/images/small-kitchen-organization-no-counter.jpg",
+  "card_title": "Small Kitchen, No Counter Space: 6 Fixes That Fit",
+  "category": "Kitchen",
+  "description": "Small kitchen organization ideas for a kitchen with no counter space: an over-sink rack, a wall rail, a magnetic knife strip, a slim cart and zones that keep one prep surface clear.",
+  "existing": false,
+  "faqs": [
+    {
+      "a": "Move storage off the counter in this order: dishes into an over-sink rack, utensils onto a wall rail, knives onto a magnetic strip, and overflow into a slim rolling cart in a dead gap. Then protect one clear prep zone and keep everything else out of it.",
+      "q": "How do I organize a small kitchen with no counter space?"
+    },
+    {
+      "a": "Measure the inside width of your sink and the height from the counter to the top of your faucet. The rack legs must sit on the counter on both sides of the sink, and the shelf must clear the faucet swing. Buy only after both numbers are written down.",
+      "q": "What size over-sink dish rack fits a small sink?"
+    },
+    {
+      "a": "Yes. An over-sink rack, a slim rolling cart, shelf risers inside cabinets and adhesive hooks on cabinet doors all install with zero holes. A wall rail and magnetic strip usually need screws, so check your lease or use adhesive versions rated for the weight.",
+      "q": "Can renters add kitchen storage without drilling?"
+    },
+    {
+      "a": "Keep only the one appliance you use daily on the counter. The rest go into a cabinet, on a rolling cart, or on a shelf above the cabinets. If an appliance has not been used in a month, it does not earn counter space.",
+      "q": "Where do small appliances go in a tiny kitchen?"
+    },
+    {
+      "a": "Anything you use less than once a week, knife blocks, paper towel stands and decorative jars that hold nothing. Also keep storage away from the stove burners and never block the sink faucet swing with a rack that is too tall.",
+      "q": "What should never sit on a small kitchen counter?"
+    }
+  ],
+  "generate": true,
+  "hero_alt": "Small galley kitchen with navy cabinets, wall rail with hanging utensils, magnetic knife strip, over-sink rack and one clear prep counter",
+  "hero_caption": "Created FitFirst Home commercial visual for this guide and its primary Pin. It shows the storage idea, not an exact brand product and not a tested item.",
+  "hero_image": "assets/images/small-kitchen-organization-no-counter.jpg",
+  "lede": "A small kitchen does not fail because it is small. It fails because the dish rack owns a third of the counter, the knife block owns another chunk, and the utensil crock, toaster and fruit bowl split what is left. There is nowhere to chop an onion, so cooking feels like a fight. The fix is not a remodel. It is moving storage to the three places a tiny kitchen always has: over the sink, on the wall, and in the dead gap beside the fridge.",
+  "mistakes": [
+    "Buying an over-sink rack before measuring faucet height, then finding the faucet cannot swing.",
+    "Mounting a magnetic knife strip where small hands can reach it, or so close to the stove that handles get hot.",
+    "A rolling cart bought against a photo, half an inch too wide for the gap beside the fridge.",
+    "Deep bins on the counter that become a junk tray with better branding.",
+    "Keeping every small appliance out because putting one away feels like giving up on it.",
+    "No protected prep zone, so the cleared counter refills within a week."
+  ],
+  "order": 11,
+  "products": [
+    {
+      "amazon_search": "over sink dish drying rack adjustable small kitchen",
+      "best_for": "Counters eaten by a dish rack",
+      "cons": [
+        "Tall faucets can clash with the shelf",
+        "Cheap frames rust at the joints"
+      ],
+      "description": "Plates and glasses dry in the airspace over the sink instead of on your only prep surface. Drips fall into the sink, and the counter beside it comes back.",
+      "first_check": "Sink inside width plus faucet height and swing",
+      "name": "Adjustable over-sink dish rack",
+      "pros": [
+        "Frees the whole dish-rack footprint",
+        "Drips go into the sink, not a tray",
+        "No drilling, legs sit on the counter"
+      ],
+      "skip_if": "Your faucet is tall and fixed with no clearance above it"
+    },
+    {
+      "amazon_search": "kitchen wall rail hanging utensil holder hooks",
+      "best_for": "Utensils crowding a crock",
+      "cons": [
+        "Screw mounting in most versions",
+        "Hanging tools collect cooking grease over time"
+      ],
+      "description": "Spatulas, ladles, scissors and a small basket hang flat on the backsplash wall, in reach of the stove, using zero counter. One rail replaces the crock and half a drawer.",
+      "first_check": "Wall space between counter and upper cabinets, at least 16 inches",
+      "name": "Wall rail with hooks and hanging basket",
+      "pros": [
+        "Zero counter footprint",
+        "Everything visible at a glance",
+        "Hooks move as your tools change"
+      ],
+      "skip_if": "You cannot drill and adhesive rails will not hold your pan weight"
+    },
+    {
+      "amazon_search": "magnetic knife strip wall mount stainless",
+      "best_for": "Replacing a bulky knife block",
+      "cons": [
+        "Needs solid mounting, knives are heavy",
+        "Blades stay exposed, mind small hands"
+      ],
+      "description": "Knives live flat on the wall, separated and visible, instead of in a block that eats counter or a drawer that dulls edges. Mount it away from the stove heat.",
+      "first_check": "Wall studs or anchors rated for the full knife set weight",
+      "name": "Magnetic knife strip",
+      "pros": [
+        "Frees the knife block footprint",
+        "Blades do not knock against each other",
+        "Grab the right knife without digging"
+      ],
+      "skip_if": "Small children can reach the only free wall space"
+    },
+    {
+      "amazon_search": "slim rolling cart kitchen narrow gap storage 3 tier",
+      "best_for": "The dead gap beside the fridge",
+      "cons": [
+        "Too-wide carts get returned or abandoned",
+        "Lightweight frames wobble under heavy jars"
+      ],
+      "description": "Three tiers of produce, mugs or the coffee setup that slide into a gap earning nothing, then roll out when you cook and away when you need the floor.",
+      "first_check": "Gap width at floor and top, buy a quarter inch narrower",
+      "name": "Slim rolling cart for the fridge gap",
+      "pros": [
+        "Uses space that was earning nothing",
+        "Rolls out for cleaning behind it",
+        "Extra surface on top when parked"
+      ],
+      "skip_if": "Your gap is under 4 inches, use the cabinet doors instead"
+    },
+    {
+      "amazon_search": "cabinet shelf riser organizer expandable kitchen",
+      "best_for": "Cabinets stacked in wobbly towers",
+      "cons": [
+        "Fixed-height risers waste tall shelf space",
+        "Overloading a riser makes it sag"
+      ],
+      "description": "A riser turns one cabinet shelf into two levels, so mugs sit above bowls instead of in a stack you unbuild every morning. More fits inside, so less lives on the counter.",
+      "first_check": "Shelf height and depth inside the cabinet, door swing clearance",
+      "name": "Expandable cabinet shelf riser",
+      "pros": [
+        "Doubles usable shelf levels",
+        "No tools, drops in place",
+        "Pulls counter clutter back into cabinets"
+      ],
+      "skip_if": "Your shelves are already height-adjustable and well spaced"
+    }
+  ],
+  "products_heading": "The 5 buys that earn their space, compared",
+  "published": "2026-12-25",
+  "read_minutes": 8,
+  "related": [
+    "deep-kitchen-drawer-dividers-that-fit",
+    "small-pantry-organization-no-shelves",
+    "under-sink-organizer-pipes-in-the-way"
+  ],
+  "sections": [
+    {
+      "checklist": [
+        "Clear counter length you actually have, in inches, after the stove and sink",
+        "Sink inside width and faucet height, plus how far the faucet swings",
+        "Height from counter to the bottom of the upper cabinets",
+        "Width of the gap beside the fridge or stove, at floor and at top",
+        "Inside height and depth of your two most-used cabinets"
+      ],
+      "heading": "Measure the five numbers that decide everything",
+      "id": "measure-first",
+      "paragraphs": [
+        "Most small-kitchen organizers get returned for one boring reason: they were bought against a photo, not against a measurement. An over-sink rack that is an inch too tall blocks the faucet. A cart half an inch too wide becomes hallway furniture.",
+        "Before buying anything, clear the counter completely and put back only what you used in the last seven days. Everything else is a candidate for the wall, a cabinet or the cart. That one honest pile usually frees a third of the counter before you spend anything. Then measure, and write the numbers on your phone."
+      ],
+      "toc_label": "Measure first"
+    },
+    {
+      "bullets": [
+        "Legs sit on the counter both sides of the sink, shelf floats above the faucet swing",
+        "Plates vertical, glasses upside down, cutlery cup on the side away from the faucet",
+        "Drips fall into the sink, so no tray to empty or wipe",
+        "If the faucet is tall and fixed, choose a roll-up rack over the sink instead"
+      ],
+      "heading": "Fix 1 and 2: dishes over the sink, utensils on a rail",
+      "id": "over-sink-and-rail",
+      "image": "assets/images/small-kitchen-over-sink-rail.jpg",
+      "image_alt": "Over-sink dish rack with plates drying above the sink and utensils hanging on a wall rail in a small navy kitchen",
+      "image_caption": "Created FitFirst Home commercial visual. It shows the over-sink and rail idea, not an exact brand product and not a tested item.",
+      "paragraphs": [
+        "The dish rack is usually the single biggest counter thief in a small kitchen. An over-sink rack moves that whole footprint into airspace you already own, above the sink, where drips belong anyway. The counter stretch beside the sink, often the best light in the room, becomes prep space again.",
+        "Next, the utensil crock. A simple wall rail with hooks on the backsplash holds spatulas, ladles, tongs and scissors flat against the wall, right where you cook. Add one small hanging basket for garlic, sponges or the things that used to live in a bowl. Together, the rack and the rail clear the two bulkiest everyday items without touching a cabinet."
+      ],
+      "toc_label": "Over sink and rail"
+    },
+    {
+      "bullets": [
+        "Knife strip at adult shoulder height, away from stove heat and small hands",
+        "Magnetic spice tins on the fridge side if cabinet space is gone",
+        "Adhesive hooks inside cabinet doors for measuring spoons and pot lids",
+        "Under-cabinet holder for paper towels and wraps, off the counter entirely"
+      ],
+      "heading": "Fix 3 and 4: knives and small things go flat on walls and doors",
+      "id": "magnetic-and-doors",
+      "paragraphs": [
+        "A knife block is a wooden box that holds five knives and eats the counter space of a cutting board. A magnetic strip holds the same knives flat on the wall, each blade visible and separated. Mount it solidly, at adult height, and not so close to the burners that handles heat up.",
+        "The inside of every cabinet door is free wall. Adhesive hooks or a slim rack there hold measuring spoons, pot lids and boxes of foil and wrap. None of these need counter, none need floor, and together they empty the junk drawer that every small kitchen seems to grow."
+      ],
+      "toc_label": "Knives and doors"
+    },
+    {
+      "bullets": [
+        "Gap 5 inches or wider: three-tier slim cart, heavy items on the bottom tier",
+        "Gap under 4 inches: skip the cart, spend on cabinet risers instead",
+        "Shelf risers inside cabinets so mugs and bowls stop stacking in towers",
+        "One appliance stays out, the rest rotate from cabinet or cart"
+      ],
+      "heading": "Fix 5 and 6: a slim cart for the gap, risers inside cabinets",
+      "id": "cart-and-risers",
+      "paragraphs": [
+        "That narrow slot beside the fridge is dead space until a slim rolling cart slides into it. Produce, mugs, baking supplies or the whole coffee setup live on three tiers, roll out when you need them, and disappear when you do not. Buy against the smaller of your two gap measurements and leave a quarter inch of clearance.",
+        "Inside the cabinets, shelf risers do the same job vertically: one shelf becomes two levels, so everyday dishes stop living in wobbly stacks and the overflow stops migrating back onto the counter. Finish with the appliance rule. One daily appliance earns the counter. The rest live in a cabinet or on the cart, and anything unused for a month leaves the kitchen."
+      ],
+      "toc_label": "Cart and risers"
+    },
+    {
+      "heading": "Protect one prep zone, or it all creeps back",
+      "id": "prep-zone",
+      "paragraphs": [
+        "Clearing the counter once is easy. Keeping it clear is the system. Choose one stretch, ideally beside the stove or sink, and declare it prep-only: cutting board lives there, nothing is stored there, ever. When something lands in the zone, it moves the same day, not on the weekend.",
+        "Once a month, spend ten minutes on the reset. Wipe the rail and knife strip, check the rack joints, roll the cart out and clean the gap, and ask of everything on the counter: did I use you this week? The kitchens that stay workable are not bigger. They just defend one clear surface like it matters, because it does."
+      ],
+      "toc_label": "The prep zone"
+    }
+  ],
+  "setup_steps": [
+    "Clear the counter fully. Put back only what you used in the last seven days.",
+    "Write your five measurements on your phone before opening any shop tab.",
+    "Set the over-sink rack in place empty, swing the faucet, then load plates vertical.",
+    "Mount the rail and knife strip, hang tools, and cook one meal before adding more hooks.",
+    "Slide the cart in empty, roll it out and back three times, then load heavy items low.",
+    "Drop risers into the two most-used cabinets and restack mugs above bowls.",
+    "Tape or mentally mark your prep zone. Nothing gets stored inside it from today."
+  ],
+  "short_answer": "Move storage off the counter in this order: **dishes into an over-sink rack, utensils onto a wall rail, knives onto a magnetic strip, overflow into a slim cart in the dead gap beside the fridge, and cabinet stacks onto shelf risers**. Measure the sink width, faucet height, backsplash height and gap width before buying anything, then protect one clear prep zone and keep stored items out of it for good.",
+  "slug": "small-kitchen-organization-no-counter-space",
+  "summary": "Dishes over the sink, utensils on a rail, knives on the wall. Six fixes that give a tiny kitchen its counter back.",
+  "title": "Small Kitchen Organization Ideas: No Counter Space, 6 Fixes That Fit",
+  "updated": "2026-12-25"
+}
