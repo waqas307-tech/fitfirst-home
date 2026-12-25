@@ -53,8 +53,15 @@ def esc(value):
 
 
 def inline(value):
-    """Escape, phir **bold** ko <strong> mein badlo."""
-    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(value))
+    """Escape, phir **bold** aur [text](guide.html) internal links ko HTML mein badlo.
+
+    Sirf relative guide links allow hain (slug.html), taake content JSON se
+    koi external ya script link na ghus sake. Broken targets build ka
+    check_links() pakad leta hai.
+    """
+    out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(value))
+    return re.sub(r"\[([^\]]+)\]\(([a-z0-9-]+\.html)\)",
+                  r'<a href="\2">\1</a>', out)
 
 
 def long_date(iso):
