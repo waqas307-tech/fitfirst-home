@@ -4,7 +4,7 @@ Naya blog coding se nahi banta. Do tareeqay hain:
 
 ## 1. Admin portal (Waqas ke liye)
 
-1. `https://waqas307-tech.github.io/fitfirst-home/admin/` kholo.
+1. `https://fitfirsthome.app/admin/` kholo.
 2. **Sign in with Token** chuno aur GitHub fine-grained personal access
    token paste karo. Token sirf `waqas307-tech/fitfirst-home` repo ke liye
    ho, permission sirf **Contents: Read and write**. Token share mat karo.

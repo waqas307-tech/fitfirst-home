@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parent          # tools/blog-system/
 SITE = ROOT.parent.parent                        # repo root = site root
 CONTENT_DIR = SITE / "content" / "guides"
 TEMPLATE = ROOT / "templates" / "guide.html"
-BASE_URL = "https://waqas307-tech.github.io/fitfirst-home"
+BASE_URL = "https://fitfirsthome.app"
 AMAZON_TAG = "waqasali087c-20"
 GA4_ID = "G-8RWMFXE7TK"
 BEGIN = "<!-- BEGIN GENERATED GUIDE CARDS -->"
