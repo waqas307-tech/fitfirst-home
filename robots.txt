@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
-Sitemap: https://waqas307-tech.github.io/fitfirst-home/sitemap.xml
+Sitemap: https://fitfirsthome.app/sitemap.xml

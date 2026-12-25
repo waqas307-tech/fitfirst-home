@@ -6,7 +6,7 @@ Tagline: Measure first. Buy once.
 ## Before launch: replace these placeholders
 
 1. **Amazon tracking ID:** `assets/config.js` already contains Waqas's selected Amazon.com tracking ID `waqasali087c-20`, verified in Associates Central on 2026-12-21. The JavaScript rewrites every `a[data-amazon]` link with that tag, and the same tag appears in hrefs so it is visible in source. A second linked store ID, `onamzwaqasa0b-20`, also exists; do not switch tags unless Waqas confirms.
-2. **Domain and canonical URLs:** replace every `https://waqas307-tech.github.io/fitfirst-home` in HTML canonical tags, Open Graph URLs, JSON-LD, `robots.txt`, and `sitemap.xml` with the real domain after Waqas owns and connects it. Do not claim a domain is live before it is bought and connected.
+2. **Domain and canonical URLs:** replace every `https://fitfirsthome.app` in HTML canonical tags, Open Graph URLs, JSON-LD, `robots.txt`, and `sitemap.xml` with the real domain after Waqas owns and connects it. Do not claim a domain is live before it is bought and connected.
 3. **Contact email:** pending Waqas choosing a public inbox or email service. Until then `contact.html` routes corrections through the Pinterest profile. Do not sign up for an email service without his choice.
 4. **Hosting:** deploy this folder to GitHub Pages, Netlify, or Vercel. No build step is required.
 5. **Amazon Associates:** add the live website URL in the Associates account. Confirm the site list, payment, and tax information inside Amazon. Do not put Amazon links directly on Pinterest Pins as the main route. Use Pin to blog post to Amazon.
