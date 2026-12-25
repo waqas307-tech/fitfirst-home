@@ -1,0 +1,36 @@
+name: Temporary extract compressed images
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/tmp-extract-images.yml']
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract images and commit
+        run: |
+          set -euo pipefail
+          test -f fitfirst-compressed-images-2026-12-25.zip
+          rm -rf /tmp/imgs
+          mkdir -p /tmp/imgs
+          unzip -q fitfirst-compressed-images-2026-12-25.zip -d /tmp/imgs
+          echo 'Archive contents:'
+          find /tmp/imgs -type f | sort
+          count=$(find /tmp/imgs -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.svg' -o -iname '*.avif' \) | wc -l)
+          echo "Image count: $count"
+          test "$count" -eq 66
+          dup=$(find /tmp/imgs -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.svg' -o -iname '*.avif' \) -printf '%f\n' | sort | uniq -d)
+          if [ -n "$dup" ]; then echo "Duplicate basenames: $dup"; exit 1; fi
+          find /tmp/imgs -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' -o -iname '*.svg' -o -iname '*.avif' \) -exec cp -f {} assets/images/ \;
+          rm fitfirst-compressed-images-2026-12-25.zip
+          echo 'Spot-check sizes:'
+          find assets/images -maxdepth 1 -type f \( -iname '*entryway*' -o -iname '*pantry*' -o -iname '*kitchen*' \) -printf '%s %p\n' | sort -k2
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/images fitfirst-compressed-images-2026-12-25.zip
+          git status --short
+          git commit -m 'Compress 66 site images for speed'
+          git push
