@@ -331,6 +331,11 @@ def json_ld(g):
          "publisher": {"@type": "Organization", "name": "FitFirst Home"},
          "mainEntityOfPage": canonical, "datePublished": g["published"],
          "dateModified": g["updated"], "image": f"{BASE_URL}/{g['hero_image']}"},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList",
+         "itemListElement": [
+             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"},
+             {"@type": "ListItem", "position": 2, "name": "Guides", "item": BASE_URL + "/guides/index.html"},
+             {"@type": "ListItem", "position": 3, "name": g["title"], "item": canonical}]},
         {"@context": "https://schema.org", "@type": "FAQPage",
          "mainEntity": [{"@type": "Question", "name": f["q"],
                          "acceptedAnswer": {"@type": "Answer", "text": f["a"]}}
