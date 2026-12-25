@@ -163,11 +163,37 @@ def validate(guides):
     return sorted(guides, key=lambda g: (g.get("order", 999), g["slug"]))
 
 
+def img_dims(rel):
+    """JPEG/PNG size stdlib se, CLS rokne ke liye width/height attributes."""
+    path = SITE / rel
+    try:
+        data = path.read_bytes()[:65536]
+    except OSError:
+        return ""
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        import struct
+        w, h = struct.unpack(">II", data[16:24])
+        return f' width="{w}" height="{h}"'
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data):
+            if data[i] != 0xFF:
+                break
+            marker = data[i + 1]
+            length = int.from_bytes(data[i + 2:i + 4], "big")
+            if marker in (0xC0, 0xC1, 0xC2):
+                h = int.from_bytes(data[i + 5:i + 7], "big")
+                w = int.from_bytes(data[i + 7:i + 9], "big")
+                return f' width="{w}" height="{h}"'
+            i += 2 + length
+    return ""
+
+
 def card_html(g, prefix):
     href = f"{prefix}guides/{g['slug']}.html"
     title = g.get("card_title") or g["title"]
     return (f'<article class="card guide-card"><img class="card-photo" src="{prefix}{esc(g["card_image"])}" '
-            f'alt="{esc(g["card_alt"])}" loading="lazy" decoding="async"><span class="tag">{esc(g["category"])}</span>'
+            f'alt="{esc(g["card_alt"])}" loading="lazy" decoding="async"{img_dims(g["card_image"])}><span class="tag">{esc(g["category"])}</span>'
             f'<a class="title" href="{href}">{esc(title)}</a><p class="card-summary">{esc(g["summary"])}</p>'
             f'<div class="badges"><span class="badge">{g["read_minutes"]} min read</span>'
             f'<span class="badge">Checklist</span></div><a href="{href}">Read the guide &#8594;</a></article>')
@@ -305,7 +331,7 @@ def body_html(g, by_slug):
                      '<li><a href="../checklist.html">Free measurement checklist</a></li></ul></nav>')
         cards = "".join(
             f'<article class="card guide-card"><img class="card-photo" src="../{esc(r["card_image"])}" '
-            f'alt="{esc(r["card_alt"])}" loading="lazy"><span class="tag">{esc(r["category"])}</span>'
+            f'alt="{esc(r["card_alt"])}" loading="lazy" decoding="async"{img_dims(r["card_image"])}><span class="tag">{esc(r["category"])}</span>'
             f'<a class="title" href="{r["slug"]}.html">{esc(r.get("card_title") or r["title"])}</a>'
             f'<p>{esc(r["summary"])}</p></article>' for r in related[:3])
         parts.append(f'<h2>Keep solving the small-space puzzle</h2><div class="grid3">{cards}</div>')
