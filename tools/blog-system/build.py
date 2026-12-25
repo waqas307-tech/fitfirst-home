@@ -10,7 +10,9 @@ import html
 import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, timezone
+
+from email.utils import format_datetime
 from pathlib import Path
 from urllib.parse import quote_plus, urlparse, parse_qs
 
@@ -255,6 +257,38 @@ def update_sitemap(guides):
     return False
 
 
+def update_feed(guides):
+    """RSS 2.0 feed.xml guides se, taake Feedspot/Blogarama type listings chal saken."""
+    items = sorted(guides, key=lambda g: g["published"], reverse=True)
+    lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+             '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
+             "<channel>",
+             "<title>FitFirst Home</title>",
+             f"<link>{BASE_URL}/</link>",
+             "<description>Small-space home organization guides built on one rule: measure first, buy once. "
+             "Storage systems for renters and small apartments, with exact dimensions before any product.</description>",
+             "<language>en-us</language>",
+             f'<atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>']
+    for g in items:
+        url = f"{BASE_URL}/guides/{g['slug']}.html"
+        pub = format_datetime(datetime.fromisoformat(g["published"]).replace(hour=9, tzinfo=timezone.utc))
+        lines += ["<item>",
+                  f"<title>{esc(g['title'])}</title>",
+                  f"<link>{url}</link>",
+                  f'<guid isPermaLink="true">{url}</guid>',
+                  f"<pubDate>{pub}</pubDate>",
+                  f"<category>{esc(g['category'])}</category>",
+                  f"<description>{esc(g['description'])}</description>",
+                  "</item>"]
+    lines += ["</channel>", "</rss>"]
+    content = "\n".join(lines) + "\n"
+    target = SITE / "feed.xml"
+    if not target.exists() or target.read_text(encoding="utf-8") != content:
+        target.write_text(content, encoding="utf-8")
+        return True
+    return False
+
+
 def section_html(s):
     out = [f'<h2 id="{esc(s["id"])}">{esc(s["heading"])}</h2>']
     if s.get("image"):
@@ -458,6 +492,8 @@ def main():
     changed += update_cards(guides)
     if update_sitemap(guides):
         changed.append("sitemap.xml")
+    if update_feed(guides):
+        changed.append("feed.xml")
     broken = check_links()
     if broken:
         print("Broken links:\n- " + "\n- ".join(broken), file=sys.stderr)
