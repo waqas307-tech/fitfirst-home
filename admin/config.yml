@@ -14,8 +14,8 @@ backend:
 media_folder: "assets/images"
 public_folder: "assets/images"
 
-site_url: https://waqas307-tech.github.io/fitfirst-home
-display_url: https://waqas307-tech.github.io/fitfirst-home
+site_url: https://fitfirsthome.app
+display_url: https://fitfirsthome.app
 
 collections:
   - name: guides
