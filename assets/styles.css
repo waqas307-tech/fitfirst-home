@@ -48,3 +48,13 @@ footer.site{padding:34px 0 24px}.footer-compact{display:flex;justify-content:spa
 /* Header breathing room below full width (QA 2026-12-26) */
 @media(max-width:1150px){.nav{gap:16px}.site-search{max-width:320px}nav.main{gap:14px}}
 @media(max-width:980px){.site-search{max-width:240px}nav.main{gap:11px;font-size:.9rem}.logo small{display:none}}
+
+.pin-save{margin:14px 0 4px}.btn-pin{background:#e60023;color:#fff;border-color:#e60023}.btn-pin:hover{background:#c8001e;color:#fff}
+.save-checklist{display:flex;gap:16px;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;margin:18px 0}
+.save-checklist img{width:84px;height:auto;border-radius:8px;flex:0 0 auto}
+.save-checklist p{margin:0 0 8px;font-weight:700;color:var(--navy)}
+.spec-line{color:var(--muted);font-size:.95rem}
+figure figcaption{font-size:.85rem;color:var(--muted)}
+.infographic-save{text-align:center;margin:10px auto 0}
+.infographic-save img{width:min(420px,100%);height:auto;border-radius:16px;box-shadow:0 12px 32px rgba(19,25,33,.18)}
+@media(max-width:560px){.save-checklist{align-items:flex-start}.save-checklist img{width:64px}}

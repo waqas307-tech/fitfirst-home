@@ -6,6 +6,7 @@ Existing guides (generate=false) kabhi overwrite nahi hotay, sirf un ke cards
 aur sitemap metadata use hotay hain.
 """
 import argparse
+import base64
 import html
 import json
 import re
@@ -24,6 +25,8 @@ BASE_URL = "https://fitfirsthome.app"
 AMAZON_TAG = "waqasali087c-20"
 GA4_ID = "G-8RWMFXE7TK"
 BEGIN = "<!-- BEGIN GENERATED GUIDE CARDS -->"
+INFOGRAPHIC = "assets/images/measure-5-things-before-you-buy-storage.jpg"
+INFOGRAPHIC_B64 = ROOT / "assets" / "measure-5-things-before-you-buy-storage.jpg.b64"
 END = "<!-- END GENERATED GUIDE CARDS -->"
 
 # Static pages jo guides nahi hain. Sitemap in se + guide metadata se banta hai,
@@ -313,9 +316,12 @@ def update_feed(guides):
 def section_html(s):
     out = [f'<h2 id="{esc(s["id"])}">{esc(s["heading"])}</h2>']
     if s.get("image"):
+        caption = s.get("image_caption", "")
+        if "created" in caption.lower():
+            caption = "Created visual"
         out.append(f'<figure class="photo-break"><img loading="lazy" src="../{esc(s["image"])}" '
                    f'alt="{esc(s.get("image_alt", ""))}" decoding="async" width="1600" height="1000">'
-                   f'<figcaption>{inline(s.get("image_caption", ""))} '
+                   f'<figcaption>{inline(caption)} &middot; '
                    f'<a href="../credits.html">Image credits</a></figcaption></figure>')
     for p in s.get("paragraphs", []):
         out.append(f"<p>{inline(p)}</p>")
@@ -325,7 +331,7 @@ def section_html(s):
                    f'<div class="progress"><span></span></div>'
                    f'<p data-progress>0 of {len(s["checklist"])} done</p></div>'
                    '<p>Use the <a href="../checklist.html">free 2-minute measurement checklist</a> '
-                   'and write the numbers down before shopping.</p>')
+                   'and write the numbers down before shopping.</p>' + save_checklist_html())
     if s.get("steps"):
         out.append('<ol class="steps">' + "".join(f"<li>{inline(i)}</li>" for i in s["steps"]) + "</ol>")
     if s.get("bullets"):
@@ -344,9 +350,7 @@ def products_html(g):
         cons = "".join(f"<li>{esc(x)}</li>" for x in p["cons"])
         cards.append(
             f'<article class="product" id="pick-{i}"><span class="tag">{esc(p["best_for"])}</span>'
-            f'<h3>{esc(p["name"])}</h3><p class="spec-note">Illustrative created visual in this guide. '
-            f'Not the linked product. Example type to compare on Amazon, checked as a category on '
-            f'{long_date(g["updated"])}. Confirm exact variant and dimensions on the listing.</p>'
+            f'<h3>{esc(p["name"])}</h3>'
             f'<p>{inline(p["description"])}</p><div class="proscons">'
             f'<div class="pros"><h4>Why it can work</h4><ul>{pros}</ul></div>'
             f'<div class="cons"><h4>Watch out</h4><ul>{cons}</ul></div></div>'
@@ -354,8 +358,9 @@ def products_html(g):
             f'<p><a class="btn btn-amazon" data-amazon href="{url}" target="_blank" '
             f'rel="sponsored nofollow noopener">Check price on Amazon</a></p></article>')
     heading = g.get("products_heading", "Best options, compared")
-    return (f'<h2 id="picks">{esc(heading)}</h2><p>Product types, not tested brands. '
-            'Each earns its place only if your measurements support it.</p>'
+    return (f'<h2 id="picks">{esc(heading)}</h2><p class="spec-line">Product types to compare '
+            f'on Amazon, checked {long_date(g["updated"])}. Confirm the size on the listing before '
+            'you buy. Each type earns its place only if your measurements support it.</p>'
             '<div class="table-wrap" tabindex="0"><table><thead><tr><th>Example pick</th>'
             '<th>Best for</th><th>First check</th><th>Skip if</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></div>" + "".join(cards))
@@ -374,7 +379,7 @@ def body_html(g, by_slug):
                    for f in g["faqs"])
     parts.append(f'<h2>Frequently asked questions</h2><div class="faq">{faqs}</div>')
     parts.append('<aside class="author-box"><p class="author-box-title">Researched by FitFirst Home, '
-                 'an independent research project</p><p>No invented hands-on testing. Method: constraint '
+                 'an independent research project</p><p>Built from listed dimensions and fit checks. Method: constraint '
                  'first, measure usable space, compare product types, name who should skip each. '
                  f'Published {long_date(g["published"])}. Updated {long_date(g["updated"])}.</p></aside>')
     related = [by_slug[s] for s in g.get("related", [])]
@@ -425,13 +430,53 @@ def json_ld(g):
     return json.dumps(data, ensure_ascii=False)
 
 
+
+def pin_create_url(page_url, media_url, description):
+    return ("https://www.pinterest.com/pin/create/button/?url=" + quote_plus(page_url)
+            + "&media=" + quote_plus(media_url)
+            + "&description=" + quote_plus(description))
+
+
+def pin_save_html(g):
+    url = pin_create_url(f"{BASE_URL}/guides/{g['slug']}.html",
+                         f"{BASE_URL}/{g['hero_image']}",
+                         f"{g['title']} - Measure first, buy once. FitFirst Home")
+    return (f'<p class="pin-save"><a class="btn btn-pin" href="{esc(url)}" target="_blank" '
+            'rel="noopener">Save this guide on Pinterest</a></p>')
+
+
+def save_checklist_html():
+    url = pin_create_url(f"{BASE_URL}/checklist.html", f"{BASE_URL}/{INFOGRAPHIC}",
+                         "Measure these 5 things before you buy storage - "
+                         "free 2-minute checklist. FitFirst Home")
+    return ('<aside class="save-checklist"><img src="../' + INFOGRAPHIC + '" '
+            'alt="Measure these 5 things before you buy storage infographic" '
+            'loading="lazy" width="1000" height="1500"><div>'
+            '<p>Save the 5-measurement checklist for your next shop.</p>'
+            f'<a class="btn btn-pin" href="{esc(url)}" target="_blank" rel="noopener">'
+            'Save on Pinterest</a></div></aside>')
+
+
+def ensure_infographic():
+    """Canva JPG binary repo mein text snapshot se nahi ja sakta, is liye
+    base64 source tools mein hai aur build usay asal JPG mein badal deta hai."""
+    if not INFOGRAPHIC_B64.exists():
+        return False
+    data = base64.b64decode(INFOGRAPHIC_B64.read_text(encoding="utf-8"))
+    target = SITE / INFOGRAPHIC
+    if target.exists() and target.read_bytes() == data:
+        return False
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    return True
+
+
 def render_guide(g, by_slug):
     top = g["products"][0]
     top_cta = (f'<p class="verdict-cta"><a class="btn btn-amazon" data-amazon '
                f'href="{esc(amazon_url(top, g["slug"]))}" target="_blank" '
                f'rel="sponsored nofollow noopener">Check the top pick on Amazon</a>'
-               f'<span>{esc(top["best_for"])}: {esc(top["name"])}. '
-               'Confirm dimensions on the listing first.</span></p>')
+               f'<span>{esc(top["best_for"])}: {esc(top["name"])}.</span></p>')
     ask_q = g.get("ask_question") or f"Help me organize my {g['category'].lower()} in a small space"
     values = {
         "TITLE": esc(g["title"]), "DESCRIPTION": esc(g["description"]),
@@ -444,7 +489,7 @@ def render_guide(g, by_slug):
         "HERO_ALT": esc(g["hero_alt"]), "HERO_CAPTION": inline(g["hero_caption"]),
         "SHORT_ANSWER": inline(g["short_answer"]), "TOP_PICK_CTA": top_cta,
         "TOC": toc_html(g), "BODY": body_html(g, by_slug), "JSON_LD": json_ld(g),
-        "ASK_Q": quote_plus(ask_q), "ASK_CONTEXT": quote_plus(f"FitFirst {g['category']} guide"),
+        "PIN_SAVE": pin_save_html(g), "ASK_Q": quote_plus(ask_q), "ASK_CONTEXT": quote_plus(f"FitFirst {g['category']} guide"),
     }
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
@@ -502,6 +547,8 @@ def main():
         print("Check pass: validation theek, broken links 0, Amazon tags theek.")
         return 0
     changed = []
+    if ensure_infographic():
+        changed.append(INFOGRAPHIC + " (decoded)")
     for g in guides:
         if not g.get("generate", True):
             continue  # existing guide HTML kabhi overwrite nahi
