@@ -29,17 +29,17 @@ END = "<!-- END GENERATED GUIDE CARDS -->"
 # Static pages jo guides nahi hain. Sitemap in se + guide metadata se banta hai,
 # taake sample/delete ke baad purani entry na reh jaye.
 STATIC_PAGES = [
-    ("", "2026-12-21"),
-    ("guides/index.html", "2026-12-21"),
-    ("about.html", "2026-12-21"),
-    ("affiliate-disclosure.html", "2026-12-21"),
-    ("privacy.html", "2026-12-21"),
-    ("contact.html", "2026-12-21"),
-    ("credits.html", "2026-12-21"),
-    ("terms.html", "2026-12-21"),
-    ("checklist.html", "2026-12-21"),
-    ("ask.html", "2026-12-22"),
-    ("method.html", "2026-12-23"),
+    ("", "2026-12-26"),
+    ("guides/index.html", "2026-12-26"),
+    ("about.html", "2026-12-26"),
+    ("affiliate-disclosure.html", "2026-12-26"),
+    ("privacy.html", "2026-12-26"),
+    ("contact.html", "2026-12-26"),
+    ("credits.html", "2026-12-26"),
+    ("terms.html", "2026-12-26"),
+    ("checklist.html", "2026-12-26"),
+    ("ask.html", "2026-12-26"),
+    ("method.html", "2026-12-26"),
 ]
 
 REQUIRED = ["slug", "title", "description", "summary", "category",
@@ -248,16 +248,30 @@ def update_cards(guides):
 
 
 def update_sitemap(guides):
+    # lastmod kabhi peeche nahi jata: content/static date aur maujooda
+    # sitemap date mein se jo nayi ho wahi rehti hai, taake site-wide fix
+    # ke baad agli build purani stale date wapas na le aaye.
+    target = SITE / "sitemap.xml"
+    existing = {}
+    if target.exists():
+        existing = dict(re.findall(
+            r"<loc>([^<]+)</loc><lastmod>(\d{4}-\d{2}-\d{2})</lastmod>",
+            target.read_text(encoding="utf-8")))
+
+    def fresh(loc, lastmod):
+        return max(lastmod, existing.get(loc, lastmod))
+
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, lastmod in STATIC_PAGES:
-        lines.append(f"<url><loc>{BASE_URL}/{path}</loc><lastmod>{lastmod}</lastmod></url>")
+        loc = f"{BASE_URL}/{path}"
+        lines.append(f"<url><loc>{loc}</loc><lastmod>{fresh(loc, lastmod)}</lastmod></url>")
     for g in guides:
-        lines.append(f"<url><loc>{BASE_URL}/guides/{g['slug']}.html</loc>"
-                     f"<lastmod>{g['updated']}</lastmod></url>")
+        loc = f"{BASE_URL}/guides/{g['slug']}.html"
+        lines.append(f"<url><loc>{loc}</loc>"
+                     f"<lastmod>{fresh(loc, g['updated'])}</lastmod></url>")
     lines.append("</urlset>")
     content = "\n".join(lines) + "\n"
-    target = SITE / "sitemap.xml"
     if not target.exists() or target.read_text(encoding="utf-8") != content:
         target.write_text(content, encoding="utf-8")
         return True
