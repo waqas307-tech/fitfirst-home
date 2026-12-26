@@ -200,7 +200,7 @@ def img_dims(rel):
 
 def card_html(g, prefix):
     href = f"{prefix}guides/{g['slug']}.html"
-    title = g.get("card_title") or g["title"]
+    title = g["title"]
     return (f'<article class="card guide-card"><img class="card-photo" src="{prefix}{esc(g["card_image"])}" '
             f'alt="{esc(g["card_alt"])}" loading="lazy" decoding="async"{img_dims(g["card_image"])}><span class="tag">{esc(g["category"])}</span>'
             f'<a class="title" href="{href}">{esc(title)}</a><p class="card-summary">{esc(g["summary"])}</p>'
@@ -362,10 +362,10 @@ def body_html(g, by_slug):
     parts.append('<aside class="author-box"><p class="author-box-title">Researched by FitFirst Home, '
                  'an independent research project</p><p>No invented hands-on testing. Method: constraint '
                  'first, measure usable space, compare product types, name who should skip each. '
-                 f'Published {long_date(g["published"])}.</p></aside>')
+                 f'Published {long_date(g["published"])}. Updated {long_date(g["updated"])}.</p></aside>')
     related = [by_slug[s] for s in g.get("related", [])]
     if related:
-        links = "".join(f'<li><a href="{r["slug"]}.html">{esc(r.get("card_title") or r["title"])}</a></li>'
+        links = "".join(f'<li><a href="{r["slug"]}.html">{esc(r["title"])}</a></li>'
                         for r in related)
         parts.append('<nav class="cluster-links" aria-label="Related measured guides">'
                      f'<h2>Related measured guides</h2><ul>{links}'
@@ -373,7 +373,7 @@ def body_html(g, by_slug):
         cards = "".join(
             f'<article class="card guide-card"><img class="card-photo" src="../{esc(r["card_image"])}" '
             f'alt="{esc(r["card_alt"])}" loading="lazy" decoding="async"{img_dims(r["card_image"])}><span class="tag">{esc(r["category"])}</span>'
-            f'<a class="title" href="{r["slug"]}.html">{esc(r.get("card_title") or r["title"])}</a>'
+            f'<a class="title" href="{r["slug"]}.html">{esc(r["title"])}</a>'
             f'<p>{esc(r["summary"])}</p></article>' for r in related[:3])
         parts.append(f'<h2>Keep solving the small-space puzzle</h2><div class="grid3">{cards}</div>')
     return "".join(parts)
@@ -456,7 +456,7 @@ def check_links():
             target = attr.split("#")[0].split("?")[0]
             if not target:
                 continue
-            resolved = (page.parent / target).resolve()
+            resolved = (SITE / target.lstrip("/")).resolve() if target.startswith("/") else (page.parent / target).resolve()
             if not resolved.exists():
                 broken.append(f"{page.relative_to(SITE)} -> {attr}")
         for url in re.findall(r'href="(https://(?:www\.)?amazon\.com[^"]*)"', text):

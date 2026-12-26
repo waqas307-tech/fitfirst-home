@@ -31,6 +31,89 @@ function dishFrom(q){
 }
 function isRecipe(q){return /\b(recipe|make|cook|bake|fry|prepare|jam|chips|soup|salad|cake|bread|sauce|pasta|rice|chicken|apple|pancake|omelette|omelet|smoothie|cookies|biscuits)\b/i.test(normalizeQuestion(q));}
 function isHome(q){return /\b(kitchen|pantry|drawer|closet|wardrobe|sink|cabinet|storage|organiz|home|apartment|renter|measure|tool|appliance|fridge|laundry|bathroom|entryway|shoe|spice|food|meal|breakfast|lunch|dinner|snack|drink|coffee|tea)\b/i.test(q)||isRecipe(q);}
+function parseWidthInches(s){
+ var m=s.match(/(\d+(?:\.\d+)?)\s*(?:feet|foot|ft)\b/);if(m)return Math.round(parseFloat(m[1])*12);
+ m=s.match(/(\d+(?:\.\d+)?)\s*(?:inches|inch|in)\b/);if(m)return Math.round(parseFloat(m[1]));
+ return null;
+}
+function homeFallback(q){
+ var s=normalizeQuestion(q),w=parseWidthInches(s),noDrill=/no drill|without drilling|cannot drill|can'?t drill|renter|renting|lease/.test(s);
+ if(/entryway|front door|hallway/.test(s)||(/shoe/.test(s)&&/coat/.test(s))){
+  var widthNote=w?("Your entry is about "+w+" inches wide. Protect 30 to 36 inches of clear walkway first, so storage depth is the real limit: under 10 inches deep keeps the path open."):"Measure the clear walkway first and protect 30 to 36 inches of it. Storage depth, not wall width, is usually the limit.";
+  var body=[widthNote,
+   "Measure first, in this order: clear walkway width, door swing arc taped on the floor, wall width beside the door, depth you can spare, and your largest shoe pair including boots.",
+   "Shoes: a slim flip-drawer cabinet under 10 inches deep hides daily pairs upright. Keep one or two pairs per person at the door and move the collection elsewhere. Add a lipped boot tray outside the door swing for wet weather.",
+   noDrill?"Coats without drilling: use an over-door steel rack for heavy coats, and adhesive hooks only for light jackets and bags under about 5 pounds per hook on smooth painted drywall. A freestanding coat stand works if floor space allows.":"Coats: a peg rail into studs carries heavy coats best, four to six hooks is plenty. Match each hook rating to your heaviest coat.",
+   "Drop zone: one tray 4 to 6 inches deep for keys and mail on the cabinet top, so the pile gets a border."];
+  return{title:"Small entryway landing zone"+(w?" for a "+w+"-inch entry":""),body:body,
+   products:[product("Slim flip-drawer shoe cabinet options","Depth under 10 inches, drawer height checked against your largest pair.","slim flip drawer shoe cabinet narrow"),
+             product("Boot tray with raised lip options","Size it to your two wettest pairs, outside the door swing.","boot tray raised lip entryway"),
+             product(noDrill?"Over-door coat rack options":"Wooden peg rail with hooks options",noDrill?"Check clearance above the door so it still closes.":"Check stud locations and per-hook weight rating.",noDrill?"over door coat rack hooks":"wooden peg rail hooks entryway")],
+   followUp:"How wide is the wall beside your door, and how many people use this entry daily?"};
+ }
+ if(/bedroom|no closet|garment rack|under.?bed/.test(s)){
+  return{title:"Small bedroom, no closet",body:[
+   "Measure first: wall width for a rail, floor to bed-frame clearance, door swing, and walkway left past the bed. Keep at least 24 inches clear.",
+   noDrill?"No drilling needed: a slim freestanding garment rack for daily clothes, flat wheeled bins under the bed for off-season items, and an over-door organizer for small things.":"A slim garment rack handles daily clothes, flat wheeled bins under the bed take off-season items, and an over-door organizer uses dead door space.",
+   "Buy under-bed bins at least half an inch shorter than your frame clearance, and check the bedroom door still closes with the over-door organizer loaded."],
+   products:[product("Slim garment rack options","Check wall width and walkway clearance first.","slim garment rack small bedroom"),
+             product("Flat under-bed storage bins with wheels","Height must clear your bed frame with room to spare.","under bed storage bins wheels flat"),
+             product("Over-door organizer with clear pockets","Check hinge clearance and that the door closes loaded.","over door organizer clear pockets bedroom")],
+   followUp:"What is your floor to bed-frame clearance in inches?"};
+ }
+ if(/laundry|washer|dryer/.test(s)){
+  return{title:"Small laundry room storage",body:[
+   "Measure first: the gap beside the machines at floor and top, ceiling height above them, and door swing. Tape the floor outline before buying anything.",
+   "A slim rolling cart in the side gap holds detergent upright. Buy it a quarter inch narrower than the narrowest gap measurement.",
+   noDrill?"Without drilling: freestanding over-machine shelving, an over-door mesh organizer for light items, and magnetic baskets only if the dryer side is steel. Test with a fridge magnet first.":"Freestanding over-machine shelving plus an over-door organizer usually beats wall shelves in a rental laundry space."],
+   products:[product("Slim rolling cart options","Gap width at floor and top decides the size.","slim rolling cart laundry gap"),
+             product("Freestanding over-washer shelving options","Machine width plus clearance, and ceiling height above.","over washer dryer shelving unit freestanding"),
+             product("Over-door laundry organizer options","Door must close fully with pockets loaded.","over door laundry organizer mesh pockets")]};
+ }
+ if(/fridge|refrigerator/.test(s)){
+  return{title:"Small fridge zones that stop food hiding",body:[
+   "Measure shelf depth front to back and shelf height before buying bins. Bin depth should leave finger room at the front.",
+   "Zone it: eat-first bin at eye level, clear handled bins by category, a turntable only where shelf width and height fit its diameter plus your tallest bottle.",
+   "Label leftovers with the date. Most fridge waste is forgotten food, not missing containers."],
+   products:[product("Clear fridge bins with handles","Shelf depth first, then bin depth.","clear fridge storage bins handles"),
+             product("Fridge turntable organizer options","Diameter plus tallest bottle must clear the shelf above.","fridge turntable organizer"),
+             product("Reusable fridge labels and marker options","Check the marker wipes off your containers.","reusable fridge labels marker")]};
+ }
+ if(/counter|kitchen/.test(s)){
+  return{title:"Small kitchen, counter space back",body:[
+   "Measure first: sink inside width, faucet height and swing, wall space between counter and upper cabinets, and any gap beside the fridge.",
+   "Move dishes over the sink, utensils onto a wall rail, and knives onto a magnetic strip rated for the full set weight. That trio returns most of a small counter.",
+   noDrill?"No drilling: choose an over-sink rack that clamps or stands, adhesive rail mounts rated for the load, and a slim rolling cart for the fridge gap instead of wall fixing.":"Wall rail and knife strip need studs or anchors rated for the real load, not the empty weight."],
+   products:[product("Adjustable over-sink dish rack options","Sink inside width plus faucet height decides fit.","adjustable over sink dish rack"),
+             product("Wall rail with hooks for kitchen utensils","At least 16 inches of wall height works best.","kitchen wall rail hooks utensils"),
+             product("Magnetic knife strip options","Anchor rating must cover the full knife set.","magnetic knife strip wall")]};
+ }
+ if(/storage bin|bins|label/.test(s)){
+  return{title:"Storage bins that actually fit",body:[
+   "Measure shelf width, depth and height first, then buy bins at least half an inch under each number. Outside depth including the lid is the number that matters.",
+   "One bin family per shelf reads as organized and stacks safely. Clear bins for daily shelves, lidded bins for back-stock, labels in the same place on every bin."],
+   products:[product("Clear lidded storage bins with label holders","Outside depth including lid, half an inch under shelf depth.","clear storage bins lids label holders"),
+             product("Open-front clear bins for daily shelves","Front height against clearance above the shelf.","open front storage bins clear"),
+             product("Clip-on label holders and blank cards","Holder must fit a flat area on your bin front.","clip on label holders storage bins")]};
+ }
+ if(/declutter|decluttering|reset|donate|donation/.test(s)){
+  return{title:"Declutter in short finished sessions",body:[
+   "Pick one small space, set a timer, and sort into keep, relocate, donate and bin. Finish the corner before starting the next one.",
+   "Buy storage last, after decluttering shows what is left. Measure the shelf after the sort, then choose one bin family that fits those numbers."],
+   products:[product("Sturdy sorting and donation bags","Handles you can carry, strong enough for shoes and books.","heavy duty donation bags handles"),
+             product("Clear stackable bins with label holders","Measure after decluttering, then size the bins.","clear stackable storage bins label holders")]};
+ }
+ var notes=[];
+ if(w)notes.push("about "+w+" inches of width");
+ if(noDrill)notes.push("no drilling");
+ if(/shoe/.test(s))notes.push("shoe storage");
+ if(/coat/.test(s))notes.push("coat storage");
+ return{title:"Practical small-space help for your question",body:[
+  "From your question I picked up: "+(notes.length?notes.join(", "):"a small-space storage problem")+". Measure inside width, usable depth to where the door closes, clear height under the lowest obstruction, your tallest item, and movement such as door swing. Write those five numbers down before shopping.",
+  "Choose the product shape that fits the tightest number, leave about half an inch of clearance, and skip anything whose listing hides a dimension you need. Tell me the space and those measurements and I can narrow it to a specific setup."],
+  products:[product("Small-space storage options","Measure first and compare dimensions on the listing.","small space storage organizer measure")],
+  followUp:"Which space is it, and what are its width, depth and clear height?"};
+}
 function fallback(q){
  var s=normalizeQuestion(q);
  if(/chips|fries/.test(s)){
@@ -47,7 +130,8 @@ function fallback(q){
  if(/under.?sink|pipes/.test(s))return{title:"Under-sink storage around pipes",body:["Measure inside width, usable depth to the door, clear height under the lowest pipe, and where the pipes sit.","Choose an L-shaped or narrow organizer for the clear side, and keep valves reachable."],products:[CATALOG.underSink,CATALOG.pullOut]};
  if(/pantry|shelf|shelves/.test(s))return{title:"Small pantry, no wasted corners",body:["Make zones first: daily cooking, breakfast, snacks, baking and backstock.","Use clear handled bins and square containers. Measure shelf width, depth and height before buying."],products:[CATALOG.pantryBins,CATALOG.squareContainers]};
  if(/drawer|divider/.test(s))return{title:"Deep drawer dividers that fit",body:["Measure inside length, width and height before choosing dividers.","Use tall lanes for lids and boards, shorter lanes for utensils."],products:[CATALOG.drawerDividers]};
- if(/closet|wardrobe|hanger/.test(s))return{title:"Small closet, renter-friendly",body:["Remove off-season clothes, group the rest by type, and use slim hangers to free rail space.","Add hanging shelves only after measuring rail height and door clearance."],products:[CATALOG.closetHangers,CATALOG.hangingShelves]};
+ if(/closet|wardrobe|hanger/.test(s)&&!/bedroom/.test(s))return{title:"Small closet, renter-friendly",body:["Remove off-season clothes, group the rest by type, and use slim hangers to free rail space.","Add hanging shelves only after measuring rail height and door clearance."],products:[CATALOG.closetHangers,CATALOG.hangingShelves]};
+
  if(isRecipe(q)){
   var dish=dishFrom(q);
   var title=dish.replace(/\b\w/g,function(c){return c.toUpperCase();});
@@ -89,7 +173,7 @@ function fallback(q){
   }
   return{title:title,body:body,products:products,followUp:followUp};
  }
- if(isHome(q))return{title:"Practical home and kitchen help",body:["Tell me your space size, budget range, servings, or what you already own, and I can tailor the next step.","For now, start by measuring the space or listing the tools you have, then compare options that fit those limits."],products:[product("Small kitchen and home organization options","Measure first and compare dimensions on the listing.","small kitchen home organization tools")]};
+ if(isHome(q))return homeFallback(q);
  return{title:"I can help with home, kitchen and food",body:["Ask me any recipe, cooking tool, small-space organization, measurement or shopping-help question.","Try: Best recipe to make apple jam, or what fits under my sink around pipes?"],products:[]};
 }
 function normalizeAnswer(data){
@@ -107,7 +191,7 @@ function askWithRetries(attempt,onRetry){
  var tries=0;
  function run(){
   return attempt(tries).catch(function(err){
-   if(tries>=RETRY_DELAYS.length)throw err;
+   var status=err&&err.status;if(tries>=RETRY_DELAYS.length||(status&&status!==429&&status<500))throw err;
    var wait=RETRY_DELAYS[tries];tries++;
    if(onRetry)onRetry(tries,wait,err);
    return delay(wait).then(run);
@@ -129,7 +213,7 @@ function renderAnswer(el,data,source){
  (data.body||[]).forEach(function(p){html+='<p>'+esc(p)+'</p>';});
  (data.products||[]).slice(0,4).forEach(function(p){html+=productHtml(p);});
  if(data.followUp)html+='<p><em>'+esc(data.followUp)+'</em></p>';
- html+='<small class="ask-source">'+(source==="ai"?"Live AI answer, personalized from this chat. Check measurements and listing details before buying.":"Live AI is temporarily busy, so here is a prepared answer you can use now. Check measurements and listing details before buying.")+'</small></div>';
+ html+='<small class="ask-source">'+(source==="ai"?"Live AI answer, personalized from this chat. Check measurements and listing details before buying.":"Prepared answer, tailored to the details in your question, because live AI is busy right now. Check measurements and listing details before buying.")+'</small></div>';
  el.insertAdjacentHTML("beforeend",html);el.scrollTop=el.scrollHeight;
 }
 function init(){
@@ -148,11 +232,11 @@ function init(){
   function askBackend(hist,timeoutMs){
    var ctrl=new AbortController();var timer=setTimeout(function(){ctrl.abort();},timeoutMs);
    return fetch(backend,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,history:hist}),signal:ctrl.signal})
-    .then(function(r){return r.json().catch(function(){return null;}).then(function(data){if(!r.ok)throw new Error("backend "+r.status);var normalized=normalizeAnswer(data);if(!normalized)throw new Error("bad response");return normalized;});})
+    .then(function(r){return r.json().catch(function(){return null;}).then(function(data){if(!r.ok){var be=new Error("backend "+r.status);be.status=r.status;throw be;}var normalized=normalizeAnswer(data);if(!normalized)throw new Error("bad response");return normalized;});})
     .then(function(data){clearTimeout(timer);return data;},function(err){clearTimeout(timer);throw err;});
   }
   askWithRetries(function(attempt){
-    return askBackend(attempt===0?compactHistory(history,6,500):compactHistory(history,2,300),35000);
+    return askBackend(attempt===0?compactHistory(history,6,500):compactHistory(history,2,300),25000);
    },function(retryNumber){
     var label=loading&&loading.querySelector("span:last-child");
     if(label)label.textContent="Live AI is busy for a moment, retrying ("+retryNumber+" of 2)...";
@@ -162,5 +246,5 @@ function init(){
  });
 }
 if(typeof document!=="undefined"){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();}
-if(typeof module!=="undefined"&&module.exports)module.exports={CATALOG:CATALOG,fallback:fallback,normalizeQuestion:normalizeQuestion,askWithRetries:askWithRetries,RETRY_DELAYS:RETRY_DELAYS,cleanTerm:cleanTerm,amzSearch:amzSearch,safeProduct:safeProduct,isRecipe:isRecipe,isHome:isHome,normalizeAnswer:normalizeAnswer,compactHistory:compactHistory};
+if(typeof module!=="undefined"&&module.exports)module.exports={CATALOG:CATALOG,fallback:fallback,normalizeQuestion:normalizeQuestion,askWithRetries:askWithRetries,RETRY_DELAYS:RETRY_DELAYS,cleanTerm:cleanTerm,amzSearch:amzSearch,safeProduct:safeProduct,isRecipe:isRecipe,isHome:isHome,homeFallback:homeFallback,parseWidthInches:parseWidthInches,normalizeAnswer:normalizeAnswer,compactHistory:compactHistory};
 })();

@@ -83,7 +83,12 @@
       result.innerHTML='<strong>'+rec+'</strong><span>'+why+'</span><span>Your numbers: '+w+' × '+d+' × '+h+' in. Leave about 0.5 in clearance and re-check the listing.</span>';
       if(typeof window.gtag==='function')window.gtag('event','fit_checker',{guide_kind:kind,recommendation:rec});
     });
-    var checks=box.querySelectorAll('.mini-check input[type=checkbox]'),prog=box.querySelector('.progress span'),label=box.querySelector('[data-progress]');
-    checks.forEach(function(c){c.addEventListener('change',function(){var done=[].filter.call(checks,function(x){return x.checked;}).length;prog.style.width=(done/checks.length*100)+'%';label.textContent=done+' of '+checks.length+' done';});});
+  });
+  /* Measurement checklist counter: wire every .mini-check, not only fit-checker ones */
+  document.querySelectorAll('.mini-check').forEach(function(box){
+    var checks=box.querySelectorAll('input[type=checkbox]'),prog=box.querySelector('.progress span'),label=box.querySelector('[data-progress]');
+    if(!checks.length||!label)return;
+    function update(){var done=[].filter.call(checks,function(x){return x.checked;}).length;if(prog)prog.style.width=(done/checks.length*100)+'%';label.textContent=done+' of '+checks.length+' done';}
+    checks.forEach(function(c){c.addEventListener('change',update);});update();
   });
 })();
