@@ -449,7 +449,7 @@ def save_checklist_html():
     url = pin_create_url(f"{BASE_URL}/checklist.html", f"{BASE_URL}/{INFOGRAPHIC}",
                          "Measure these 5 things before you buy storage - "
                          "free 2-minute checklist. FitFirst Home")
-    return ('<aside class="save-checklist"><img src="../' + INFOGRAPHIC + '" '
+    return ('<aside class="save-checklist"><img src="../' + INFOGRAPHIC.replace('.jpg', '.svg') + '" '
             'alt="Measure these 5 things before you buy storage infographic" '
             'loading="lazy" width="1000" height="1500"><div>'
             '<p>Save the 5-measurement checklist for your next shop.</p>'
