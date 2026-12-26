@@ -413,7 +413,7 @@ def json_ld(g):
     data = [
         {"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
          "description": g["description"],
-         "author": {"@type": "Organization", "name": "FitFirst Home"},
+         "author": {"@type": "Person", "name": "Waqas Ali", "url": "https://fitfirsthome.app/about.html", "image": "https://fitfirsthome.app/assets/author-waqas.jpg", "jobTitle": "Founder and writer, FitFirst Home", "description": "Software engineering student in Pakistan researching measurement-first small-space organization guides from listed dimensions and fit checks. Products are not claimed as hands-on tested.", "sameAs": ["https://www.pinterest.com/fitfirsthomeideas/"]},
          "publisher": {"@type": "Organization", "name": "FitFirst Home"},
          "mainEntityOfPage": canonical, "datePublished": g["published"],
          "dateModified": g["updated"], "image": f"{BASE_URL}/{g['hero_image']}"},
