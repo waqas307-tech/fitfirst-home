@@ -27,7 +27,7 @@
       "q": "What should never sit on a small kitchen counter?"
     }
   ],
-  "generate": true,
+  "generate": false,
   "hero_alt": "Small galley kitchen with navy cabinets, wall rail with hanging utensils, magnetic knife strip, over-sink rack and one clear prep counter",
   "hero_caption": "Created visual",
   "hero_image": "assets/images/small-kitchen-organization-no-counter.jpg",

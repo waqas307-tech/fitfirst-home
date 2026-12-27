@@ -27,7 +27,7 @@
       "q": "How do I stop cans expiring at the back of the pantry?"
     }
   ],
-  "generate": true,
+  "generate": false,
   "hero_alt": "Deep pantry shelves organized with a clear turntable of oil bottles, a stepped can riser with every can row visible and long clear bins of pasta and packets",
   "hero_caption": "Created visual",
   "hero_image": "assets/images/pantry-organization-deep-shelves.jpg",

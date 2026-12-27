@@ -63,12 +63,20 @@ def inline(value):
     check_links() pakad leta hai.
     """
     out = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", esc(value))
-    return re.sub(r"\[([^\]]+)\]\(([a-z0-9-]+\.html)\)",
+    return re.sub(r"\[([^\]]+)\]\(((?:\.\./)?[a-z0-9-]+(?:\.html|/))\)",
                   r'<a href="\2">\1</a>', out)
 
 
 def long_date(iso):
     return date.fromisoformat(iso).strftime("%B %-d, %Y")
+
+
+def guide_path(g):
+    return f"guides/{g['slug']}/" if g.get("clean_url") else f"guides/{g['slug']}.html"
+
+
+def guide_prefix(g):
+    return "../../" if g.get("clean_url") else "../"
 
 
 def amazon_url(product, slug):
@@ -162,8 +170,9 @@ def validate(guides):
                 if not faq.get("q") or not faq.get("a"):
                     errors.append(f"{name}: har FAQ mein q aur a lazmi hai")
         else:
-            if not (SITE / "guides" / f"{slug}.html").exists():
-                errors.append(f"{name}: generate=false hai lekin guides/{slug}.html maujood nahi")
+            existing = (SITE / "guides" / slug / "index.html") if g.get("clean_url") else (SITE / "guides" / f"{slug}.html")
+            if not existing.exists():
+                errors.append(f"{name}: generate=false hai lekin {existing.relative_to(SITE)} maujood nahi")
     for g in guides:
         for rel in g.get("related", []):
             if rel == g.get("slug"):
@@ -202,7 +211,7 @@ def img_dims(rel):
 
 
 def card_html(g, prefix):
-    href = f"{prefix}guides/{g['slug']}.html"
+    href = f"{prefix}{guide_path(g)}"
     title = g["title"]
     return (f'<article class="card guide-card"><img class="card-photo" src="{prefix}{esc(g["card_image"])}" '
             f'alt="{esc(g["card_alt"])}" loading="lazy" decoding="async"{img_dims(g["card_image"])}><span class="tag">{esc(g["category"])}</span>'
@@ -270,7 +279,7 @@ def update_sitemap(guides):
         loc = f"{BASE_URL}/{path}"
         lines.append(f"<url><loc>{loc}</loc><lastmod>{fresh(loc, lastmod)}</lastmod></url>")
     for g in guides:
-        loc = f"{BASE_URL}/guides/{g['slug']}.html"
+        loc = f"{BASE_URL}/{guide_path(g)}"
         lines.append(f"<url><loc>{loc}</loc>"
                      f"<lastmod>{fresh(loc, g['updated'])}</lastmod></url>")
     lines.append("</urlset>")
@@ -294,7 +303,7 @@ def update_feed(guides):
              "<language>en-us</language>",
              f'<atom:link href="{BASE_URL}/feed.xml" rel="self" type="application/rss+xml"/>']
     for g in items:
-        url = f"{BASE_URL}/guides/{g['slug']}.html"
+        url = f"{BASE_URL}/{guide_path(g)}"
         pub = format_datetime(datetime.fromisoformat(g["published"]).replace(hour=9, tzinfo=timezone.utc))
         lines += ["<item>",
                   f"<title>{esc(g['title'])}</title>",
@@ -313,16 +322,16 @@ def update_feed(guides):
     return False
 
 
-def section_html(s):
+def section_html(s, prefix="../"):
     out = [f'<h2 id="{esc(s["id"])}">{esc(s["heading"])}</h2>']
     if s.get("image"):
         caption = s.get("image_caption", "")
         if "created" in caption.lower():
             caption = "Created visual"
-        out.append(f'<figure class="photo-break"><img loading="lazy" src="../{esc(s["image"])}" '
+        out.append(f'<figure class="photo-break"><img loading="lazy" src="{prefix}{esc(s["image"])}" '
                    f'alt="{esc(s.get("image_alt", ""))}" decoding="async" width="1600" height="1000">'
                    f'<figcaption>{inline(caption)} &middot; '
-                   f'<a href="../credits.html">Image credits</a></figcaption></figure>')
+                   f'<a href="{prefix}credits.html">Image credits</a></figcaption></figure>')
     for p in s.get("paragraphs", []):
         out.append(f"<p>{inline(p)}</p>")
     if s.get("checklist"):
@@ -330,8 +339,8 @@ def section_html(s):
         out.append(f'<div class="mini-check"><p class="mini-head">Tick as you measure</p>{items}'
                    f'<div class="progress"><span></span></div>'
                    f'<p data-progress>0 of {len(s["checklist"])} done</p></div>'
-                   '<p>Use the <a href="../checklist.html">free 2-minute measurement checklist</a> '
-                   'and write the numbers down before shopping.</p>' + save_checklist_html())
+                   f'<p>Use the <a href="{prefix}checklist.html">free 2-minute measurement checklist</a> '
+                   'and write the numbers down before shopping.</p>' + save_checklist_html(prefix))
     if s.get("steps"):
         out.append('<ol class="steps">' + "".join(f"<li>{inline(i)}</li>" for i in s["steps"]) + "</ol>")
     if s.get("bullets"):
@@ -367,7 +376,8 @@ def products_html(g):
 
 
 def body_html(g, by_slug):
-    parts = [section_html(s) for s in g["sections"]]
+    prefix = guide_prefix(g)
+    parts = [section_html(s, prefix) for s in g["sections"]]
     parts.append(products_html(g))
     if g.get("setup_steps"):
         parts.append('<h2 id="setup">Setup in one session</h2><ol class="steps">'
@@ -378,21 +388,21 @@ def body_html(g, by_slug):
     faqs = "".join(f"<details><summary>{esc(f['q'])}</summary><p>{inline(f['a'])}</p></details>"
                    for f in g["faqs"])
     parts.append(f'<h2>Frequently asked questions</h2><div class="faq">{faqs}</div>')
-    parts.append('<aside class="author-box"><p class="author-box-title">Researched by FitFirst Home, '
-                 'an independent research project</p><p>Built from listed dimensions and fit checks. Method: constraint '
+    parts.append('<aside class="author-box"><p class="author-box-title">Researched and written by Waqas Ali</p>'
+                 '<p>FitFirst Home is my independent research project, built from listed dimensions and fit checks. Method: constraint '
                  'first, measure usable space, compare product types, name who should skip each. '
                  f'Published {long_date(g["published"])}. Updated {long_date(g["updated"])}.</p></aside>')
     related = [by_slug[s] for s in g.get("related", [])]
     if related:
-        links = "".join(f'<li><a href="{r["slug"]}.html">{esc(r["title"])}</a></li>'
+        links = "".join(f'<li><a href="{prefix}{guide_path(r)}">{esc(r["title"])}</a></li>'
                         for r in related)
         parts.append('<nav class="cluster-links" aria-label="Related measured guides">'
                      f'<h2>Related measured guides</h2><ul>{links}'
-                     '<li><a href="../checklist.html">Free measurement checklist</a></li></ul></nav>')
+                     f'<li><a href="{prefix}checklist.html">Free measurement checklist</a></li></ul></nav>')
         cards = "".join(
-            f'<article class="card guide-card"><img class="card-photo" src="../{esc(r["card_image"])}" '
+            f'<article class="card guide-card"><img class="card-photo" src="{prefix}{esc(r["card_image"])}" '
             f'alt="{esc(r["card_alt"])}" loading="lazy" decoding="async"{img_dims(r["card_image"])}><span class="tag">{esc(r["category"])}</span>'
-            f'<a class="title" href="{r["slug"]}.html">{esc(r["title"])}</a>'
+            f'<a class="title" href="{prefix}{guide_path(r)}">{esc(r["title"])}</a>'
             f'<p>{esc(r["summary"])}</p></article>' for r in related[:3])
         parts.append(f'<h2>Keep solving the small-space puzzle</h2><div class="grid3">{cards}</div>')
     return "".join(parts)
@@ -409,7 +419,7 @@ def toc_html(g):
 
 
 def json_ld(g):
-    canonical = f"{BASE_URL}/guides/{g['slug']}.html"
+    canonical = f"{BASE_URL}/{guide_path(g)}"
     data = [
         {"@context": "https://schema.org", "@type": "Article", "headline": g["title"],
          "description": g["description"],
@@ -438,18 +448,18 @@ def pin_create_url(page_url, media_url, description):
 
 
 def pin_save_html(g):
-    url = pin_create_url(f"{BASE_URL}/guides/{g['slug']}.html",
+    url = pin_create_url(f"{BASE_URL}/{guide_path(g)}",
                          f"{BASE_URL}/{g['hero_image']}",
                          f"{g['title']} - Measure first, buy once. FitFirst Home")
     return (f'<p class="pin-save"><a class="btn btn-pin" href="{esc(url)}" target="_blank" '
             'rel="noopener">Save this guide on Pinterest</a></p>')
 
 
-def save_checklist_html():
+def save_checklist_html(prefix="../"):
     url = pin_create_url(f"{BASE_URL}/checklist.html", f"{BASE_URL}/{INFOGRAPHIC}",
                          "Measure these 5 things before you buy storage - "
                          "free 2-minute checklist. FitFirst Home")
-    return ('<aside class="save-checklist"><img src="../' + INFOGRAPHIC.replace('.jpg', '.svg') + '" '
+    return ('<aside class="save-checklist"><img src="' + prefix + INFOGRAPHIC.replace('.jpg', '.svg') + '" '
             'alt="Measure these 5 things before you buy storage infographic" '
             'loading="lazy" width="1000" height="1500"><div>'
             '<p>Save the 5-measurement checklist for your next shop.</p>'
@@ -458,17 +468,19 @@ def save_checklist_html():
 
 
 def ensure_infographic():
-    """Canva JPG binary repo mein text snapshot se nahi ja sakta, is liye
-    base64 source tools mein hai aur build usay asal JPG mein badal deta hai."""
-    if not INFOGRAPHIC_B64.exists():
-        return False
-    data = base64.b64decode(INFOGRAPHIC_B64.read_text(encoding="utf-8"))
-    target = SITE / INFOGRAPHIC
-    if target.exists() and target.read_bytes() == data:
-        return False
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_bytes(data)
-    return True
+    """Binary JPG text snapshot se nahi ja sakta, is liye base64 source
+    tools/blog-system/assets/*.jpg.b64 mein hai aur build har aik ko
+    assets/images/*.jpg mein badal deta hai."""
+    changed = False
+    for b64 in sorted((ROOT / "assets").glob("*.jpg.b64")):
+        data = base64.b64decode(b64.read_text(encoding="utf-8"))
+        target = SITE / "assets" / "images" / b64.name[:-4]
+        if target.exists() and target.read_bytes() == data:
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        changed = True
+    return changed
 
 
 def render_guide(g, by_slug):
@@ -480,7 +492,7 @@ def render_guide(g, by_slug):
     ask_q = g.get("ask_question") or f"Help me organize my {g['category'].lower()} in a small space"
     values = {
         "TITLE": esc(g["title"]), "DESCRIPTION": esc(g["description"]),
-        "CANONICAL": f"{BASE_URL}/guides/{g['slug']}.html",
+        "CANONICAL": f"{BASE_URL}/{guide_path(g)}",
         "OG_IMAGE": f"{BASE_URL}/{g['hero_image']}",
         "PUBLISHED": g["published"], "UPDATED": g["updated"],
         "PUBLISHED_LONG": long_date(g["published"]), "UPDATED_LONG": long_date(g["updated"]),
@@ -494,6 +506,10 @@ def render_guide(g, by_slug):
     text = TEMPLATE.read_text(encoding="utf-8")
     for key, value in values.items():
         text = text.replace("{{" + key + "}}", str(value))
+    if g.get("clean_url"):
+        body = values["BODY"]
+        text = text.replace(body, "@@BODY@@").replace("../", "../../").replace("@@BODY@@", body)
+        text = text.replace('href="index.html">Guides</a>', 'href="../../guides/index.html">Guides</a>')
     leftover = re.findall(r"{{[A-Z_]+}}", text)
     if leftover:
         raise ValueError(f"{g['slug']}: template placeholders reh gaye: {leftover}")
@@ -516,6 +532,8 @@ def check_links():
             if not target:
                 continue
             resolved = (SITE / target.lstrip("/")).resolve() if target.startswith("/") else (page.parent / target).resolve()
+            if resolved.is_dir():
+                resolved = resolved / "index.html"
             if not resolved.exists():
                 broken.append(f"{page.relative_to(SITE)} -> {attr}")
         for url in re.findall(r'href="(https://(?:www\.)?amazon\.com[^"]*)"', text):
@@ -552,11 +570,12 @@ def main():
     for g in guides:
         if not g.get("generate", True):
             continue  # existing guide HTML kabhi overwrite nahi
-        out = SITE / "guides" / f"{g['slug']}.html"
+        out = (SITE / "guides" / g["slug"] / "index.html") if g.get("clean_url") else (SITE / "guides" / f"{g['slug']}.html")
+        out.parent.mkdir(parents=True, exist_ok=True)
         content = render_guide(g, by_slug)
         if not out.exists() or out.read_text(encoding="utf-8") != content:
             out.write_text(content, encoding="utf-8")
-            changed.append(f"guides/{g['slug']}.html (generated)")
+            changed.append(f"{out.relative_to(SITE)} (generated)")
     changed += update_cards(guides)
     if update_sitemap(guides):
         changed.append("sitemap.xml")

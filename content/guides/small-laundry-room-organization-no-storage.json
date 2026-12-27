@@ -27,7 +27,7 @@
       "q": "What should never be stored in a laundry closet?"
     }
   ],
-  "generate": true,
+  "generate": false,
   "hero_alt": "Small laundry closet with stacked washer and dryer, oak shelf with woven baskets above, slim rolling cart and shirts air-drying on a rod",
   "hero_caption": "Created visual",
   "hero_image": "assets/images/small-laundry-room-organization.jpg",

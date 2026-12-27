@@ -27,7 +27,7 @@
       "q": "What if my front door opens straight into the living room?"
     }
   ],
-  "generate": true,
+  "generate": false,
   "hero_alt": "Small apartment entryway with slim shoe rack, wooden hook rail with coats and tote, narrow console with basket and key tray",
   "hero_caption": "Created visual",
   "hero_image": "assets/images/entryway-reset-slim-shoe-rack.jpg",
