@@ -548,6 +548,7 @@ def main():
     parser.add_argument("--check", action="store_true",
                         help="sirf validation aur broken-link check, kuch likho mat")
     args = parser.parse_args()
+    ensure_infographic()  # b64 images pehle decode, validation unhen dhondti hai
     try:
         guides = validate(load_guides())
     except ValueError as e:
