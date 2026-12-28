@@ -31,9 +31,13 @@ collections:
     summary: "{{title}} ({{category}})"
     sortable_fields: [order, title, published]
     fields:
-      - label: "Title (H1, keyword natural)"
+      - label: "Title (H1, keyword natural, max 60 chars)"
         name: title
         widget: string
+      - label: "SEO title (Google title, max 44 chars, suffix adds 16)"
+        name: seo_title
+        widget: string
+        required: false
       - label: "Slug (choti abc, hyphen; file ka naam bhi yehi hoga)"
         name: slug
         widget: string
