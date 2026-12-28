@@ -1,0 +1,231 @@
+{
+ "slug": "january-reset-finds-basket",
+ "clean_url": true,
+ "generate": true,
+ "order": -3,
+ "title": "7 January Reset Finds to Check This Week",
+ "description": "Seven small-space reset finds checked 28 December 2026, each picked to a measured size, with the skip-if that saves you a return.",
+ "summary": "A weekly finds basket for the January reset: seven product types, the exact size to check first, and when to skip each one.",
+ "category": "Home Reset",
+ "read_minutes": 6,
+ "published": "2026-12-28",
+ "updated": "2026-12-28",
+ "hero_image": "assets/images/kitchen-shelves-jars-containers.jpg",
+ "hero_alt": "January reset finds in use: glass jars and containers grouped on open kitchen shelves",
+ "hero_caption": "Real photo by Arina Krasnikova on Pexels. Jars and containers grouped by job, sized to the shelf they live on.",
+ "card_image": "assets/images/kitchen-shelves-jars-containers.jpg",
+ "card_alt": "Glass jars and containers on kitchen shelves, January reset finds",
+ "ask_question": "Which January reset finds should I check first for my small kitchen and closet?",
+ "lede": "This is our weekly finds basket, checked on 28 December 2026: seven product types that earn their place in a January reset, each with the measurement that decides whether it fits your home or goes back in the returns box.",
+ "short_answer": "Check these seven in order: **clear stackable bins, a two-tier countertop shelf, modular drawer trays, a fridge eat-first bin, slim hangers, removable labels, and a slim rolling cart**. Each was picked as a budget-scope find to check this week, not a price promise: prices change, so check the current price on the listing before buying. The size check under each find matters more than the find itself, a bin half an inch too deep is a return, not a bargain.",
+ "sections": [
+  {
+   "id": "measure",
+   "toc_label": "Measure the basket first",
+   "heading": "Before the finds: three numbers per zone",
+   "image": "assets/images/diagram-basket-measure-3-numbers.jpg",
+   "image_alt": "Diagram showing the three measurements to take before buying any storage find: width, depth and clear height",
+   "image_caption": "Width, depth, clear height. Three numbers per zone decide every find below. FitFirst Home diagram.",
+   "paragraphs": [
+    "Every find in this basket has a size that works and a size that comes straight back. Before opening a single listing, measure the zone it would live in: inside width, inside depth, and clear height to whatever sits above. Write the numbers down and shop against them, not against the photo.",
+    "This is the same rule as the [7-day January reset plan](../january-reset-7-day-plan/): sort first, measure the empty zone, then buy the gap. A finds basket bought before sorting is just new clutter with better packaging."
+   ],
+   "checklist": [
+    "Shelf or drawer inside width, in inches",
+    "Inside depth, front to back, in inches",
+    "Clear height above the zone",
+    "Door swing or pull-out room, tested by hand"
+   ]
+  },
+  {
+   "id": "basket",
+   "toc_label": "How the basket builds",
+   "heading": "How seven small finds build one working basket",
+   "paragraphs": [
+    "No single find below fixes a home, and none is meant to. Together they cover the five zones a reset touches: bins for pantry and bathroom, a shelf for the counter, trays for the drawer, a bin for the fridge, hangers for the closet, labels to hold it all together, and a cart only where a measured gap exists. Buy the zone that measured tightest first, live with it a week, then decide on the next.",
+    "That order matters for your wallet as much as your shelves. The [small kitchen countertop organization](../small-kitchen-countertop-organization/) guide shows why the counter shelf comes before more canisters, and the [junk drawer 4-zone system](../junk-drawer-4-zone-system/) shows why trays come after sorting, not before."
+   ]
+  },
+  {
+   "id": "skip",
+   "toc_label": "When to skip a find",
+   "heading": "The skip-if is the money saver",
+   "image": "assets/images/drawers-top-down-spoons.jpg",
+   "image_alt": "Open kitchen drawers with a utensil organizer tray sized to fit, seen from above",
+   "image_caption": "Real photo by Hakim Santoso on Pexels. A tray that fits the drawer gets used daily, one that jams gets returned.",
+   "paragraphs": [
+    "Each find below carries a skip-if, and it is the most valuable line in this post. Slim hangers on a half-empty rod save nothing. A rolling cart in a gap that blocks a door creates the problem it was bought to solve. A turntable under a low fixed fridge shelf forces a shelf move you will undo within a month.",
+    "Read the skip-if before the pros. If it describes your home, the find is not a bargain at any price, and the money stays ready for the zone that actually measured tight. Next week this basket gets checked again and anything that no longer fits the season comes out."
+   ]
+  }
+ ],
+ "products_heading": "This week's seven finds, checked 28 December 2026",
+ "products": [
+  {
+   "name": "Clear stackable bins with lids",
+   "best_for": "Find 1, pantry and bathroom",
+   "amazon_search": "clear stackable storage bins with lids",
+   "description": "The reset workhorse for pantry shelves and under-sink zones. Clear walls show contents, lids stack, and the footprint is the whole decision.",
+   "pros": [
+    "See contents without opening",
+    "Stack when height allows",
+    "One size family looks calm"
+   ],
+   "cons": [
+    "Too deep blocks cabinet doors",
+    "Cheap lids crack under weight",
+    "Odd sizes waste shelf inches"
+   ],
+   "first_check": "Bin depth 1 inch less than shelf depth",
+   "skip_if": "your shelf is under 10 inches deep, shallow trays fit better."
+  },
+  {
+   "name": "Two-tier countertop shelf, about 16 x 10 inches",
+   "best_for": "Find 2, kitchen counter",
+   "amazon_search": "2 tier countertop shelf kitchen organizer 16 inch",
+   "description": "Doubles the back zone of a standard counter without touching prep space, as long as depth stays at 10 inches or less.",
+   "pros": [
+    "Doubles one footprint",
+    "Lifts items out of splashes",
+    "Wipes clean underneath"
+   ],
+   "cons": [
+    "Top tier crowds low cabinets",
+    "Back row needs a reach check",
+    "Cheap versions wobble under jars"
+   ],
+   "first_check": "Depth 10 in or less, top clears cabinets",
+   "skip_if": "your counter is under 22 inches deep or cabinets sit low."
+  },
+  {
+   "name": "Modular drawer trays, mixed sizes",
+   "best_for": "Find 3, junk drawer",
+   "amazon_search": "clear plastic drawer organizer trays set",
+   "description": "Separate trays for tools, power and paper, with one corner left empty on purpose. Height decides everything.",
+   "pros": [
+    "Rearrange as zones change",
+    "Lift out one zone to clean",
+    "Clear walls show contents"
+   ],
+   "cons": [
+    "Tall trays jam shallow drawers",
+    "Loose trays slide when wide",
+    "Tiny trays become clutter"
+   ],
+   "first_check": "Tray plus contents clears drawer opening",
+   "skip_if": "your drawer inside height is under about 2 inches."
+  },
+  {
+   "name": "Fridge eat-first bin with handle",
+   "best_for": "Find 4, fridge",
+   "amazon_search": "fridge organizer bin with handle clear",
+   "description": "One bin at eye level for leftovers and open items, so food gets eaten instead of discovered. Handle means it pulls out like a drawer.",
+   "pros": [
+    "Leftovers stay visible",
+    "Pulls out for cleaning",
+    "Contains spills in one place"
+   ],
+   "cons": [
+    "Height can force a shelf move",
+    "Deep bins hide the back row",
+    "Wide bins waste shelf edges"
+   ],
+   "first_check": "Shelf height clears bin plus tallest item",
+   "skip_if": "your fridge shelves are fixed and low."
+  },
+  {
+   "name": "Slim hangers, one matching set",
+   "best_for": "Find 5, closet",
+   "amazon_search": "slim velvet hangers closet space saving",
+   "description": "Returns real rod inches when the rod is genuinely full of bulky mixed hangers, and one height line calms the whole closet.",
+   "pros": [
+    "Returns rod space",
+    "Clothes stop sliding off",
+    "Easy scanning by category"
+   ],
+   "cons": [
+    "Velvet grips slow hanging",
+    "Thin hooks bend under coats",
+    "Useless on a half-empty rod"
+   ],
+   "first_check": "Rod full with bulky mixed hangers",
+   "skip_if": "your rod already has breathing room."
+  },
+  {
+   "name": "Removable labels, one-word names",
+   "best_for": "Find 6, every zone",
+   "amazon_search": "removable labels storage bins organizer",
+   "description": "The cheapest find in the basket and the one that makes other people put things back correctly, which is what keeps a reset alive.",
+   "pros": [
+    "Others return items correctly",
+    "Removable when zones change",
+    "One word, readable at a glance"
+   ],
+   "cons": [
+    "Permanent labels fight changes",
+    "Over-labelling looks like an office",
+    "Glossy bins shed weak labels"
+   ],
+   "first_check": "Removable without residue",
+   "skip_if": "only you use the zone and contents are obvious."
+  },
+  {
+   "name": "Slim rolling cart, measured gap only",
+   "best_for": "Find 7, laundry or pantry gap",
+   "amazon_search": "slim rolling cart storage narrow gap",
+   "description": "A cart earns its place only in a gap you have measured, beside the washer, fridge or pantry shelves, with door swing tested first.",
+   "pros": [
+    "Uses dead gap space",
+    "Rolls out for cleaning",
+    "Tiers suit bottles and jars"
+   ],
+   "cons": [
+    "Blocks doors in tight gaps",
+    "Top-heavy when loaded high",
+    "Wheels catch on thresholds"
+   ],
+   "first_check": "Gap width plus door swing tested",
+   "skip_if": "the gap is under about 6 inches or a door swings into it."
+  }
+ ],
+ "mistakes": [
+  "Buying the whole basket before sorting a single zone",
+  "Shopping from the photo instead of your three numbers",
+  "Ignoring the skip-if because the find looks good",
+  "Two sizes of everything, no size family",
+  "Cart first, gap measured never"
+ ],
+ "setup_steps": [
+  "Measure width, depth and clear height per zone",
+  "Read each skip-if before the pros",
+  "Buy the tightest zone first, one find at a time",
+  "Check current price on the listing, prices change",
+  "Live with it a week before the next find",
+  "Re-check this basket next week, stale finds come out"
+ ],
+ "faqs": [
+  {
+   "q": "Are these January reset finds on sale?",
+   "a": "This basket is a checked selection, not a sale claim. Prices change often and we do not type exact prices, so check the current price on each Amazon listing before buying. The size checks stay true even when prices move."
+  },
+  {
+   "q": "Which find should I buy first?",
+   "a": "The one for the zone that measured tightest during your reset. For most small kitchens that is the two-tier countertop shelf or the drawer trays, for most closets it is slim hangers only when the rod is genuinely full."
+  },
+  {
+   "q": "What size storage bins fit most pantry shelves?",
+   "a": "Measure your shelf depth first, then buy bins at least an inch shallower so fingers can grip them. Many pantry shelves are 11 to 12 inches deep, which suits bins around 10 inches deep, but your tape measure overrules any general number."
+  },
+  {
+   "q": "How often is this finds basket updated?",
+   "a": "Weekly during the January reset season. Each update re-checks the selection, removes finds that no longer fit the season, and keeps the size checks and skip-ifs current."
+  }
+ ],
+ "related": [
+  "january-reset-7-day-plan",
+  "small-kitchen-countertop-organization",
+  "junk-drawer-4-zone-system",
+  "storage-bins-measure-first-organized-aesthetic",
+  "declutter-checklist-by-room-small-spaces"
+ ]
+}
