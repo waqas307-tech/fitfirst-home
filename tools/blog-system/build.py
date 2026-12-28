@@ -143,6 +143,12 @@ def validate(guides):
             errors.append(f"{name}: published/updated YYYY-MM-DD format mein hon")
         if not isinstance(g.get("read_minutes"), int) or g["read_minutes"] < 1:
             errors.append(f"{name}: read_minutes positive number ho")
+        if len(g.get("title", "")) > 60:
+            errors.append(f"{name}: title 60 harf se zyada hai ({len(g['title'])})")
+        seo_title = g.get("seo_title") or g.get("title", "")
+        if len(seo_title) + len(" | FitFirst Home") > 60:
+            errors.append(f"{name}: seo_title suffix ke sath 60 harf se zyada hai "
+                          f"({len(seo_title) + len(' | FitFirst Home')}), seo_title chhota karo")
         for img_field in ("card_image", "hero_image"):
             img = g.get(img_field)
             if img and not (SITE / img).exists():
@@ -491,7 +497,8 @@ def render_guide(g, by_slug):
                f'<span>{esc(top["best_for"])}: {esc(top["name"])}.</span></p>')
     ask_q = g.get("ask_question") or f"Help me organize my {g['category'].lower()} in a small space"
     values = {
-        "TITLE": esc(g["title"]), "DESCRIPTION": esc(g["description"]),
+        "TITLE": esc(g["title"]), "SEO_TITLE": esc(g.get("seo_title") or g["title"]),
+        "DESCRIPTION": esc(g["description"]),
         "CANONICAL": f"{BASE_URL}/{guide_path(g)}",
         "OG_IMAGE": f"{BASE_URL}/{g['hero_image']}",
         "PUBLISHED": g["published"], "UPDATED": g["updated"],
