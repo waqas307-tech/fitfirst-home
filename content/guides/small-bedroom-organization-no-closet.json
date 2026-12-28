@@ -176,6 +176,7 @@
         "Label the end of each bin, future you will not remember which is which"
       ],
       "heading": "Fix 3: the space under the bed is your second dresser",
+      "id": "fix-3-the-space-under-the-bed-is-your-second-dresser",
       "image": "assets/images/under-bed-storage-bins.jpg",
       "image_alt": "Two flat under-bed storage bins with wheels pulled out from under a bed, one open with folded sweaters and bedding in navy, white and orange",
       "image_caption": "Created visual",
@@ -183,8 +184,7 @@
         "A bed sits on roughly 30 square feet of floor. In a room with no closet, that rectangle is the biggest storage you own, and most of it is currently holding dust. Flat, lidded bins on wheels turn it into drawers: pull one out, take the sweater, slide it back.",
         "Measure the clearance before buying, including any center support rail that blocks a long bin. If the gap is under six inches, bed risers add height cheaply. Vacuum bags shrink puffer coats and spare duvets so the seasonal bin holds a whole season, but keep down and feather items in plain lidded bins instead. The same measure-first rule decides every bin in the house, and our [storage bins that fit guide](storage-bins-measure-first-organized-aesthetic.html) shows the three numbers to check."
       ],
-      "toc_label": "Under the bed",
-      "id": "fix-3-the-space-under-the-bed-is-your-second-dresser"
+      "toc_label": "Under the bed"
     },
     {
       "bullets": [
@@ -194,12 +194,12 @@
         "Top of the unit: lamp, one tray, nothing else. It is a nightstand, not a shelf"
       ],
       "heading": "Fix 4 and 5: drawers for folded, door for small",
+      "id": "fix-4-and-5-drawers-for-folded-door-for-small",
       "paragraphs": [
         "Folded clothes belong in drawers you can open fully, not in deep baskets you excavate every morning. A tall, narrow drawer unit beside the bed doubles as a nightstand, which is exactly the trade a small room wants: one footprint, two jobs.",
         "The back of the door takes everything small that currently lives in three different dishes: shoes in clear pockets, belts, scarves, hair tools, the bag you use daily on a hook. Check the door still closes with the organizer loaded, and keep the heaviest pocket low so the hinges do not sag."
       ],
-      "toc_label": "Drawers and door",
-      "id": "fix-4-and-5-drawers-for-folded-door-for-small"
+      "toc_label": "Drawers and door"
     },
     {
       "heading": "Fix 6: the ten-minute reset that keeps it working",
@@ -211,6 +211,7 @@
       "toc_label": "The reset"
     }
   ],
+  "seo_title": "Small Bedroom Organization, No Closet",
   "setup_steps": [
     "Empty every clothes pile onto the bed and sort into weekly, monthly and seasonal. The seasonal pile leaves prime space today.",
     "Tape the door swing and the 24 inch walkway on the floor, write your measurements on your phone.",
@@ -223,6 +224,6 @@
   "short_answer": "Measure three numbers first: **the wall width for a hanging zone, the clearance under your bed, and how far the door swings**. Then build in this order: a slim garment rack for weekly clothes, flat rolling bins under the bed for seasonal pieces, a tall narrow drawer unit for folded clothes, and an over-door organizer for shoes and small things. Sort by how often you wear it, weekly pieces get prime space, seasonal pieces go under the bed. Nothing here needs drilling.",
   "slug": "small-bedroom-organization-no-closet",
   "summary": "One rail, the land under the bed and the back of the door do the work. Measure first, buy second.",
-  "title": "Small Bedroom Organization: 6 No-Drilling Fixes When There Is No Closet Space",
+  "title": "Small Bedroom Organization: 6 No-Drilling Fixes",
   "updated": "2026-12-25"
 }
