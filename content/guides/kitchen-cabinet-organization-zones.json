@@ -1,0 +1,204 @@
+{
+ "slug": "kitchen-cabinet-organization-zones",
+ "clean_url": true,
+ "generate": true,
+ "order": -13,
+ "category": "Kitchen",
+ "published": "2027-01-01",
+ "updated": "2027-01-01",
+ "read_minutes": 8,
+ "title": "Kitchen Cabinet Organization: Zones That Fit",
+ "seo_title": "Kitchen Cabinet Organization Zones",
+ "description": "Kitchen cabinet organization by zones and shelf measurements: risers, turntables and door racks sized to cabinet depth, height and hinge clearance.",
+ "summary": "Cabinets fail by depth and height, not by effort. Zone by task, measure shelf depth and clearance, then add risers or turntables that fit.",
+ "ask_question": "Help me organize my kitchen cabinets by zones",
+ "hero_image": "assets/images/arranging-kitchen-cabinet.jpg",
+ "card_image": "assets/images/arranging-kitchen-cabinet.jpg",
+ "hero_alt": "Hands arranging jars and containers inside a kitchen cabinet",
+ "card_alt": "Hands arranging jars and containers inside a kitchen cabinet",
+ "hero_caption": "Real photo from the FitFirst Home image library. Zones first, containers second.",
+ "lede": "Kitchen cabinets hide things in the back and stack things in the front, so cooking starts with digging. The fix is zones by task and storage sized to the cabinet, not to the photo. Measure shelf depth, height between shelves and hinge clearance once, and every riser, turntable and door rack either fits or gets skipped with confidence.",
+ "short_answer": "Zone cabinets by task: **daily dishes near the dishwasher**, **cooking tools near the stove**, **food in one pantry cabinet**. Then measure **shelf depth, usually 11 to 12 inches** in wall cabinets, **height between shelves**, and **hinge clearance** before buying risers or turntables. Nothing deeper than the shelf, nothing taller than the gap.",
+ "products_heading": "Cabinet pieces, sized to shelf depth and height",
+ "products": [
+  {
+   "name": "Shelf riser, expandable width",
+   "best_for": "Best for doubling a dish or mug shelf",
+   "description": "A riser creates a second level inside the height you already have, if the gap between shelves fits riser plus item with an inch to spare. Measure the gap, your tallest mug or stack, then choose riser height. Expandable width fills the shelf without dead corners.",
+   "pros": [
+    "Uses vertical gap already paid for",
+    "Back row becomes visible",
+    "No tools, renter safe"
+   ],
+   "cons": [
+    "Wrong height wastes the gap",
+    "Wire risers tip small jars",
+    "Stacks still need discipline"
+   ],
+   "skip_if": "your shelf gap is under 8 inches, a riser leaves no usable level.",
+   "first_check": "Shelf gap against riser height plus item height plus 1 inch",
+   "amazon_search": "expandable shelf riser kitchen cabinet organizer"
+  },
+  {
+   "name": "Turntable, 10 to 12 inch diameter",
+   "best_for": "Best corner and deep shelf rescue",
+   "description": "A turntable turns a deep corner into reachable storage for oils, sauces and spices, if its diameter clears the shelf depth and the door swing. Measure shelf depth first: a 12 inch turntable in an 11 inch cabinet blocks the door. Raised edge models keep bottles aboard while spinning.",
+   "pros": [
+    "Back items rotate to the front",
+    "Corner dead space starts working",
+    "One spin replaces digging"
+   ],
+   "cons": [
+    "Too wide blocks cabinet doors",
+    "Tall bottles topple without an edge",
+    "Wastes square corners a bin would fill"
+   ],
+   "skip_if": "your shelf is under 10 inches deep, a narrow bin fits where a turntable will not.",
+   "first_check": "Shelf depth and door clearance against turntable diameter",
+   "amazon_search": "lazy susan turntable kitchen cabinet 10 inch"
+  },
+  {
+   "name": "Under-shelf hanging basket",
+   "best_for": "Best free level under a fixed shelf",
+   "description": "A hanging basket slides onto a shelf edge and adds a level below for wraps, towels or packets, if the clearance under the shelf fits basket plus contents. Check door closing with the basket fitted, baskets proud of the shelf edge are the usual jam.",
+   "pros": [
+    "Adds a level with zero tools",
+    "Perfect for wraps and towels",
+    "Moves when you move"
+   ],
+   "cons": [
+    "Door jam if basket sits proud",
+    "Weight limit is modest",
+    "Looks untidy if overfilled"
+   ],
+   "skip_if": "the gap under your shelf is under 5 inches, the basket will hang into the items below.",
+   "first_check": "Under-shelf clearance and door closing with basket fitted",
+   "amazon_search": "under shelf hanging basket kitchen cabinet"
+  },
+  {
+   "name": "Cabinet door rack, over or adhesive",
+   "best_for": "Best for lids, wraps and cleaning bottles",
+   "description": "Door racks use the inside face everyone forgets, for pot lids, foil and spray bottles, if hinge clearance lets the door close with the rack loaded. Measure the gap between door and shelf edge, usually about an inch, and keep rack depth under it.",
+   "pros": [
+    "Dead door face starts working",
+    "Lids stop avalanching",
+    "Items visible at eye level"
+   ],
+   "cons": [
+    "Too deep and door will not close",
+    "Adhesive fails on textured doors",
+    "Heavy bottles stress hinges"
+   ],
+   "skip_if": "your door to shelf gap is under 1 inch, door storage will jam every close.",
+   "first_check": "Door to shelf gap against loaded rack depth",
+   "amazon_search": "cabinet door organizer rack lids kitchen"
+  },
+  {
+   "name": "Clear cabinet bins with handles",
+   "best_for": "Best deep shelf grouping by task",
+   "description": "Clear bins with a front handle turn a deep shelf into drawers you pull toward you, one bin per task: baking, breakfast, snacks. Bin depth must sit at least 1 inch shallower than the shelf so the door closes and labels read. Measure before choosing a set size.",
+   "pros": [
+    "Deep shelf pulls out like a drawer",
+    "Task groups stay together",
+    "Contents visible through walls"
+   ],
+   "cons": [
+    "Wrong depth blocks the door",
+    "Bins hide small items at the bottom",
+    "Sets include sizes you will not use"
+   ],
+   "skip_if": "your shelves are shallow wall cabinets, risers beat bins there.",
+   "first_check": "Shelf depth against bin depth plus 1 inch clearance",
+   "amazon_search": "clear storage bins handles kitchen cabinet organizer"
+  }
+ ],
+ "sections": [
+  {
+   "id": "zones",
+   "toc_label": "Task zones",
+   "heading": "Zone by task, not by item type",
+   "image": "assets/images/arranging-kitchen-cabinet.jpg",
+   "image_alt": "Arranging cabinet contents into task zones",
+   "image_caption": "Daily, cooking, food. Three zones, no digging.",
+   "checklist": [
+    "Daily dishes near dishwasher",
+    "Cooking tools near stove",
+    "Food in one cabinet only",
+    "Rare items highest shelf"
+   ],
+   "paragraphs": [
+    "Cabinets organized by item type still force a walk across the kitchen for every meal. Zone by task instead: daily dishes and glasses nearest the dishwasher or sink, cooking tools and oils beside the stove, all food in one pantry cabinet so duplicates show themselves. Rarely used pieces take the highest shelf, daily pieces sit between waist and eye level.",
+    "The [small kitchen countertop guide](../small-kitchen-countertop-organization/) applies the same zoning to the counter, so cabinet zones and counter zones agree instead of fighting."
+   ]
+  },
+  {
+   "id": "measure",
+   "toc_label": "Three measurements",
+   "heading": "Measure depth, gap and hinge clearance",
+   "image": "assets/images/diagram-measure-pantry-door.jpg",
+   "image_alt": "Diagram measuring cabinet shelf depth and door clearance",
+   "image_caption": "Three numbers decide every cabinet purchase.",
+   "paragraphs": [
+    "Wall cabinets are usually 11 to 12 inches deep, base cabinets about 23 inches, but your tape measure outranks usually. Record shelf depth, the height gap between shelves, and the door to shelf clearance for each cabinet. Those three numbers veto most returns before they happen.",
+    "Write them on a card inside the cabinet door. Every riser, turntable and bin checks against the card first, the same habit as the [pantry deep shelves guide](../pantry-organization-ideas-deep-shelves.html) uses for bins."
+   ]
+  },
+  {
+   "id": "levels",
+   "toc_label": "Add levels",
+   "heading": "Add levels only where the gap allows",
+   "image": "assets/images/arranging-kitchen-cabinet.jpg",
+   "image_alt": "Cabinet shelf with a riser creating two levels",
+   "image_caption": "A level is free only if the gap fits it.",
+   "bullets": [
+    "Riser where gap fits item plus 1 inch",
+    "Turntable where depth clears diameter",
+    "Door rack where hinge gap allows",
+    "Bin where shelf depth beats bin by 1 inch"
+   ],
+   "paragraphs": [
+    "Each helper solves one geometry problem. Risers spend vertical gap, turntables spend depth, door racks spend hinge clearance, bins spend shelf depth to buy pull-out access. Match the helper to the spare dimension you actually have, and skip the rest without guilt.",
+    "Revisit zones after a month of cooking. The item you keep reaching past is in the wrong zone, and moving it costs nothing. That monthly shuffle is the system, the products are just furniture for it."
+   ]
+  }
+ ],
+ "setup_steps": [
+  "Empty one cabinet, sort by task zone",
+  "Measure depth, shelf gap, hinge clearance",
+  "Daily zone waist to eye level",
+  "Add one helper per spare dimension",
+  "Label bins, card measurements inside door"
+ ],
+ "mistakes": [
+  "Buying organizers before measuring cabinets",
+  "Food spread across three cabinets, duplicates hidden",
+  "Turntable wider than shelf depth, door blocked",
+  "Riser taller than the gap allows",
+  "Daily items on the highest shelf"
+ ],
+ "faqs": [
+  {
+   "q": "How do I organize kitchen cabinets by zones?",
+   "a": "Group by task: daily dishes near the dishwasher, cooking tools and oils near the stove, all food in one pantry cabinet, rare items on the highest shelf. Keep daily pieces between waist and eye level. Zones by task beat zones by item type because cooking follows tasks, not categories."
+  },
+  {
+   "q": "What should I measure before buying cabinet organizers?",
+   "a": "Shelf depth, height gap between shelves, and door to shelf hinge clearance for each cabinet. Wall cabinets are usually 11 to 12 inches deep. A riser needs gap for riser plus item plus an inch, a turntable needs depth beyond its diameter, a door rack needs hinge clearance beyond its loaded depth."
+  },
+  {
+   "q": "Are turntables good for kitchen cabinets?",
+   "a": "Yes for deep corners and oil or spice shelves, if the diameter clears shelf depth and door swing. A 12 inch turntable in an 11 inch deep wall cabinet blocks the door. Choose a raised edge so bottles stay aboard while spinning, and skip turntables on shallow shelves."
+  },
+  {
+   "q": "How do I stop losing things at the back of deep cabinets?",
+   "a": "Use clear bins with handles, one per task, sized at least 1 inch shallower than the shelf so the door closes. The bin pulls toward you like a drawer, so the back comes to the front. Label the front with the task, not a list of contents."
+  }
+ ],
+ "related": [
+  "small-kitchen-countertop-organization",
+  "pantry-organization-ideas-deep-shelves",
+  "small-pantry-organization-no-shelves",
+  "deep-kitchen-drawer-dividers-that-fit",
+  "utensil-drawer-dividers-that-fit"
+ ]
+}
