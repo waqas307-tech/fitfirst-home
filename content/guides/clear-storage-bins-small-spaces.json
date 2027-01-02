@@ -22,22 +22,41 @@
  "products_heading": "Clear bin basket, sized to your shelf",
  "products": [
   {
-   "name": "Clear lidded bins, stackable, medium",
+   "name": "Vtopmart Clear Stackable Storage Bins with Lids and Handles, 8 Pack, XLarge",
    "best_for": "Best all-round clear bin for shelves",
-   "description": "A medium clear bin around 16 by 12 by 10 inches fits most closet and pantry shelves with the 1 inch clearance rule, and matching lids stack cleanly two high. Buy one size per shelf so stacks stay stable and labels line up.",
+   "specs": "8 pack. Each bin 13 in L x 7.4 in W x 7 in H, with lift-off lid and built-in handles.",
+   "images": [
+    {
+     "src": "assets/images/products/vtopmart-clear-bins-8-pack/01-hero-8-pack.webp",
+     "alt": "Created visual of eight clear stackable storage bins with lids, stacked two high"
+    },
+    {
+     "src": "assets/images/products/vtopmart-clear-bins-8-pack/02-pantry-clear-view.webp",
+     "alt": "Created visual of clear lidded bins on pantry shelves, contents visible"
+    },
+    {
+     "src": "assets/images/products/vtopmart-clear-bins-8-pack/03-xl-dimensions.webp",
+     "alt": "Created visual showing one clear bin sized 13 by 7.4 by 7 inches"
+    },
+    {
+     "src": "assets/images/products/vtopmart-clear-bins-8-pack/04-bathroom-features.webp",
+     "alt": "Created visual of clear lidded bins with handles in a bathroom"
+    }
+   ],
+   "description": "Eight matching clear bins, each 13 inches long, 7.4 inches wide and 7 inches tall, so one shelf can hold a full matching set instead of mixed sizes. The lift-off lids stack two high for seasonal items, and the built-in handles make a bin pull out like a drawer. Run the 1 inch rule first: the shelf needs about 14 inches of depth for the long side facing in, or turn the bin sideways on a shallower shelf and check the 7.4 inch width plus finger room.",
    "pros": [
     "Contents visible without opening",
-    "Matching lids stack two high",
-    "One size per shelf looks calm"
+    "8 matching bins, lids stack two high",
+    "Built-in handles pull like a drawer"
    ],
    "cons": [
     "Clear walls show visual clutter",
-    "Cheap lids crack under stacking",
-    "Wrong depth wastes the shelf"
+    "13 inch length needs a deep enough shelf",
+    "Stacked lids mean lifting for the bottom bin"
    ],
-   "skip_if": "your shelf is under 12 inches deep, a shallow open bin fits where this will not.",
-   "first_check": "Shelf depth minus 1 inch against bin depth",
-   "amazon_search": "clear storage bins with lids stackable"
+   "skip_if": "your shelf is under 8.5 inches deep even sideways, a shallow open bin fits where this will not.",
+   "first_check": "Shelf depth against 13 in length, or 7.4 in turned sideways",
+   "amazon_url": "https://www.amazon.com/dp/B0BYCCPN9Y?tag=waqasali087c-20"
   },
   {
    "name": "Clear open-front bins",
@@ -58,40 +77,78 @@
    "amazon_search": "clear open front storage bins shelf"
   },
   {
-   "name": "Slim clear bins for narrow gaps",
-   "best_for": "Best wasted inches beside appliances",
-   "description": "Slim bins about 6 inches wide turn the gap beside a washer, fridge or cabinet into one category of storage: cleaning bottles, spare bags, or baking trays standing upright. Measure the gap at its narrowest point, skirting boards included.",
+   "name": "iDesign Plastic Stackable Pantry Bin, Set of 4, Clear",
+   "best_for": "Best low-profile reach-in bin for shallow shelves",
+   "specs": "Set of 4, open-top with no lid. Each bin 10 in L x 8 in W x 3 in H, integrated handles, raised feet.",
+   "images": [
+    {
+     "src": "assets/images/products/idesign-pantry-bins-set-of-4/01-hero-set-of-4.webp",
+     "alt": "Created visual of four clear open-top pantry bins, stacked two high"
+    },
+    {
+     "src": "assets/images/products/idesign-pantry-bins-set-of-4/02-pantry-grab-and-go.webp",
+     "alt": "Created visual of shallow clear open-top bins on a pantry shelf"
+    },
+    {
+     "src": "assets/images/products/idesign-pantry-bins-set-of-4/03-low-profile-dimensions.webp",
+     "alt": "Created visual showing one low-profile bin sized 10 by 8 by 3 inches"
+    },
+    {
+     "src": "assets/images/products/idesign-pantry-bins-set-of-4/04-stackable-features.webp",
+     "alt": "Created visual of clear open-top bins with handles in a cabinet"
+    }
+   ],
+   "description": "These are shallow open-top bins, only 3 inches tall, made for reach-in storage rather than narrow gaps: each bin is 8 inches wide, so it will not fit a 5 or 6 inch slot beside an appliance. Where it earns its place is a shallow pantry shelf, cabinet or fridge shelf, holding packets, jars or produce in one layer you can see and grab without unstacking. The raised feet and integrated handles help it slide and lift, and empty bins stack when not in use.",
    "pros": [
-    "Uses dead narrow gaps",
-    "One category stays together",
-    "Pulls out like a drawer"
+    "3 inch height fits shallow shelves",
+    "Open top, grab without unstacking",
+    "Handles and raised feet slide easily"
    ],
    "cons": [
-    "Tips over when half empty",
-    "Tall items need a handle cutout",
-    "Gap measurements vary by height"
+    "No lid, so dust settles on contents",
+    "8 inches wide, not a narrow-gap bin",
+    "Shallow walls hold one layer only"
    ],
-   "skip_if": "the gap is under 5 inches wide, hooks or a rail use it better than a bin.",
-   "first_check": "Gap width at skirting and at bin height",
-   "amazon_search": "slim clear storage bin narrow space"
+   "skip_if": "you need a lid for dust or a bin under 8 inches wide for a narrow gap.",
+   "first_check": "Shelf height above 3 in, width for the 8 in side",
+   "amazon_url": "https://www.amazon.com/dp/B0DPJB6KKS?tag=waqasali087c-20"
   },
   {
-   "name": "Flat under-bed clear bins with wheels",
+   "name": "Tsinglax 66L Under Bed Storage with Wheels, 2-Pack",
    "best_for": "Best off-season clothes in small bedrooms",
-   "description": "Flat bins about 6 inches tall slide under most bed frames and keep off-season clothes visible through the lid. Measure floor to bed rail and subtract 1 inch, because wheels and lid lips add height the listing photo hides.",
+   "specs": "2-pack, 66L each. Each bin 30 in L x 16.2 in W x 7.5 in H, black fabric, clear zip lid, 4 swivel wheels.",
+   "images": [
+    {
+     "src": "assets/images/products/tsinglax-under-bed-storage-2-pack/01-hero-2-pack.webp",
+     "alt": "Created visual of two black under-bed storage bins on wheels with clear zip lids"
+    },
+    {
+     "src": "assets/images/products/tsinglax-under-bed-storage-2-pack/02-under-bed-roll-out.webp",
+     "alt": "Created visual of a wheeled under-bed bin rolled out from under a bed"
+    },
+    {
+     "src": "assets/images/products/tsinglax-under-bed-storage-2-pack/03-66l-dimensions.webp",
+     "alt": "Created visual showing one 66L under-bed bin sized 30 by 16.2 by 7.5 inches"
+    },
+    {
+     "src": "assets/images/products/tsinglax-under-bed-storage-2-pack/04-wheels-clear-lid-features.webp",
+     "alt": "Created visual of under-bed bins showing wheels, clear zip lid and side handles"
+    }
+   ],
+   "description": "Two long fabric bins on swivel wheels turn the space under the bed into rolling drawers for off-season clothes, bedding and shoes. Each holds 66L and the clear zip lid shows what is inside while keeping dust off. The number that decides it is height: at 7.5 inches tall, the bin needs about 7.8 inches of clear space under the bed frame to roll in and out without scraping, so measure floor to rail before anything else.",
    "pros": [
-    "Seasonal clothes visible and flat",
-    "Wheels make pulling easy",
-    "Frees closet shelf space"
+    "66L each, two bins in the pack",
+    "Wheels roll out like a drawer",
+    "Clear zip lid keeps dust off"
    ],
    "cons": [
-    "Lids flex under heavy loads",
-    "Dust gathers on the lid",
-    "Wrong height jams under the rail"
+    "Needs about 7.8 in of under-bed clearance",
+    "Fabric walls need the frame assembled square",
+    "30 inch length will not fit every bed base"
    ],
-   "skip_if": "your bed clearance is under 6 inches, vacuum bags fit where rigid bins will not.",
-   "first_check": "Floor to bed rail height minus 1 inch",
-   "amazon_search": "under bed clear storage bins wheels"
+   "skip_if": "your under-bed clearance is under about 7.8 inches, vacuum bags fit where this will not.",
+   "first_check": "Floor to bed rail clearance, needs about 7.8 in",
+   "amazon_url": "https://www.amazon.com/dp/B0F9XTJCRF?tag=waqasali087c-20"
   },
   {
    "name": "Label holders and labels, clip-on",

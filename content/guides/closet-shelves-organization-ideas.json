@@ -22,94 +22,189 @@
  "products_heading": "Closet shelf basket, sized by depth and height",
  "products": [
   {
-   "name": "Acrylic shelf dividers, clip-on",
-   "best_for": "Best stopper for leaning stacks",
-   "description": "Clip-on dividers slide onto shelves up to about 1 inch thick and give each category a wall, so sweaters stop leaning into jeans. Space them by stack width, usually 10 to 12 inches apart, and keep stacks under 10 inches tall between them.",
+   "name": "SortNStore Shelf Dividers Purse Organizer for Closet, Acrylic Clear, 8 Pack",
+   "best_for": "Best stopper for leaning stacks and purses",
+   "specs": "8 pack, clear acrylic. Each divider 11.42 in L x 1.18 in W x 9.25 in H, slide-on, no tools, slip resistant.",
+   "images": [
+    {
+     "src": "assets/images/products/sortnstore-shelf-dividers-8-pack/01-hero-8-pack.webp",
+     "alt": "Created visual of eight clear acrylic shelf dividers standing in a row"
+    },
+    {
+     "src": "assets/images/products/sortnstore-shelf-dividers-8-pack/02-closet-purses.webp",
+     "alt": "Created visual of clear acrylic dividers separating purses and folded clothes on a closet shelf"
+    },
+    {
+     "src": "assets/images/products/sortnstore-shelf-dividers-8-pack/03-dimensions.webp",
+     "alt": "Created visual showing one acrylic shelf divider sized 11.42 by 1.18 by 9.25 inches"
+    },
+    {
+     "src": "assets/images/products/sortnstore-shelf-dividers-8-pack/04-features.webp",
+     "alt": "Created visual of a slide-on acrylic divider clipped over a wooden closet shelf"
+    }
+   ],
+   "description": "Eight clear acrylic dividers, each 11.42 inches long and 9.25 inches tall, that slide onto a wooden shelf with no tools and give every stack or purse its own wall. Space them by stack width, usually 10 to 12 inches apart, and keep folded stacks under the 9.25 inch divider height so the top layer still has a stopper. The slip-resistant base helps them stay where you put them, and clear walls keep categories visible from the door.",
    "pros": [
-    "Stacks stop leaning and mixing",
-    "No tools, clips on and off",
-    "Categories stay visible"
+    "Stacks and purses stop leaning and mixing",
+    "Slide-on, no tools, moves in seconds",
+    "8 dividers cover a full shelf run"
    ],
    "cons": [
-    "Only fits shelves under 1 inch thick",
-    "Acrylic can crack if forced",
-    "Dividers waste an inch each"
+    "Acrylic can crack if forced onto a thick shelf",
+    "Each divider takes about an inch of shelf width",
+    "9.25 inch height will not contain taller stacks"
    ],
-   "skip_if": "your shelves are wire or over 1 inch thick, bins or baskets divide better there.",
-   "first_check": "Shelf thickness and depth before divider count",
-   "amazon_search": "acrylic closet shelf dividers clip on"
+   "skip_if": "your shelves are wire or too thick for a slide-on clip, bins or baskets divide better there.",
+   "first_check": "Shelf thickness and depth against the 11.42 in divider length",
+   "amazon_url": "https://www.amazon.com/dp/B0DNG3T58H?tag=waqasali087c-20"
   },
   {
-   "name": "Clear lidded bins for top shelf",
+   "name": "Vtopmart Clear Stackable Storage Bins with Lids and Handles, 8 Pack, XLarge",
    "best_for": "Best seasonal storage above the rail",
-   "description": "The top shelf is opened a few times a year, so lidded clear bins sized 1 inch shallower than shelf depth are right for off-season clothes and spare bedding. Label the short end with contents and season so the step stool trip happens once.",
+   "specs": "8 pack. Each bin 13 in L x 7.4 in W x 7 in H, with lift-off lid and built-in handles.",
+   "images": [
+    {
+     "src": "assets/images/products/vtopmart-clear-bins-8-pack/01-hero-8-pack.webp",
+     "alt": "Created visual of eight clear stackable storage bins with lids, stacked two high"
+    },
+    {
+     "src": "assets/images/products/vtopmart-clear-bins-8-pack/02-pantry-clear-view.webp",
+     "alt": "Created visual of clear lidded bins on pantry shelves, contents visible"
+    },
+    {
+     "src": "assets/images/products/vtopmart-clear-bins-8-pack/03-xl-dimensions.webp",
+     "alt": "Created visual showing one clear bin sized 13 by 7.4 by 7 inches"
+    },
+    {
+     "src": "assets/images/products/vtopmart-clear-bins-8-pack/04-bathroom-features.webp",
+     "alt": "Created visual of clear lidded bins with handles in a bathroom"
+    }
+   ],
+   "description": "The top shelf is opened a few times a year, so lidded clear bins are right for off-season clothes and spare bedding. This 8 pack gives matching bins, each 13 inches long, 7.4 inches wide and 7 inches tall: face the long side in on a deep shelf, or turn bins sideways so the 7.4 inch width faces out and the label reads from the floor. Keep top-shelf bins light, because you lift them overhead with both hands, and put heavy items on lower shelves.",
    "pros": [
     "Seasonal items visible and dust-free",
-    "Labels read from the floor",
-    "Stacks use full shelf height"
+    "8 matching bins line up on one shelf",
+    "Handles help lift bins down"
    ],
    "cons": [
     "Heavy bins are risky overhead",
-    "Clear walls look busy",
-    "Wrong depth sticks out"
+    "13 inch length needs shelf depth or a sideways turn",
+    "Clear walls look busy"
    ],
    "skip_if": "you reach the top shelf weekly, open baskets at eye level serve daily items better.",
-   "first_check": "Shelf depth minus 1 inch, bin weight kept light",
-   "amazon_search": "clear storage bins lids closet shelf"
+   "first_check": "Shelf depth against 13 in, bin weight kept light",
+   "amazon_url": "https://www.amazon.com/dp/B0BYCCPN9Y?tag=waqasali087c-20"
   },
   {
-   "name": "Fabric storage cubes, 11 or 13 inch",
+   "name": "MidmmVick 11 x 11 Inch Cube Storage Bins, 6 Pack, White and Beige",
    "best_for": "Best cube shelves and open units",
-   "description": "Fabric cubes sized to the cubby, usually 11 or 13 inches, turn open cube shelves into drawers for folded clothes and accessories. Measure the cubby inside, because a 13 inch cube in a 12.5 inch cubby bulges and sticks.",
+   "specs": "6 pack, linen-look fabric with rope handles, collapsible. Each cube 11 x 11 x 11 in, about 20L.",
+   "images": [
+    {
+     "src": "assets/images/products/midmmvick-storage-cubes-6-pack/01-hero-6-pack.webp",
+     "alt": "Created visual of six white and beige fabric storage cubes with rope handles"
+    },
+    {
+     "src": "assets/images/products/midmmvick-storage-cubes-6-pack/02-closet-cubes.webp",
+     "alt": "Created visual of fabric storage cubes filling closet cubbies with folded clothes"
+    },
+    {
+     "src": "assets/images/products/midmmvick-storage-cubes-6-pack/03-dimensions.webp",
+     "alt": "Created visual showing one fabric cube sized 11 by 11 by 11 inches"
+    },
+    {
+     "src": "assets/images/products/midmmvick-storage-cubes-6-pack/04-features.webp",
+     "alt": "Created visual of a collapsible fabric cube with rope handles being pulled from a shelf"
+    }
+   ],
+   "description": "Six linen-look cubes in white and beige, each a true 11 x 11 x 11 inches with rope handles, that turn open cubbies into calm drawers for folded clothes and accessories. The warning that matters: an exact 11 inch cube needs a cubby opening over 11 inches in width, height and depth, so measure the inside of your cubby first and leave a little finger room, or the cube will bulge and stick. They collapse flat when a category moves out.",
    "pros": [
-    "Cubbies become calm drawers",
-    "Light and renter friendly",
-    "One category per cube"
+    "Cubbies become calm, matching drawers",
+    "Rope handles pull cubes out like drawers",
+    "Collapse flat when not in use"
    ],
    "cons": [
-    "Fabric sags when overloaded",
-    "Contents hidden without labels",
-    "Wrong size bulges and sticks"
+    "Exact 11 inch size needs an opening over 11 inches",
+    "Fabric sags if overloaded with heavy items",
+    "Contents hidden, labels help"
    ],
-   "skip_if": "your shelves are long and open with no cubbies, dividers use the run better than cubes.",
-   "first_check": "Cubby inside width, depth and height",
-   "amazon_search": "fabric storage cubes 11 inch closet"
+   "skip_if": "your cubby opening is 11 inches or under in any direction, or your shelves are long and open with no cubbies.",
+   "first_check": "Cubby inside width, height and depth, all over 11 in",
+   "amazon_url": "https://www.amazon.com/dp/B0BVG5LBNT?tag=waqasali087c-20"
   },
   {
-   "name": "Hanging shelf organizer, 6 shelves",
+   "name": "MAX Houser 6 Tier Hanging Closet Organizer, Grey",
    "best_for": "Best folded storage from rail width",
-   "description": "A hanging organizer about 12 inches wide and 48 inches tall converts rail width into folded shelves where built-in shelves are missing. Check rod height so the bottom shelf clears shoes below, and keep heavy knits on the lowest shelves.",
+   "specs": "6 tiers, grey fabric, 2 metal hooks, foldable. 12 in W x 11.5 in D x 42 in H, listed capacity about 4.5 lb, light items only.",
+   "images": [
+    {
+     "src": "assets/images/products/max-houser-hanging-organizer-6-tier/01-hero-6-tier.webp",
+     "alt": "Created visual of a grey six-tier hanging closet organizer with metal hooks"
+    },
+    {
+     "src": "assets/images/products/max-houser-hanging-organizer-6-tier/02-closet-hanging.webp",
+     "alt": "Created visual of a hanging organizer with folded clothes beside hanging shirts in a closet"
+    },
+    {
+     "src": "assets/images/products/max-houser-hanging-organizer-6-tier/03-dimensions.webp",
+     "alt": "Created visual showing a hanging organizer sized 12 by 11.5 by 42 inches"
+    },
+    {
+     "src": "assets/images/products/max-houser-hanging-organizer-6-tier/04-features.webp",
+     "alt": "Created visual of metal hooks and foldable fabric shelves on a hanging organizer"
+    }
+   ],
+   "description": "A grey 6-tier hanging organizer, 12 inches wide and 42 inches tall, that converts rail width into folded shelves where built-in shelves are missing. Two metal hooks hang it from the rod and it folds away when the season changes. Be honest about weight: the listed capacity is only about 4.5 lb, so this is for light items only, tees, underwear, scarves and soft accessories, not heavy knit stacks. Check rod height so the bottom tier clears shoes below.",
    "pros": [
-    "Folded shelves without building",
-    "No tools for renters",
-    "Each shelf one category"
+    "Folded shelves without building anything",
+    "No tools, hangs from the rod in minutes",
+    "Folds flat when not needed"
    ],
    "cons": [
-    "Fabric shelves sag under weight",
-    "Uses 12 inches of rail",
+    "Listed capacity only about 4.5 lb, light items only",
+    "Uses 12 inches of hanging rail",
     "Open fronts collect dust"
    ],
-   "skip_if": "your rail is full of hanging keepers, shelf bins use vertical space instead.",
-   "first_check": "Rod height and 12 inches of spare rail",
-   "amazon_search": "hanging closet organizer shelves"
+   "skip_if": "you want to store heavy sweaters or jeans, or your rail is full of hanging keepers.",
+   "first_check": "Rod height for the 42 in drop, and 12 in of spare rail",
+   "amazon_url": "https://www.amazon.com/dp/B07FX8RZJZ?tag=waqasali087c-20"
   },
   {
-   "name": "Slim step stool, folding",
+   "name": "GameGem 2 Step Ladder Folding Step Stool, Cream Chocolate Aluminum",
    "best_for": "Best reach tool for the top shelf",
-   "description": "A folding step stool that stores flat against the closet wall makes the top shelf usable instead of decorative. Check it opens fully in the closet doorway and that you can stand on it holding a bin with both hands.",
+   "specs": "2 steps, aluminum, cream chocolate finish. 18.1 in W x 24 in H, folds to about 2.1 in thick, wide anti-slip treads, 300 lb listed capacity.",
+   "images": [
+    {
+     "src": "assets/images/products/gamegem-step-ladder-2-step/01-hero-2-step.webp",
+     "alt": "Created visual of a cream and chocolate aluminum two-step folding ladder"
+    },
+    {
+     "src": "assets/images/products/gamegem-step-ladder-2-step/02-closet-reach.webp",
+     "alt": "Created visual of a two-step ladder beside closet shelves reaching the top shelf"
+    },
+    {
+     "src": "assets/images/products/gamegem-step-ladder-2-step/03-dimensions.webp",
+     "alt": "Created visual showing a step ladder 18.1 inches wide and 24 inches tall, folding to about 2.1 inches"
+    },
+    {
+     "src": "assets/images/products/gamegem-step-ladder-2-step/04-features.webp",
+     "alt": "Created visual of wide anti-slip treads and a slim folded step ladder"
+    }
+   ],
+   "description": "A 2-step aluminum ladder, 18.1 inches wide and 24 inches tall, that makes the top shelf usable instead of decorative and folds to about 2.1 inches thick to store flat against the closet wall. The wide anti-slip treads give both feet a real platform while you lift a bin down with two hands, and the listed capacity is 300 lb. Check it opens fully in your closet doorway and that the folded ladder has a flat wall slot to live in.",
    "pros": [
-    "Top shelf becomes real storage",
-    "Folds flat against the wall",
-    "Safer than standing on boxes"
+    "Top shelf becomes real, reachable storage",
+    "Folds to about 2.1 in, stores flat",
+    "Wide anti-slip treads, 300 lb listed capacity"
    ],
    "cons": [
-    "Needs floor space to open",
-    "Cheap hinges wobble",
-    "Still a trip for daily items"
+    "Needs floor space to open fully",
+    "Taller than a one-step stool for small closets",
+    "Still a climb for daily items"
    ],
-   "skip_if": "your top shelf holds only seasonal bins twice a year, a household stool may be enough.",
-   "first_check": "Doorway width and stool footprint open",
-   "amazon_search": "folding step stool slim closet"
+   "skip_if": "your top shelf holds only seasonal bins twice a year and a household stool already reaches it.",
+   "first_check": "Doorway width for the 18.1 in ladder, and a flat storage slot",
+   "amazon_url": "https://www.amazon.com/dp/B0DF7C4TYM?tag=waqasali087c-20"
   }
  ],
  "sections": [
