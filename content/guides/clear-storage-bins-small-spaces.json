@@ -1,0 +1,218 @@
+{
+ "slug": "clear-storage-bins-small-spaces",
+ "clean_url": true,
+ "generate": true,
+ "order": -15,
+ "category": "Whole Home",
+ "published": "2027-01-02",
+ "updated": "2027-01-02",
+ "read_minutes": 8,
+ "title": "Clear Storage Bins for Small Spaces: Measure First",
+ "seo_title": "Clear Storage Bins for Small Spaces",
+ "description": "Clear storage bins for small spaces, sized by shelf depth: the 1 inch clearance rule, stack height limits, label placement and which bin type fits which room.",
+ "summary": "Clear bins only help when they fit the shelf. Measure depth, leave 1 inch, stack two high, label the short end.",
+ "ask_question": "Help me choose clear storage bins that fit my shelves",
+ "hero_image": "assets/images/clear-storage-bins-small-spaces.jpg",
+ "card_image": "assets/images/clear-storage-bins-small-spaces.jpg",
+ "hero_alt": "Clear storage containers with white lids in a row on a white shelf, contents visible",
+ "card_alt": "Clear storage containers with white lids in a row on a white shelf, contents visible",
+ "hero_caption": "Real photo on Pexels, photo 8580718 by RDNE Stock project. Clear walls show contents at a glance, which is the whole point of a clear bin.",
+ "lede": "Clear storage bins are the January purchase that most often comes back to the store, and the reason is almost never quality. It is size. A bin half an inch too deep sticks out of the shelf, a bin two inches too tall wastes the gap above it, and a stack three high turns the bottom bin into storage you never open. In a small space the shelf decides the bin, not the other way round.",
+ "short_answer": "Measure **shelf depth, width and height** first, then buy bins **1 inch shallower than the shelf** so the label reads and fingers can pull. Keep **one bin size per shelf**, stack **two high at most** for weekly items, and label the **short end** facing out. Clear bins suit closed storage and seasonal items; daily items do better in open bins you can reach into.",
+ "products_heading": "Clear bin basket, sized to your shelf",
+ "products": [
+  {
+   "name": "Clear lidded bins, stackable, medium",
+   "best_for": "Best all-round clear bin for shelves",
+   "description": "A medium clear bin around 16 by 12 by 10 inches fits most closet and pantry shelves with the 1 inch clearance rule, and matching lids stack cleanly two high. Buy one size per shelf so stacks stay stable and labels line up.",
+   "pros": [
+    "Contents visible without opening",
+    "Matching lids stack two high",
+    "One size per shelf looks calm"
+   ],
+   "cons": [
+    "Clear walls show visual clutter",
+    "Cheap lids crack under stacking",
+    "Wrong depth wastes the shelf"
+   ],
+   "skip_if": "your shelf is under 12 inches deep, a shallow open bin fits where this will not.",
+   "first_check": "Shelf depth minus 1 inch against bin depth",
+   "amazon_search": "clear storage bins with lids stackable"
+  },
+  {
+   "name": "Clear open-front bins",
+   "best_for": "Best daily items on deep shelves",
+   "description": "An open front lets you pull items out without unstacking, which suits snacks, towels and cleaning supplies on deep shelves. The bin still needs the 1 inch clearance, and the opening should face the room, not the wall.",
+   "pros": [
+    "Grab daily items without unstacking",
+    "Works on deep shelves",
+    "Contents stay contained"
+   ],
+   "cons": [
+    "Dust settles on open fronts",
+    "Small items can spill forward",
+    "Not stackable when full"
+   ],
+   "skip_if": "the items sit for months, a lidded bin keeps dust off seasonal storage better.",
+   "first_check": "Shelf depth and how often you reach in",
+   "amazon_search": "clear open front storage bins shelf"
+  },
+  {
+   "name": "Slim clear bins for narrow gaps",
+   "best_for": "Best wasted inches beside appliances",
+   "description": "Slim bins about 6 inches wide turn the gap beside a washer, fridge or cabinet into one category of storage: cleaning bottles, spare bags, or baking trays standing upright. Measure the gap at its narrowest point, skirting boards included.",
+   "pros": [
+    "Uses dead narrow gaps",
+    "One category stays together",
+    "Pulls out like a drawer"
+   ],
+   "cons": [
+    "Tips over when half empty",
+    "Tall items need a handle cutout",
+    "Gap measurements vary by height"
+   ],
+   "skip_if": "the gap is under 5 inches wide, hooks or a rail use it better than a bin.",
+   "first_check": "Gap width at skirting and at bin height",
+   "amazon_search": "slim clear storage bin narrow space"
+  },
+  {
+   "name": "Flat under-bed clear bins with wheels",
+   "best_for": "Best off-season clothes in small bedrooms",
+   "description": "Flat bins about 6 inches tall slide under most bed frames and keep off-season clothes visible through the lid. Measure floor to bed rail and subtract 1 inch, because wheels and lid lips add height the listing photo hides.",
+   "pros": [
+    "Seasonal clothes visible and flat",
+    "Wheels make pulling easy",
+    "Frees closet shelf space"
+   ],
+   "cons": [
+    "Lids flex under heavy loads",
+    "Dust gathers on the lid",
+    "Wrong height jams under the rail"
+   ],
+   "skip_if": "your bed clearance is under 6 inches, vacuum bags fit where rigid bins will not.",
+   "first_check": "Floor to bed rail height minus 1 inch",
+   "amazon_search": "under bed clear storage bins wheels"
+  },
+  {
+   "name": "Label holders and labels, clip-on",
+   "best_for": "Best finishing piece for any clear bin",
+   "description": "Clear walls show contents, but a label on the short end reads faster from standing height and survives bin shuffles. Clip-on holders move between bins when categories change, which they will by spring.",
+   "pros": [
+    "Labels read from standing height",
+    "Holders move when categories change",
+    "Ends mystery bin guessing"
+   ],
+   "cons": [
+    "Clip holders can pop off thin walls",
+    "Labelling takes ten minutes",
+    "Over-labelling looks busy"
+   ],
+   "skip_if": "every bin holds one obvious category you never move, the clear wall alone may be enough.",
+   "first_check": "Bin wall thickness against holder clip",
+   "amazon_search": "clip on bin label holders clear"
+  }
+ ],
+ "sections": [
+  {
+   "id": "measure",
+   "toc_label": "Measure first",
+   "heading": "The 1 inch rule: shelf depth decides bin depth",
+   "image": "assets/images/diagram-clear-bins-measure.jpg",
+   "image_alt": "Diagram of clear storage bins sized 1 inch shallower than shelf depth, stacked two high with labels on the short end",
+   "image_caption": "Shelf first, bin second. FitFirst Home diagram.",
+   "checklist": [
+    "Shelf depth, width and height measured",
+    "Bin 1 inch shallower than shelf",
+    "One bin size per shelf",
+    "Stack two high for weekly items"
+   ],
+   "paragraphs": [
+    "Write down three numbers per shelf: depth front to back, width side to side, and height to the shelf above. The bin you buy is 1 inch shallower than the depth, so the front face sits inside the shelf edge, the label reads, and your fingers get purchase to pull it out. Width divides cleanly: a 36 inch shelf takes three 11 inch bins or two 17 inch bins, not a mix that leaves a 4 inch orphan gap.",
+    "Height is where stacks fail. Two bins high is the working limit for anything you open weekly, because the bottom bin of three rarely gets opened and quietly becomes long-term storage. Seasonal bins can stack three high on the top shelf where nobody reaches often. The [storage bins measure-first guide](../storage-bins-measure-first-organized-aesthetic.html) walks the same numbers for opaque bins."
+   ]
+  },
+  {
+   "id": "rooms",
+   "toc_label": "Room by room",
+   "heading": "Which clear bin goes in which room",
+   "image": "assets/images/storage-bin-white-shelf.jpg",
+   "image_alt": "White storage bin and clear boxes on white shelves with books and brushes",
+   "image_caption": "Real photo on Pexels, photo 7256933. Open bins for daily reach, clear boxes above for slower items.",
+   "bullets": [
+    "Pantry: open-front bins, daily items at eye level",
+    "Closet top shelf: lidded bins, seasonal only",
+    "Bathroom: slim bins, cleaning kept separate",
+    "Under bed: flat bins, one season per bin",
+    "Entry: one exit bin for donations"
+   ],
+   "paragraphs": [
+    "Pantry shelves want open fronts at eye level and lidded bins up high, because daily food should never need unstacking. Closet top shelves want lidded clear bins with the season written on the label, since that shelf is opened four times a year. Bathrooms want slim bins that keep cleaning chemicals away from towels, sized to the vanity depth, not the shelf above it.",
+    "Under the bed, one flat bin per season beats one giant bin of everything, because you pull one bin and swap. At the entry, keep one clear exit bin for donations where you can see it fill. The [January reset checklist](../january-reset-checklist-small-apartment/) puts that bin to work room by room."
+   ]
+  },
+  {
+   "id": "stack",
+   "toc_label": "Stacking rules",
+   "heading": "Stack two high, label the short end",
+   "image": "assets/images/clear-bins-stacked-hands.jpg",
+   "image_alt": "Hands holding a stack of three clear containers with food visible inside",
+   "image_caption": "Real photo on Pexels, photo 8580745. Matching footprints stack; mixed sizes wobble and waste height.",
+   "paragraphs": [
+    "Stacks stay stable when every bin in the stack shares one footprint and lids are flat, not domed. Put the heaviest bin at the bottom, the most opened bin on top, and never stack a bin you open daily under a bin you open monthly. If a stack needs a third level, the shelf above is probably too high for daily use anyway.",
+    "Labels go on the short end facing the room, at the same height on every bin, with contents and season or date. A label you can read from standing height saves the pull, open, guess routine that makes clear bins pointless. The [measurement checklist](../../checklist.html) has the shelf numbers on one printable card."
+   ]
+  },
+  {
+   "id": "keep",
+   "toc_label": "Keep it working",
+   "heading": "The monthly two-minute bin audit",
+   "image": "assets/images/clear-storage-bins-small-spaces.jpg",
+   "image_alt": "Clear storage containers with white lids in a row on a white shelf, contents visible",
+   "image_caption": "Real photo on Pexels, photo 8580718 by RDNE Stock project. Clear walls show contents at a glance, which is the whole point of a clear bin.",
+   "paragraphs": [
+    "Once a month, walk the shelves with one question per bin: did anything leave this bin since last month. Bins that never open are either seasonal, which is fine, or hiding a decision, which is not. Move the decision bins to the donation exit bin or date them like a maybe box.",
+    "Judge clear bins by retrieval time, not by how tidy the shelf photographs. If you can find and return any item in under a minute without unstacking more than one bin, the system works. If not, the sizes are wrong, and re-measuring one shelf fixes more than buying another set."
+   ]
+  }
+ ],
+ "setup_steps": [
+  "Measure shelf depth, width, height",
+  "Bin 1 inch shallower than shelf",
+  "One size per shelf, stack two high",
+  "Label short end, contents plus date",
+  "Daily items open-front, seasonal lidded",
+  "Monthly audit: bins that never open"
+ ],
+ "mistakes": [
+  "Buying bins before measuring shelves",
+  "Mixed bin sizes on one shelf",
+  "Stacking three high for daily items",
+  "Labels on the long side, unreadable",
+  "Clear bins for visual clutter zones"
+ ],
+ "faqs": [
+  {
+   "q": "What size clear storage bins fit most shelves?",
+   "a": "Measure your shelf first, then buy bins 1 inch shallower than the shelf depth. A medium bin around 16 by 12 by 10 inches fits many closet and pantry shelves, but the shelf numbers decide. One bin size per shelf keeps stacks stable and labels aligned."
+  },
+  {
+   "q": "How high can clear storage bins stack?",
+   "a": "Two high for anything opened weekly, three high only for seasonal bins on a top shelf. The bottom bin of a three-high stack rarely gets opened, so it quietly becomes long-term storage. Matching footprints and flat lids keep stacks stable."
+  },
+  {
+   "q": "Are clear bins better than opaque bins for small spaces?",
+   "a": "Clear bins win where you need to see contents: seasonal clothes, pantry back stock, under-bed storage. Opaque bins win on open shelves where clear walls show visual clutter. Many small spaces use both, clear inside cabinets and opaque on display shelves."
+  },
+  {
+   "q": "Where should labels go on clear bins?",
+   "a": "On the short end facing the room, at the same height on every bin, with contents and a season or date. A label readable from standing height saves pulling bins out to guess, which is the whole point of clear walls."
+  }
+ ],
+ "related": [
+  "storage-bins-measure-first-organized-aesthetic",
+  "january-reset-checklist-small-apartment",
+  "closet-shelves-organization-ideas",
+  "small-pantry-organization-no-shelves",
+  "declutter-checklist-by-room-small-spaces"
+ ]
+}
