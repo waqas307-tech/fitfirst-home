@@ -58,3 +58,25 @@ figure figcaption{font-size:.85rem;color:var(--muted)}
 .infographic-save{text-align:center;margin:10px auto 0}
 .infographic-save img{width:min(420px,100%);height:auto;border-radius:16px;box-shadow:0 12px 32px rgba(19,25,33,.18)}
 @media(max-width:560px){.save-checklist{align-items:flex-start}.save-checklist img{width:64px}}
+
+/* Product image carousel (2027-01-02) */
+.product-specs{color:var(--muted);font-size:.95rem;margin:.2em 0 14px}
+.product-carousel{margin:0 0 18px;max-width:560px}
+.carousel-stage{position:relative}
+.carousel-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+.carousel-viewport::-webkit-scrollbar{display:none}
+.carousel-viewport:focus-visible{outline:3px solid var(--orange,#e77600);outline-offset:2px}
+.carousel-track{display:flex}
+.carousel-slide{flex:0 0 100%;width:100%;max-width:100%;aspect-ratio:1/1;object-fit:cover;display:block;scroll-snap-align:start}
+.carousel-btn{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--navy,#131921);font-size:28px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(19,25,33,.18);z-index:2}
+.carousel-btn:hover{background:#fff}
+.carousel-btn:focus-visible,.carousel-dot:focus-visible{outline:3px solid var(--orange,#e77600);outline-offset:2px}
+.carousel-prev{left:10px}
+.carousel-next{right:10px}
+.carousel-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.carousel-counter{font-size:.85rem;font-weight:700;color:var(--muted)}
+.carousel-dots{display:flex;gap:8px}
+.carousel-dot{width:12px;height:12px;border-radius:50%;border:1px solid var(--muted);background:#fff;padding:0;cursor:pointer}
+.carousel-dot[aria-current="true"]{background:var(--navy,#131921);border-color:var(--navy,#131921)}
+.product-carousel figcaption{font-size:.82rem;color:var(--muted);margin-top:6px}
+@media(max-width:560px){.product-carousel{max-width:100%}.carousel-btn{width:40px;height:40px}}

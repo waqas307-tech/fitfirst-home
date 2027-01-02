@@ -92,3 +92,48 @@
     checks.forEach(function(c){c.addEventListener('change',update);});update();
   });
 })();
+
+/* Product image carousels: prev/next, dots, counter, arrow keys.
+   Native swipe/scroll works without this; JS only syncs the controls. */
+(function(){
+  document.querySelectorAll("[data-carousel]").forEach(function(box){
+    var view=box.querySelector("[data-carousel-viewport]");
+    if(!view)return;
+    var slides=view.querySelectorAll(".carousel-slide");
+    var dots=box.querySelectorAll("[data-carousel-dot]");
+    var counter=box.querySelector("[data-carousel-counter]");
+    var prev=box.querySelector("[data-carousel-prev]");
+    var next=box.querySelector("[data-carousel-next]");
+    if(slides.length<2)return;
+    var index=0,ticking=false;
+    function go(i){
+      index=(i+slides.length)%slides.length;
+      view.scrollTo({left:index*view.clientWidth,behavior:"smooth"});
+      sync();
+    }
+    function sync(){
+      if(counter)counter.textContent=(index+1)+" / "+slides.length;
+      dots.forEach(function(d,i){
+        if(i===index)d.setAttribute("aria-current","true");
+        else d.removeAttribute("aria-current");
+      });
+    }
+    if(prev)prev.addEventListener("click",function(){go(index-1);});
+    if(next)next.addEventListener("click",function(){go(index+1);});
+    dots.forEach(function(d,i){d.addEventListener("click",function(){go(i);});});
+    view.addEventListener("keydown",function(e){
+      if(e.key==="ArrowLeft"){e.preventDefault();go(index-1);}
+      else if(e.key==="ArrowRight"){e.preventDefault();go(index+1);}
+    });
+    view.addEventListener("scroll",function(){
+      if(ticking)return;ticking=true;
+      requestAnimationFrame(function(){
+        ticking=false;
+        var i=Math.round(view.scrollLeft/Math.max(view.clientWidth,1));
+        i=Math.max(0,Math.min(slides.length-1,i));
+        if(i!==index){index=i;sync();}
+      });
+    },{passive:true});
+    sync();
+  });
+})();
