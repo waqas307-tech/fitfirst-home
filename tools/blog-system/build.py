@@ -166,6 +166,25 @@ def validate(guides):
                     amazon_url(p, slug)
                 except ValueError as e:
                     errors.append(str(e))
+                if p.get("specs") is not None and not isinstance(p["specs"], str):
+                    errors.append(f"{name}: product '{p.get('name')}' specs text ho")
+                images = p.get("images")
+                if images is not None:
+                    if not isinstance(images, list) or not images:
+                        errors.append(f"{name}: product '{p.get('name')}' images "
+                                      "non-empty list ho")
+                    else:
+                        for img in images:
+                            src = img.get("src") if isinstance(img, dict) else img
+                            if not isinstance(src, str) or not src:
+                                errors.append(f"{name}: product '{p.get('name')}' "
+                                              "har image ka src lazmi hai")
+                            elif not (SITE / src).exists():
+                                errors.append(f"{name}: product image nahi mili: {src}")
+                            if isinstance(img, dict) and img.get("alt") is not None \
+                                    and not isinstance(img["alt"], str):
+                                errors.append(f"{name}: product '{p.get('name')}' "
+                                              "image alt text ho")
             for s in g.get("sections", []):
                 if not s.get("heading") or not s.get("id"):
                     errors.append(f"{name}: har section mein heading aur id lazmi hai")
@@ -354,7 +373,41 @@ def section_html(s, prefix="../"):
     return "".join(out)
 
 
-def products_html(g):
+def carousel_html(p, prefix):
+    """Product images swipeable carousel mein; JS na ho to bhi scroll chalti hai."""
+    images = p.get("images") or []
+    if not images:
+        return ""
+    slides, dots = [], []
+    for n, img in enumerate(images, 1):
+        src = img.get("src") if isinstance(img, dict) else img
+        alt = (img.get("alt") if isinstance(img, dict) else None) \
+            or f'{p["name"]}, view {n} of {len(images)}'
+        slides.append(f'<img class="carousel-slide" loading="lazy" decoding="async" '
+                      f'src="{prefix}{esc(src)}" alt="{esc(alt)}"{img_dims(src)}>')
+        dots.append(f'<button type="button" class="carousel-dot" data-carousel-dot '
+                    f'aria-label="Show image {n} of {len(images)}"'
+                    f'{" aria-current=\"true\"" if n == 1 else ""}></button>')
+    buttons = meta = ""
+    if len(images) > 1:
+        buttons = (
+            '<button type="button" class="carousel-btn carousel-prev" data-carousel-prev '
+            'aria-label="Previous image">&#8249;</button>'
+            '<button type="button" class="carousel-btn carousel-next" data-carousel-next '
+            'aria-label="Next image">&#8250;</button>')
+        meta = (f'<div class="carousel-meta"><span class="carousel-counter" '
+                f'data-carousel-counter aria-live="polite">1 / {len(images)}</span>'
+                f'<span class="carousel-dots">{"".join(dots)}</span></div>')
+    return (f'<figure class="product-carousel" data-carousel><div class="carousel-stage">'
+            f'<div class="carousel-viewport" data-carousel-viewport tabindex="0" '
+            f'role="region" aria-roledescription="carousel" '
+            f'aria-label="{esc(p["name"])} images">'
+            f'<div class="carousel-track">{"".join(slides)}</div></div>{buttons}</div>{meta}'
+            '<figcaption>Created product visuals, not copied listing photos, '
+            'and not hands-on tested.</figcaption></figure>')
+
+
+def products_html(g, prefix="../"):
     rows, cards = [], []
     for i, p in enumerate(g["products"], 1):
         url = esc(amazon_url(p, g["slug"]))
@@ -363,9 +416,11 @@ def products_html(g):
                     f'<td>{esc(p["first_check"])}</td><td>{esc(p["skip_if"])}</td></tr>')
         pros = "".join(f"<li>{esc(x)}</li>" for x in p["pros"])
         cons = "".join(f"<li>{esc(x)}</li>" for x in p["cons"])
+        specs = (f'<p class="product-specs"><strong>Specs:</strong> {esc(p["specs"])}</p>'
+                 if p.get("specs") else "")
         cards.append(
             f'<article class="product" id="pick-{i}"><span class="tag">{esc(p["best_for"])}</span>'
-            f'<h3>{esc(p["name"])}</h3>'
+            f'<h3>{esc(p["name"])}</h3>{specs}{carousel_html(p, prefix)}'
             f'<p>{inline(p["description"])}</p><div class="proscons">'
             f'<div class="pros"><h4>Why it can work</h4><ul>{pros}</ul></div>'
             f'<div class="cons"><h4>Watch out</h4><ul>{cons}</ul></div></div>'
@@ -373,10 +428,11 @@ def products_html(g):
             f'<p><a class="btn btn-amazon" data-amazon href="{url}" target="_blank" '
             f'rel="sponsored nofollow noopener">Check price on Amazon</a></p></article>')
     heading = g.get("products_heading", "Best options, compared")
-    return (f'<h2 id="picks">{esc(heading)}</h2><p class="spec-line">Product types to compare '
-            f'on Amazon, checked {long_date(g["updated"])}. Confirm the size on the listing before '
-            'you buy. Each type earns its place only if your measurements support it.</p>'
-            '<div class="table-wrap" tabindex="0"><table><thead><tr><th>Example pick</th>'
+    return (f'<h2 id="picks">{esc(heading)}</h2><p class="spec-line">Options to compare '
+            f'on Amazon, checked {long_date(g["updated"])}. Confirm the size and variant on '
+            'the listing before you buy. Each pick earns its place only if your '
+            'measurements support it.</p>'
+            '<div class="table-wrap" tabindex="0"><table><thead><tr><th>Pick</th>'
             '<th>Best for</th><th>First check</th><th>Skip if</th></tr></thead><tbody>'
             + "".join(rows) + "</tbody></table></div>" + "".join(cards))
 
@@ -384,7 +440,7 @@ def products_html(g):
 def body_html(g, by_slug):
     prefix = guide_prefix(g)
     parts = [section_html(s, prefix) for s in g["sections"]]
-    parts.append(products_html(g))
+    parts.append(products_html(g, prefix))
     if g.get("setup_steps"):
         parts.append('<h2 id="setup">Setup in one session</h2><ol class="steps">'
                      + "".join(f"<li>{inline(i)}</li>" for i in g["setup_steps"]) + "</ol>")
